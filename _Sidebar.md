@@ -20,6 +20,7 @@
 - [[In-Game Manuals]]
 - [[What Is Not Unix Here]]
 - [[Known Debts]]
+- [[Computer Mod Compatibility]]
 
 **Hardware and Devices**
 - [[Hardware Modules]]

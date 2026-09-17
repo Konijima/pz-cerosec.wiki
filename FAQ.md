@@ -144,4 +144,5 @@ errors, a full disk, and more, each with its real cause in the code.
 ## See Also
 - [[Troubleshooting]]
 - [[Self-Test and Diagnostics]]
+- [[Computer Mod Compatibility]]
 - [[Glossary]]

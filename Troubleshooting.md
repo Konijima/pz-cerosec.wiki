@@ -11,6 +11,7 @@ what you are seeing, then follow the link.
 | Right-clicking gives no "Use computer" option | [[Troubleshooting Power and Login]] |
 | The password is refused | [[Troubleshooting Power and Login]] |
 | The terminal window stays blank | [[Troubleshooting Power and Login]] |
+| Computer Mod's menu is missing on a computer, or vice versa | [[Computer Mod Compatibility]] |
 
 ## Files and Shell
 
@@ -45,4 +46,5 @@ symptom that could not be pinned to a real cause is not listed.
 - [[Troubleshooting Files and Shell]]
 - [[Troubleshooting Devices and Network]]
 - [[Troubleshooting Saves and Mod]]
+- [[Computer Mod Compatibility]]
 - [[FAQ]]
