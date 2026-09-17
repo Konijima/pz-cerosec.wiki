@@ -1,0 +1,136 @@
+# Hardware Modules
+
+A hardware module is a small box you screw onto something in the world so a
+computer can reach it. Without one, a door is just a door: the machine has no
+wire into it.
+
+## What a module is
+
+A module is one line in the mod's own list of nine boxes. Each one names the
+item you carry, the Electricity skill you need, how long the job takes, and
+the experience it pays:
+
+| id | item | fits on | skill | job time | XP |
+| --- | --- | --- | --- | --- | --- |
+| contact | Magnetic Contact | a door or a window | 1 | shortest | 3 |
+| relay | Relay | a light switch | 1 | short | 3 |
+| strike | Electric Strike | a door whose lock actually bites | 2 | medium | 5 |
+| operator | Door Operator | a door (not a many-leaf garage door) | 3 | long | 8 |
+| curtain | Curtain Motor | a curtain, or a door's own hung sheet | 2 | short | 5 |
+| appliance | Appliance Switch | an oven, microwave, coffee machine, washer, dryer or combo machine | 2 | medium | 5 |
+| window | Window Operator | a window | 3 | long | 8 |
+| genset | Generator Switch | a generator | 3 | long-ish | 8 |
+| tuner | Tuner Control | a television or a radio set | 2 | medium | 5 |
+
+"Job time" and "skill" are relative: a contact is two wires and a magnet, an
+operator is a motor, an arm and a limit switch, and the timed action's real
+length comes down as your Electricity skill goes up (see below).
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:436-521 -->
+
+## What each box actually buys
+
+- **Magnetic Contact**, on a door or window: the machine can *read* it (open
+  or closed) but not move it, unless something else on the same fixture can
+  move it too.
+- **Relay**, on a light switch: the machine can read and switch the light.
+- **Electric Strike**, on a door whose lock bites: the machine can lock and
+  unlock it. A door where the lock does nothing (`nolock`) refuses this box.
+- **Door Operator**, on a door: the machine can open and close it. Refused on
+  a many-leaf door (`manydoors`), such as a double or garage door.
+- **Curtain Motor**, on a curtain or a door's own hung sheet: the machine can
+  open and close it.
+- **Appliance Switch**, on a stove-class or washer-class appliance: the
+  machine can switch it on and off.
+- **Window Operator**, on a window: the machine can open and close the sash.
+  Opening it also throws the catch and can set off the house alarm, exactly
+  as a survivor's own hand on the window would.
+- **Generator Switch**, on a generator: the machine can switch it on and off.
+- **Tuner Control**, on a television or a radio set: the machine can switch
+  it and dial a channel.
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:898-994 -->
+
+A door or window with only a Magnetic Contact and nothing that can move it
+still shows up as a device, but a write to it is refused with "operation not
+supported": the machine can see it, not touch it.
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:28-34 -->
+
+See [[The dev Directory]] for what each module turns into under `/dev`, and
+[[Controlling Devices]] for reading and writing them.
+
+## Getting one
+
+Nine recipes teach these boxes, one book: `CeroSec.WiringGuide` (the Home
+Automation floppy points you at it). The right-click menu shows every module
+that could physically go on the thing you clicked, even ones you have not
+been taught yet or are not carrying: a greyed line tells you what to go get.
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:31-45 -->
+
+Fitting one needs a screwdriver (`Base.Screwdriver`) in your bag. The
+screwdriver is never consumed or worn down by this job.
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:517-521 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1571-1576 -->
+
+## Installing and removing
+
+Right-click the door, window, light switch, curtain, appliance, generator,
+television or radio and open the **CeroSec hardware** submenu. Pick Install
+for a box you are carrying, or Remove for one already fitted.
+
+Fitting one is a timed action: the same generic "Loot" motion the game uses
+for repairing a generator, at waist height. The length is the module's own
+job time, brought down by three ticks per level of Electricity you have.
+Taking one off is the same action run the other way, and it is instant work
+that teaches you nothing: only fitting one pays Electricity experience.
+<!-- src: 42/media/lua/client/CeroSec/ISCeroSecModuleAction.lua:69-113 -->
+
+Three things about the *fixture itself* have to be true before you can start,
+and they are checked twice, once for the menu and once by the server when the
+job finishes:
+
+- **You are indoors.** You install from inside the building the fixture
+  belongs to, not from the street. A generator is the one exception: it has
+  to sit outside to begin with.
+- **The thing is in the right state.** You cannot fit an operator to a door
+  while it is standing open, a motor to a curtain that is drawn, or a switch
+  to an oven that is cooking. Fit it when the thing is shut or switched off.
+- **Whose house it is.** With the `SafehouseModules` sandbox option on, you
+  cannot fit or remove hardware in somebody else's claimed safehouse.
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:996-1204 -->
+
+Taking a module off hands you the item back, whole; the server gives it back
+into your hands before it changes anything, and undoes that if the removal
+itself fails, so you never end up with two copies or none.
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1614-1637 -->
+
+## When the fixture goes away
+
+A module comes off automatically when its fixture is picked up, dismantled,
+sledged, or broken down, or the wall it was on comes down: the box ends up on
+the floor where the fixture stood, not lost. Two exceptions deliberately keep
+their box: a window somebody smashes is still a window and keeps its contact
+(it now reads `smashed`), and a fixture in a neighbourhood that unloads while
+you walk away loses nothing.
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecFixtures.lua:75-76,141,260 -->
+
+## The sandbox options
+
+- **`HardwareRequired`** (default on). Turn it off and every door, window,
+  lock and light in the building is on `/dev` for free, exactly as if it
+  already had a module on it. This is the switch that turns the whole of
+  this page off.
+- **`SafehouseModules`** (default off). Turn it on and installing, removing,
+  or wiring a cable in somebody else's claimed safehouse is refused.
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:433-434,1087-1101; 42/media/sandbox-options.txt:24,77 -->
+
+## Not verified yet
+
+The exact in-game names of the "Loot" animation's visible motion, and whether
+the sound of the screwdriver at work differs between modules. Nothing in the
+code distinguishes them beyond the timed action's length.
+
+## See Also
+
+- [[Cables and Wiring]]
+- [[The dev Directory]]
+- [[Controlling Devices]]
+- [[Sandbox Options]]

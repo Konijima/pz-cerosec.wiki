@@ -1,0 +1,127 @@
+CeroSec wiki style guide
+=========================
+
+Everything on this wiki is written in English. This file is the contract:
+read it before writing a page, and run _verify/check.sh before handing one
+in.
+
+Reader
+------
+A player who has never touched Unix. Short sentences, plain words. One
+subject per page. 40 to 150 lines. Explain a technical term the first time
+it appears, or link it: [[Glossary]].
+
+Page shape
+----------
+    # Page Title
+    One sentence: what this page is for.
+
+    ## A Section
+    ...
+
+    ## Another Section
+    ...
+
+    ## See Also
+    - [[Other Page Title]]
+
+Use lists and tables where they help; avoid walls of text. Do not build
+walls of text and then apologize for them with a table of contents -- split
+the page instead.
+
+Truth: write from the code, not from docs/*.md
+-----------------------------------------------
+The mod's own docs/*.md and README.md are a list of TOPICS, nothing more.
+They can be stale. Every factual claim on this wiki is checked against the
+current .lua source before it is written, the same sources-of-truth order
+the mod's own CLAUDE.md sets for code changes.
+
+Every section ends with a hidden HTML comment naming exactly the code that
+backs its claims:
+
+    <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:315 -->
+
+Multiple files/lines are semicolon-separated in one comment. A claim with no
+`src:` behind it does not get written. What the code does not do is not
+announced as a feature. Something you believe but have not pinned to a line
+goes in a "Not verified yet" section at the bottom of the page -- never
+stated as fact above the fold.
+
+Examples
+--------
+Follow the block convention in _verify/README.txt exactly: a directive
+comment above every ```console``` fence, output pasted straight from a real
+vmrun.lua run, never typed from memory or "what it probably prints." Run
+_verify/check.sh before you consider a page done; a red check is not a
+draft, it is a false claim about the mod.
+
+File and link names
+--------------------
+A page's filename is its title with spaces replaced by hyphens:
+`Your-First-Computer.md` is the title "Your First Computer". Link to it as
+`[[Your First Computer]]` (with spaces) -- GitHub's wiki resolves that to
+the hyphenated file. Do not write `[[Your-First-Computer]]`.
+
+Punctuation
+-----------
+No em dashes. Use a comma, a colon, or parentheses instead.
+
+Spoilers
+--------
+Nothing about specific machines, passwords, notes, floppy contents, or
+crontab lines that exist in the shipped world goes outside the "World
+Content" section of the sidebar. Every page in that section carries a
+spoiler warning at the top. A Command Reference or Recipes page shows
+invented example data (a fake hostname, a fake note), never a real one
+copied from the game's content tables.
+
+How players paste code
+-----------------------
+The terminal's input line is a vanilla game widget, `ISTextEntryBox`
+wrapping `UITextBox2`
+<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:270 -->,
+and the in-terminal editor is the same widget in its multi-line mode -- both
+get the engine's own paste handling for free; CeroSec adds nothing for it
+and gates nothing about it except one length message. So:
+
+  - Paste with the normal OS/game shortcut into the box (Ctrl+V on the
+    platforms this mod ships on). There is no CeroSec-specific paste key and
+    no button; if the game's own paste does not work in a build, nothing
+    here can route around that.
+  - At an ordinary shell prompt, `configureEntry` sets the box's real ceiling
+    to `CeroSec.INPUT_MAX` (240 characters, its own line-buffer limit)
+    <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1268; 42/media/lua/client/CeroSec/CeroSecTerminal.lua:646-660 -->.
+    A short command pastes straight into the prompt; a script belongs in the
+    editor instead.
+  - In the editor, `configureEntry` sets the box's real ceiling to
+    `CeroSec.EDIT_MAX_BYTES` (4096 bytes, the same file ceiling below)
+    <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:646-660 -->.
+    "Buffer full: 2000 typed characters" past 2000 characters
+    (`CeroSec.EDIT_TYPED_MAX`) is a cosmetic warning only, shown on the
+    message line; it does NOT stop typing or pasting, which continues up to
+    4096 bytes
+    <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1387; 42/media/lua/client/CeroSec/CeroSecTerminal.lua:1008-1013 -->.
+  - The editor's OWN limits are separate and smaller: 60 columns per line
+    (the editor does not wrap; a 61st character on a line is refused with
+    "Line too long: 60 characters") and 4096 bytes per file ("Buffer full:
+    4096 bytes")
+    <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1378-1379 -->.
+    A recipe meant to be pasted into `edit` must fit both ceilings: keep
+    every line at or under 60 characters and the whole script at or under
+    4096 bytes. Say so next to any script recipe longer than a few lines,
+    and prefer showing it as a `file=` block staged by the wiki's own
+    harness for the README/verify examples, while still giving the reader
+    the exact text to paste in-game.
+  - There is no confirmation dialog and no visible "pasted" indicator beyond
+    the character count changing; a page walking a player through pasting a
+    script should tell them to check the line/byte count themselves before
+    saving.
+
+Not verified yet: what a multi-line paste into the shell prompt does (no
+CeroSec code hooks a paste event; the vanilla box's own behaviour was not
+exercised here), whether a paste that already exceeds a box's own ceiling
+(240 characters at the prompt, 4096 bytes in the editor) when it lands is
+truncated or rejected outright, and what exact key/gesture pastes on every
+platform this mod ships on (only the widget class was checked here, not
+per-OS input bindings). A page that needs this exactly should test it
+in-game and cite that test, not this file.

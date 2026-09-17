@@ -1,0 +1,393 @@
+-- checkrunner.lua: the actual work behind _verify/check.sh. Parses every
+-- *.md at the wiki root for ```console``` / ```sh``` blocks, replays the
+-- console blocks against a real vmrun.lua machine, and reports a diff for
+-- every block whose real output does not match what the page shows.
+--
+-- Run with: lua5.1 _verify/checkrunner.lua [file.md ...]
+-- With no arguments, checks every *.md directly under the wiki root (not
+-- recursing into _verify, since nothing there is a wiki page).
+--
+-- Block convention (see _verify/README.txt and _verify/STYLE.txt):
+--   <!-- verify: fresh user=root -->            new machine, log user in
+--   <!-- verify: fresh user=NAME password=PW --> new machine, ordinary user
+--   <!-- verify: continue -->                    same machine+session as the
+--                                                 page's previous block
+--   <!-- verify: skip reason="..." -->           not replayed; counts as
+--                                                 skipped, never as passed
+--   <!-- verify: file=/path -->                  the following ```sh``` block
+--                                                 is written to that path on
+--                                                 the CURRENT machine (needs
+--                                                 a prior fresh/continue)
+-- A ```console``` block with none of the above directives immediately above
+-- it is an error: every example on this wiki must be classified.
+--
+-- Inside a console block, a line starting with "$ " or "# " is a command;
+-- every line up to the next such prompt is that command's expected output,
+-- byte for byte, including blank lines. The "$ " vs "# " choice is cosmetic
+-- (it tells the reader who is at the keyboard) and is not itself checked
+-- against who vmrun is actually logged in as -- the fresh/continue directive
+-- is what controls that; keep the two in agreement by hand.
+
+local root = arg[0]:match("^(.*)/[^/]+$") or "."
+package.path = root .. "/?.lua;" .. package.path
+local Vmrun = dofile(root .. "/vmrun.lua")
+
+local wikiRoot = root .. "/.."
+
+local function readFile(path)
+	local f, err = io.open(path, "r")
+	if not f then return nil, err end
+	local text = f:read("*a")
+	f:close()
+	return text
+end
+
+local function splitLines(text)
+	local lines = {}
+	-- Keep it simple: split on "\n", drop a single trailing "\r" per line so
+	-- a CRLF-saved page still parses the same as an LF one.
+	for line in (text .. "\n"):gmatch("(.-)\n") do
+		lines[#lines + 1] = (line:gsub("\r$", ""))
+	end
+	-- gmatch on "text\n" yields one trailing empty string for the appended
+	-- newline; drop it so callers do not see a phantom last line.
+	if lines[#lines] == "" then lines[#lines] = nil end
+	return lines
+end
+
+-- Extracts every fenced ```console```/```sh``` block from a page's lines,
+-- with whatever <!-- verify: ... --> comment(s) sat directly above its fence
+-- (blank lines allowed between the two are NOT allowed here on purpose: a
+-- directive must sit right above its block, so nothing between them can be
+-- mistaken for its target). `pending` accumulates as a LIST, because two
+-- stacked directive comments above one block used to mean the first was
+-- lost in silence -- see combineDirectives below, which is what now decides
+-- whether a stack is legal.
+--
+-- Every fence, of ANY language, must carry a label. A bare ``` opening fence
+-- is invisible to this extractor (its whole body, including anything that
+-- looks like a terminal session, is skipped without a word), which is
+-- exactly the hole this closes: a bare opening fence is now a hard error,
+-- named by file:line, returned in `errors` rather than raised, so one bad
+-- page does not abort the run.
+local function extractBlocks(lines)
+	local blocks, errors = {}, {}
+	local pending = nil
+	local i = 1
+	while i <= #lines do
+		local line = lines[i]
+		local directive = line:match("^<!%-%-%s*verify:%s*(.-)%s*%-%->%s*$")
+		if directive then
+			pending = pending or {}
+			pending[#pending + 1] = directive
+			i = i + 1
+		else
+			local fenceType = line:match("^```(%a+)%s*$")
+			local bareFence = line == "```"
+			if fenceType == "console" or fenceType == "sh" then
+				local startLine = i
+				local body = {}
+				i = i + 1
+				while i <= #lines and lines[i] ~= "```" do
+					body[#body + 1] = lines[i]
+					i = i + 1
+				end
+				if i > #lines then
+					error("unterminated ``` fence starting at line " .. startLine)
+				end
+				i = i + 1 -- skip closing fence
+				blocks[#blocks + 1] = {
+					type = fenceType, directiveList = pending, body = body, line = startLine,
+				}
+				pending = nil
+			elseif fenceType then
+				-- A labeled fence this checker does not replay (lua, text,
+				-- bash...): skip its body verbatim, closing bare ``` included,
+				-- so nothing inside it is mistaken for a directive or a fence.
+				local startLine = i
+				i = i + 1
+				while i <= #lines and lines[i] ~= "```" do i = i + 1 end
+				if i > #lines then
+					error("unterminated ``` fence starting at line " .. startLine)
+				end
+				i = i + 1
+				pending = nil
+			elseif bareFence then
+				local startLine = i
+				errors[#errors + 1] = { line = startLine, msg =
+					"opening ``` fence has no language label -- every fence " ..
+					"must be labeled ('text' for anything not meant to be replayed)" }
+				i = i + 1
+				while i <= #lines and lines[i] ~= "```" do i = i + 1 end
+				i = i + 1 -- past its (also bare) closing fence, if any
+				pending = nil
+			else
+				if line:match("%S") then pending = nil end
+				i = i + 1
+			end
+		end
+	end
+	return blocks, errors
+end
+
+-- A console block's body, split into command/expected-output turns.
+local function splitTurns(body, blockLine)
+	local turns = {}
+	local cur = nil
+	for _, l in ipairs(body) do
+		local cmd = l:match("^%$ (.*)$")
+		local isRoot = false
+		if cmd == nil then
+			cmd = l:match("^# (.*)$")
+			isRoot = cmd ~= nil
+		end
+		if cmd ~= nil then
+			cur = { cmd = cmd, root = isRoot, expected = {} }
+			turns[#turns + 1] = cur
+		else
+			if cur == nil then
+				error("console block at line " .. blockLine ..
+					": output line before any '$ ' or '# ' prompt: " .. l)
+			end
+			cur.expected[#cur.expected + 1] = l
+		end
+	end
+	return turns
+end
+
+local function parseDirective(directive)
+	local action = directive:match("^(%a+)")
+	local out = { action = action }
+	if action == "fresh" then
+		out.user = directive:match("user=(%S+)") or "root"
+		out.password = directive:match("password=(%S+)") or ""
+	elseif action == "skip" then
+		out.reason = directive:match('reason="([^"]*)"') or "(no reason given)"
+	elseif action == "file" then
+		out.path = directive:match("file=(%S+)")
+	end
+	return out
+end
+
+-- A block used to keep only the LAST of several stacked <!-- verify: ... -->
+-- comments (extractBlocks overwrote `pending` on each new directive line),
+-- so the first one was lost without a trace. The only stack this wiki wants
+-- is 'fresh' immediately followed by 'file=', at the top of a page, to open
+-- a brand new machine and stage its very first file in one shot (no
+-- throwaway login block just to get a machine to write to). Any other stack
+-- is refused loudly rather than silently keeping one comment and dropping
+-- the rest.
+local function combineDirectives(list, path, line)
+	if list == nil then return nil end
+	if #list == 1 then return parseDirective(list[1]) end
+	if #list == 2 then
+		local a, b = parseDirective(list[1]), parseDirective(list[2])
+		local fresh, file
+		if a.action == "fresh" and b.action == "file" then fresh, file = a, b end
+		if a.action == "file" and b.action == "fresh" then fresh, file = b, a end
+		if fresh and file then
+			fresh.filePath = file.path
+			return fresh
+		end
+	end
+	io.stderr:write("FAIL " .. path .. ":" .. line ..
+		": stacked verify directives ('" .. table.concat(list, "' then '") ..
+		"') are not supported -- only 'fresh' immediately followed by " ..
+		"'file=' may combine; anything else must be a single directive\n")
+	return { action = "stacked_error" }
+end
+
+local function diffLines(expected, actual)
+	local out = {}
+	local n = math.max(#expected, #actual)
+	for i = 1, n do
+		local e, a = expected[i], actual[i]
+		if e ~= a then
+			out[#out + 1] = string.format(
+				"    line %d: expected |%s|  got |%s|",
+				i, e ~= nil and e or "(missing)", a ~= nil and a or "(missing)")
+		end
+	end
+	return out
+end
+
+local function checkFile(path, totals)
+	local text, err = readFile(path)
+	if not text then
+		io.stderr:write("cannot read " .. path .. ": " .. tostring(err) .. "\n")
+		totals.hardError = true
+		return
+	end
+	local lines = splitLines(text)
+	-- extractBlocks can still raise (an unterminated fence): pcall it so one
+	-- broken page reports FAIL and lets the rest of the run continue instead
+	-- of aborting checkrunner entirely with a path-less Lua error.
+	local okExtract, blocks, fenceErrors = pcall(extractBlocks, lines)
+	if not okExtract then
+		io.stderr:write("FAIL " .. path .. ": " .. tostring(blocks) .. "\n")
+		totals.failed = totals.failed + 1
+		return
+	end
+	for _, e in ipairs(fenceErrors) do
+		io.stderr:write("FAIL " .. path .. ":" .. e.line .. ": " .. e.msg .. "\n")
+		totals.failed = totals.failed + 1
+	end
+
+	-- A parser that finds nothing in a file that plainly has a fence is a
+	-- broken parser, not a clean page: this must fail loudly rather than
+	-- report a quiet zero.
+	local mentionsConsole = text:find("```console", 1, true) ~= nil
+	local sawConsole = false
+	for _, b in ipairs(blocks) do if b.type == "console" then sawConsole = true end end
+	if mentionsConsole and not sawConsole then
+		io.stderr:write("PARSER BUG: " .. path ..
+			" contains ```console``` but zero blocks were extracted\n")
+		totals.hardError = true
+		return
+	end
+
+	local vm = nil
+	local pendingFile = nil -- path staged by a `file=` directive, for the NEXT sh block
+
+	for _, b in ipairs(blocks) do
+		if b.type == "sh" then
+			local d = combineDirectives(b.directiveList, path, b.line)
+			if d ~= nil then
+				if d.action == "stacked_error" then
+					totals.failed = totals.failed + 1
+				elseif d.action == "fresh" then
+					-- Combined 'fresh' + 'file=' above one sh block: open the
+					-- machine here (same as a console block's fresh would),
+					-- then stage this block's body as usual below.
+					vm = Vmrun.newMachine()
+					if d.user == "root" then
+						Vmrun.login(vm, "root", d.password)
+					else
+						Vmrun.addUser(vm, d.user, d.password)
+						Vmrun.login(vm, d.user, d.password)
+					end
+					pendingFile = d.filePath
+				elseif d.action == "file" then
+					pendingFile = d.path
+				end
+			end
+			if pendingFile ~= nil then
+				if vm == nil then
+					io.stderr:write("FAIL " .. path .. ":" .. b.line ..
+						": file= block needs a machine from an earlier fresh/continue\n")
+					totals.failed = totals.failed + 1
+				else
+					local content = table.concat(b.body, "\n")
+					if content ~= "" then content = content .. "\n" end
+					local ok, perr = pcall(Vmrun.putFile, vm, pendingFile, content)
+					if not ok then
+						io.stderr:write("FAIL " .. path .. ":" .. b.line .. ": " ..
+							tostring(perr) .. "\n")
+						totals.failed = totals.failed + 1
+					end
+				end
+				pendingFile = nil
+			end
+			-- An sh block with no file= directive is sample text only (e.g. a
+			-- script shown for reading, never staged or run); it is not
+			-- counted at all.
+		elseif b.type == "console" then
+			if b.directiveList == nil then
+				io.stderr:write("FAIL " .. path .. ":" .. b.line ..
+					": console block with no <!-- verify: ... --> directive\n")
+				totals.failed = totals.failed + 1
+			else
+				local d = combineDirectives(b.directiveList, path, b.line)
+				if d.action == "stacked_error" then
+					totals.failed = totals.failed + 1
+				elseif d.action == "skip" then
+					totals.skipped = totals.skipped + 1
+					io.write("SKIP " .. path .. ":" .. b.line .. ": " .. d.reason .. "\n")
+				elseif d.action == "fresh" or d.action == "continue" then
+					if d.action == "fresh" then
+						vm = Vmrun.newMachine()
+						if d.user == "root" then
+							Vmrun.login(vm, "root", d.password)
+						else
+							Vmrun.addUser(vm, d.user, d.password)
+							Vmrun.login(vm, d.user, d.password)
+						end
+					elseif vm == nil then
+						io.stderr:write("FAIL " .. path .. ":" .. b.line ..
+							": 'continue' with no earlier 'fresh' block on this page\n")
+						totals.failed = totals.failed + 1
+						vm = "broken"
+					end
+
+					if vm ~= "broken" then
+						-- splitTurns raises on a line before any '$ '/'# ' prompt;
+						-- pcall it so that page reports FAIL (with file:line) and
+						-- the run keeps going, instead of an uncaught Lua error
+						-- that aborts checkrunner outright with no path attached.
+						local okTurns, turns = pcall(splitTurns, b.body, b.line)
+						if not okTurns then
+							io.stderr:write("FAIL " .. path .. ":" .. b.line .. ": " ..
+								tostring(turns) .. "\n")
+							totals.failed = totals.failed + 1
+							turns = nil
+						end
+						local blockOk = true
+						local report = {}
+						for _, t in ipairs(turns or {}) do
+							local ok, actual, control = Vmrun.exec(vm, t.cmd)
+							if control ~= nil then
+								report[#report + 1] = "    command '" .. t.cmd ..
+									"' left an unhandled control '" .. tostring(control) ..
+									"' (interactive prompts are not replayable yet; mark this block skip)"
+								blockOk = false
+							end
+							local d2 = diffLines(t.expected, actual)
+							if #d2 > 0 then
+								blockOk = false
+								report[#report + 1] = "    $ " .. t.cmd
+								for _, l in ipairs(d2) do report[#report + 1] = l end
+							end
+						end
+						if blockOk then
+							totals.checked = totals.checked + 1
+						else
+							totals.failed = totals.failed + 1
+							io.write("FAIL " .. path .. ":" .. b.line .. "\n")
+							for _, l in ipairs(report) do io.write(l .. "\n") end
+						end
+					end
+				else
+					io.stderr:write("FAIL " .. path .. ":" .. b.line ..
+						": unknown verify directive '" .. b.directive .. "'\n")
+					totals.failed = totals.failed + 1
+				end
+			end
+		end
+	end
+end
+
+local function listMarkdownFiles()
+	local files = {}
+	local p = io.popen("ls -1 '" .. wikiRoot .. "'/*.md 2>/dev/null")
+	if p then
+		for line in p:lines() do files[#files + 1] = line end
+		p:close()
+	end
+	return files
+end
+
+local function main()
+	local files = {}
+	for i = 1, #arg do files[#files + 1] = arg[i] end
+	if #files == 0 then files = listMarkdownFiles() end
+
+	local totals = { checked = 0, skipped = 0, failed = 0, hardError = false }
+	for _, f in ipairs(files) do checkFile(f, totals) end
+
+	io.write(string.format("%d checked, %d skipped, %d failed\n",
+		totals.checked, totals.skipped, totals.failed))
+	if totals.hardError or totals.failed > 0 then os.exit(1) end
+	os.exit(0)
+end
+
+main()

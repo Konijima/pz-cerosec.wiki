@@ -1,0 +1,161 @@
+_verify: the wiki's own proof that it is telling the truth
+===========================================================
+
+Nothing in this file is a wiki page. In a GitHub wiki every *.md, even in a
+subfolder, becomes a page, so this folder holds only .txt, .lua and .sh.
+
+What it is
+----------
+vmrun.lua   loads the real CeroSecOS engine (from CEROSEC_MOD, defaulting to
+            the live mod folder the game itself loads) and drives it exactly
+            the way the terminal does: log a session in, run one command
+            line at a time as a real job, hand back the exact lines the
+            glass would show. It is a thin copy of the driving loop in
+            tests/os_test.lua's local `exec` helper, because a second
+            implementation of "how a line becomes output" would be a second
+            engine, not a bench of the first one.
+
+checkrunner.lua  parses every *.md at the wiki root for fenced ```console```
+            and ```sh``` blocks, replays each console block through vmrun,
+            and diffs the page's claimed output against the real thing.
+
+check.sh    the entry point. Checks lua5.1 and CEROSEC_MOD are usable, then
+            runs checkrunner.lua.
+
+Run it
+------
+    _verify/check.sh                  # every page
+    _verify/check.sh Some-Page.md     # one page
+    CEROSEC_MOD=/path/to/mod _verify/check.sh   # against another checkout
+
+Exit code 0 means every classified example matched. Exit code 1 means at
+least one block failed, or the parser itself found nothing where a page
+plainly has a ```console``` fence (a silent zero is treated as a bug in the
+harness, not a clean page). Exit code 2 means the environment itself is
+wrong (no lua5.1, or CEROSEC_MOD does not point at the mod).
+
+The block convention
+---------------------
+A fenced block is classified by an HTML comment sitting directly above its
+fence (no blank line between the two):
+
+    <!-- verify: fresh user=root -->
+    ```console
+    $ whoami
+    root
+    ```
+
+  fresh user=NAME [password=PW]
+      Starts a brand new machine (CeroSecOS.newState, deterministic clock,
+      see vmrun.lua's Vmrun.FIXED_TIME) and logs NAME in. user=root needs no
+      password (root's factory password is empty). Any other NAME is added
+      to the fresh machine's /etc/passwd before login (Vmrun.addUser) --
+      this is a shortcut for standing the machine up, not a recorded
+      `useradd`; a page that wants to SHOW `useradd` running should do that
+      inside the console block itself, as root, on a `fresh user=root`
+      machine.
+
+  continue
+      Same machine and the same logged-in session as the page's previous
+      block. Session variables ($x=5), shell functions, cwd and su stack all
+      carry over, the same as they do at a real prompt that has not logged
+      out.
+
+  skip reason="..."
+      Not replayed. Counts toward "skipped", never toward "checked" or
+      "failed". Use this for anything the VM alone cannot prove: a real
+      in-world device (a door, a light switch), two machines talking over
+      wired coax or the phone network, anything that needs a human at the
+      glass (an interactive prompt such as `passwd`'s "New password:" --
+      vmrun surfaces these as an unhandled `control` and the block fails
+      unless it is marked skip).
+
+  file=/path/to/file
+      Sits above a ```sh``` block, not a ```console``` one. The block's text
+      is written verbatim to that path on the CURRENT machine (from the
+      nearest earlier fresh/continue), the way a floppy brought in from
+      elsewhere would arrive -- NOT the way a player types it into `edit`.
+      The console block that follows should still show `chmod +x` on camera
+      if the recipe needs it, so the wiki shows the real command rather than
+      hiding it inside staging.
+
+  (nothing)
+      A ```console``` block with no directive above it is a hard failure:
+      every example on this wiki must be classified. A ```sh``` block with
+      no `file=` above it is inert sample text (a script shown for reading)
+      and is not run or counted at all.
+
+Inside a ```console``` block, a line starting with "$ " is a command typed
+by an ordinary user and "# " is a command typed by root; everything up to
+the next such prompt line is that command's expected output, matched byte
+for byte, including blank lines. Which prompt character a line uses is
+cosmetic (it tells the reader who is notionally at the keyboard) -- it is
+the fresh/continue directive that actually controls who vmrun is logged in
+as. Keep the two in agreement by hand; the harness does not cross-check them
+against each other.
+
+What this DOES prove
+---------------------
+Every ```console``` example on the wiki was actually run against the real
+CeroSecOS engine loaded straight from the mod's own .lua files, under
+lua5.1, on a deterministic fresh (or continued) machine, and produced the
+exact lines shown on the page. That covers: the shell, the filesystem, users
+and permissions, the editor's file-level effects (via `edit`-equivalent
+writes and the `cat`/`ls` commands that show them), cron/at *scheduling
+syntax* (crontab lines, `at` parsing, listing), and any command whose
+behaviour depends only on the machine's own state and clock.
+
+What this does NOT prove (and why)
+-----------------------------------
+- Anything wired into the game world: a door, a light, a curtain motor, a
+  television, a generator, a floppy physically inserted by a player,
+  anything behind a `dev` module that only exists as an IsoObject on a
+  square. vmrun has no world; these examples are marked `skip` and stay
+  that way until a future wave adds a world stub. Never claim these as
+  green.
+- Two machines actually talking. CeroSecOSNet exists in the shared code
+  (coax framing) and two vmrun machines could in principle exchange a
+  handful of frames in pure Lua for cheap, but that transport does not
+  exist in this harness yet -- wiring it is real work (session state on
+  both ends, timing between two independent job loops), not a free
+  extension of vmrun.exec. Left as `skip` for this wave; a later wave should
+  either build it properly or keep declaring it skip, never fake it with two
+  calls into the same in-process state pretending to be two machines.
+- Interactive prompts mid-command (`passwd`'s two "New password:" lines,
+  `read` waiting on stdin, anything that leaves the job in `job.control ==
+  "prompt"`). vmrun.exec surfaces these as an unhandled control and the
+  block goes red unless marked `skip`; teaching the harness to answer a
+  prompt is a small, separate piece of work for whoever needs the first
+  example that requires it.
+- Advancing the clock past a cron/at line's due time does NOT fire it.
+  env.now is just a number this harness hands the engine on every call
+  (CeroSecOS.clockOf reads exactly that field, nothing more) -- there is no
+  server tick walking the queue minute by minute in between. A jump from
+  12:00 to 12:05 only reaches whatever the next `Vmrun.exec` call asks the
+  engine to do at 12:05; it does not replay everything that would have
+  happened at 12:02. Pages about cron should show the crontab line and a
+  direct run of the job's own command, not claim the harness demonstrated
+  the timer firing on its own.
+- Anything the game's random number generator or wall clock would touch
+  outside CeroSecOS's own env.now/env.nowMs (there should not be any left in
+  the OS core by design -- `docs/notes/` and CeroSecOS.DEVIATIONS are where
+  a genuine exception would be declared).
+
+Kahlua vs lua5.1
+-----------------
+This harness runs on lua5.1, and lua5.1 is not the game's VM. The game runs
+Kahlua, whose standard library differs in real, documented ways (see the
+mod's CLAUDE.md and tests/kahlua-probe.lua) -- most famously `tonumber(s,
+16)` behaving differently under Kahlua's `Integer.parseInt`. The mod's own
+tests/kahlua-run.sh exists specifically to re-run the same OS core under a
+Kahlua-compatible interpreter for exactly this reason.
+
+An example that passes here has been proven correct on lua5.1. It has not
+been proven byte-identical under Kahlua unless someone has also run it
+through tests/kahlua-run.sh (or the equivalent) and compared. In practice
+almost everything the shell and filesystem do is unaffected -- string
+formatting, table logic, arithmetic on small integers -- but a page whose
+example leans on a standard-library corner (base conversion, string
+patterns beyond the small subset Kahlua supports) should say so and, if
+possible, be spot-checked against the game itself before being trusted as
+gospel.
