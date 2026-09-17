@@ -1,41 +1,36 @@
 # Recipes: Scheduling
 
-Root does the typing below (the prompt shows `#`); an ordinary account
-works the same way for its own crontab, just without root's password-free
-login. See [[The Terminal]] ("Copy and paste") for how pasting into the
-game actually works, and [[Scheduling with cron and at]] for the syntax
-these recipes use. A script pasted into the editor still has to fit both of
-its ceilings: 60 columns a line, 4096 bytes a file (see [[The Editor]]).
+Log in as root; your prompt ends with `#`. Each grey box below is
+something to type or paste: use its copy button. See [[The Terminal]] for
+how pasting into the game works.
 
 ## Something every night
 
 Back up a notes file with a script, then let cron run it every night at
-four.
+four, using [[Scheduling with cron and at]]'s crontab syntax.
 
-**1. Make a notes file to back up.** Logged in as root, type this at the
-prompt:
+**1. Make a notes file to back up.**
 
 <!-- verify: run fresh user=root -->
 ```sh
-echo my-notes > notes.txt
+echo my-notes > /root/notes.txt
 ```
 
 Nothing is printed: that means it worked.
 
-**2. Write the backup script.** Type `edit backup.sh` to open the editor
-on a new file.
+**2. Write the backup script.**
 
-<!-- verify: skip reason="edit puts the terminal into its own control ('edit'), which the harness cannot step through keystroke by keystroke; the file it produces is staged directly below instead" -->
-```console
-# edit backup.sh
+<!-- verify: run skip reason="edit puts the terminal into its own control ('edit'), which the harness cannot step through keystroke by keystroke; the file it produces is staged directly below instead" -->
+```sh
+edit /root/backup.sh
 ```
 
-Paste this into the editor:
+Paste this into the editor. Use full paths in a script that cron runs:
 
 <!-- verify: file=/root/backup.sh -->
 ```sh
 #!/bin/sh
-cp notes.txt notes.bak
+cp /root/notes.txt /root/notes.bak
 ```
 
 Press Tab to save, then Escape to leave the editor. If it asks "Save
@@ -44,12 +39,12 @@ answer `y`.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1459-1462;1537-1559 -->
 
-**3. Make it executable, then try it once.** Back at the prompt:
+**3. Make it executable, then try it once.**
 
 <!-- verify: run continue -->
 ```sh
-chmod +x backup.sh
-./backup.sh
+chmod +x /root/backup.sh
+/root/backup.sh
 ```
 
 Nothing is printed either time: that means both worked. Check the backup
@@ -57,38 +52,44 @@ landed:
 
 <!-- verify: run continue -->
 ```sh
-cat notes.bak
+cat /root/notes.bak
 ```
+
+You should see:
+
 <!-- verify: expect -->
 ```text
 my-notes
 ```
 
-**4. Put it on cron.** Type `crontab -e`. This opens the same editor, on
-your own crontab this time.
+**4. Open your crontab.**
 
-<!-- verify: skip reason="crontab -e opens the in-terminal editor (the edit control); vmrun's checkrunner does not answer interactive controls yet" -->
-```console
-# crontab -e
-0 4 * * * /root/backup.sh
+<!-- verify: run skip reason="crontab -e opens the in-terminal editor (the edit control); vmrun's checkrunner does not answer interactive controls yet" -->
+```sh
+crontab -e
 ```
 
-Type that one line, press Tab to save, Escape to leave. The harness cannot
-drive the editor's keystrokes, but it can prove what a saved crontab reads
-back as, once it is on disk:
+**5. Type this line in the editor:**
 
 <!-- verify: file=/var/spool/cron/root -->
 ```sh
 0 4 * * * /root/backup.sh
 ```
+
+Press Tab to save, then Escape to leave.
+
+**6. Check that cron has it:**
+
 <!-- verify: run continue -->
 ```sh
 crontab -l
 ```
+
+You should see:
+
 <!-- verify: expect -->
 ```text
 0 4 * * * /root/backup.sh
-
 ```
 
 The five fields are minute, hour, day of month, month, day of week: `0 4 *
@@ -107,34 +108,65 @@ schedule the job for a time later.
 ```sh
 date
 ```
+
+You should see:
+
 <!-- verify: expect -->
 ```text
 Tue Jun 15 12:00:00 1993
 ```
 
+Your date and time will differ. Pick a time later than what you see, in
+the game's own clock, not the real world's: see [[Scheduling with cron and
+at]].
+
 **2. Schedule a reminder for one o'clock.**
 
 <!-- verify: run continue -->
 ```sh
-echo check-the-generator | at 13:00
+echo "echo check-the-generator" | at 13:00
 ```
+
+You should see:
+
 <!-- verify: expect -->
 ```text
 job 1 at Tue Jun 15 13:00:00 1993
 ```
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSCron.lua:625-655 -->
+**3. At one o'clock, read it.**
+
+<!-- verify: run skip reason="mail delivery for a fired cron/at job needs a clock tick vmrun does not drive; see CeroSecJobs.lua's cronPass/atPass" -->
+```sh
+mail
+```
+
+Cron mails a fired job's own output to the account that scheduled it,
+header and all. The mailbox holds:
+
+```text
+From cron  Tue Jun 15 13:00:00 1993
+Subject: Cron <root@ksp-wiki-01> echo check-the-generator
+
+check-the-generator
+```
+
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSCron.lua:438-453;883-926; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:444-481 -->
 
 ## A weekly job
 
-`@weekly` is short for `0 0 * * 0`, midnight on Sunday. On a crontab line
-(installed the same way as the nightly job above):
+`@weekly` is short for `0 0 * * 0`, midnight on Sunday. Follow steps 4 to 6
+above, with this line instead:
 
-    @weekly /root/backup.sh
+```text
+@weekly /root/backup.sh
+```
 
-means exactly the same as:
+which means exactly the same as:
 
-    0 0 * * 0 /root/backup.sh
+```text
+0 0 * * 0 /root/backup.sh
+```
 
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSCron.lua:166-176 -->
 
@@ -144,3 +176,4 @@ means exactly the same as:
 - [[Scheduling with cron and at]]
 - [[Commands Scheduling]]
 - [[Script Limits]]
+- [[The Editor]]

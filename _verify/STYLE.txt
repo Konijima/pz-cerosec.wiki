@@ -177,40 +177,70 @@ a terminal cannot tell which of those three things to actually DO. The new
 shape, for Recipes and tutorial pages, is numbered steps in prose, each one
 saying WHERE the reader is and WHAT to do, with two kinds of block:
 
-  - A block to type: labeled ```sh```, with NO prompt and NO output in it,
-    so the copy button on GitHub hands the reader exactly what belongs at
-    the keyboard. Multi-line paste at an ordinary shell prompt is not
-    verified (see the note at the end of this section) -- prefer one line
-    per block there, or say "type these one at a time" when more than one
-    line truly belongs together. The editor (`edit`) is a real multi-line
-    box (`setMultipleLine(true)`) and is fine with a whole script pasted at
-    once <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:646-660 -->.
-  - A block for what it prints: labeled ```text```, right after, holding
-    ONLY the output, nothing else. No output at all: skip this block and
-    say so in one sentence ("Nothing is printed: that means it worked."),
-    never leave the reader guessing whether silence is success or a typo.
+  - A block to type: labeled ```sh```, with NO prompt in it, ever -- not
+    even to show who is typing. A leading `#` or `$ ` is not decoration
+    here, it is a shell COMMENT character: the copy button on GitHub would
+    hand the reader a line the shell throws away. Say who is typing in the
+    prose instead (stated once, near the top of the page, is usually
+    enough). A command shown for reading but never replayed (opening the
+    in-terminal editor, anything needing a clock tick vmrun does not have)
+    is still a ```sh``` block with no prompt, marked
+    `<!-- verify: run skip reason="..." -->` -- never a ```console``` block
+    with a `#`/`$` in front, for the same reason. Multi-line paste at an
+    ordinary shell prompt is not verified (see the note at the end of this
+    section) -- prefer one line per block there, or say "type these one at
+    a time" when more than one line truly belongs together. The editor
+    (`edit`) is a real multi-line box (`setMultipleLine(true)`) and is fine
+    with a whole script pasted at once
+    <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:646-660 -->.
+  - A block for what it prints: labeled ```text```, right after, ANNOUNCED
+    by its own sentence, "You should see:", alone on its line, with a blank
+    line before the `<!-- verify: expect -->` comment above the fence (same
+    rule as any other comment -- see "Comments that interrupt a paragraph"
+    above). The block holds ONLY the output, nothing else. No output at
+    all: skip the block and say so in one sentence ("Nothing is printed:
+    that means it worked."), never leave the reader guessing whether
+    silence is success or a typo.
 
 Mark the "to type" block with `<!-- verify: run fresh user=root -->` (new
 machine) or `<!-- verify: run continue -->` (same session as the page's
-last block), and the "what it prints" block, when there is one, with
+last block); mark the block for what it prints, when there is one, with
 `<!-- verify: expect -->` directly above it. The harness replays every line
 of the `run` block as a real command and diffs the combined output against
-the `expect` block, or against nothing if there is no `expect` block --
-which is what keeps "nothing is printed" an honest, checked claim instead
-of a guess. See _verify/README.txt for the exact syntax.
+the `expect` block (trailing blank lines ignored on both sides -- see
+_verify/README.txt, "Trailing blanks"), or against nothing if there is no
+`expect` block, which is what keeps "nothing is printed" an honest, checked
+claim instead of a guess. See _verify/README.txt for the exact syntax.
 
-A file the reader is meant to CREATE (a script to paste into `edit`, not
-type at the prompt) still uses `file=` as before: the block is announced in
-prose ("Paste this into the editor:") and the path is named in the text,
-not left to an invisible comment. The old `fresh` + `file=` stacking rule
-is unchanged.
+Never name the harness, vmrun, or checkrunner in a reader-facing sentence:
+"the harness cannot drive the editor's keystrokes" tells a beginner nothing
+useful and breaks the illusion that this is a real machine. Say what the
+READER should do instead ("Press Tab to save, then Escape to leave.") and
+leave the proof invisible: when a line has to be staged with `file=` so a
+later command can read it back for real, that staging is never mentioned
+in the prose -- the block the reader sees IS the block that gets staged,
+shown exactly once, never twice under two different pretexts.
+
+A file the reader is meant to CREATE (a script to paste into `edit`, or a
+crontab line to type into `crontab -e`) still uses `file=` as before: the
+block is announced in prose ("Paste this into the editor:" / "Type this
+line in the editor:") and the path is named in the text, not left to an
+invisible comment. The old `fresh` + `file=` stacking rule is unchanged.
+
+A script or crontab line meant to run under cron uses ABSOLUTE paths
+throughout, even though a cron job's own working directory happens to be
+the account's home (`SCeroSecJobs.lua`'s `cronFire`, `cwd = home or "/"`) --
+a script gets copied, symlinked and run by hand often enough that "cron
+happens to start here" is not a reason to make that the only place it
+works. Say so once, briefly: "Use full paths in a script that cron runs."
 
 Once a page uses `run` anywhere, EVERY ```sh``` block on that page needs a
 directive (`run` or `file=`); an undirected one is now a hard failure on
 that page (see _verify/README.txt, "(nothing)"), so a typed-command block
-can never silently pass unseen. Pages still in the old console-transcript
-format are untouched: they never mention `run`, so this rule never fires on
-them.
+can never silently pass unseen. The same page may also never use a plain
+4-space indented code block (see _verify/README.txt): every block, of any
+kind, is a labeled fence. Pages still in the old console-transcript format
+are untouched: they never mention `run`, so neither rule fires on them.
 
 Full example (a script run once, at the prompt, no confirmation printed):
 
@@ -227,6 +257,9 @@ Full example (a script run once, at the prompt, no confirmation printed):
     ```sh
     cat /root/notes.bak
     ```
+
+    You should see:
+
     <!-- verify: expect -->
     ```text
     (whatever notes.txt held)

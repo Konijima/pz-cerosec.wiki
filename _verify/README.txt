@@ -107,8 +107,17 @@ fence (no blank line between the two):
       `<!-- verify: expect -->` directive, that block's body is the expected
       COMBINED output of every line in the sh block, byte for byte. With no
       such block, the combined output must be empty -- this is what a page
-      leans on to honestly claim "nothing is printed". See _verify/STYLE.txt,
-      "Recipe format", for the reasoning and a full example.
+      leans on to honestly claim "nothing is printed". Byte-for-byte, except
+      trailing blank lines on both sides are ignored (see "Trailing blanks"
+      below). See _verify/STYLE.txt, "Recipe format", for the reasoning and
+      a full example.
+
+  run skip reason="..."
+      Same shape of block (a command shown to the reader, no prompt), but
+      never replayed -- for a command whose real effect needs something
+      vmrun does not have (a clock tick driving cron/at, a keystroke-by-
+      keystroke editor session such as `edit` or `crontab -e`). Counts as
+      skipped, same as a plain `skip` on a console block.
 
   expect
       Sits above the ```text``` block right after a `run` sh block; see
@@ -129,6 +138,22 @@ Every fence, of any language, must carry a label. A bare ``` opening fence
 used to make the checker walk straight past the fence's whole body,
 terminal-looking transcripts included, without a word. Label anything not
 meant to be replayed ```text; label real sessions ```console or ```sh.
+
+On a page in the new recipe format (one that uses `run` anywhere), a
+4-space indented code block (the plain Markdown kind, no fence at all) is
+also a hard failure, for the same reason a bare fence is: it is invisible
+to this parser, so a block written that way could carry anything and never
+be checked. A line under a list item ('- ' or '1. ') is an ordinary
+paragraph continuation, not flagged. Pages still in the old format may use
+indentation freely, exactly as before.
+
+Trailing blanks
+----------------
+A `run`/`expect` pair ignores blank lines at the very END of both sides
+before comparing. Several commands (writing then `cat`-ing a file, `crontab
+-l`) leave one last empty line as an artifact of how the engine stores
+text, not something a recipe should have to explain to a beginner as part
+of "what you should see". Leading and inner blank lines still count.
 
 Inside a ```console``` block, a line starting with "$ " is a command typed
 by an ordinary user and "# " is a command typed by root; everything up to

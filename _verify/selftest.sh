@@ -59,6 +59,10 @@ expect_pass run-good
 expect_fail run-bare-bad "sh block with no <!-- verify: ... --> directive on a page that uses 'run'"
 expect_fail run-noisy-bad "expected |(missing)|  got |not-silent|"
 expect_fail run-wrong-expect-bad "expected |bye|  got |hi|"
+expect_pass run-skip-good
+expect_fail indent-bad "indented code block (4 spaces after a blank line, outside a list)"
+expect_pass indent-good
+expect_pass trailing-blank-good
 
 if [ "$fail" -ne 0 ]; then
 	echo "selftest.sh: the harness let a known hole back open" >&2

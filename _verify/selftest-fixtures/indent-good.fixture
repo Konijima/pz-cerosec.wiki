@@ -1,0 +1,22 @@
+# Indent good test
+
+<!-- verify: run fresh user=root -->
+```sh
+echo hi
+```
+<!-- verify: expect -->
+```text
+hi
+```
+
+Some equivalent line, shown as an aside:
+
+```text
+0 0 * * 0 /root/backup.sh
+```
+
+A line under a list item is not flagged:
+
+- see below:
+
+    not a code block, just a continuation

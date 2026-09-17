@@ -1,0 +1,11 @@
+# Trailing blank good test
+
+<!-- verify: run fresh user=root -->
+```sh
+echo one line > f
+cat f
+```
+<!-- verify: expect -->
+```text
+one line
+```

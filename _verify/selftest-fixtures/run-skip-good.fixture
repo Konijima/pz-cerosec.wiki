@@ -1,0 +1,15 @@
+# Run skip good test
+
+<!-- verify: run fresh user=root -->
+```sh
+echo hi
+```
+<!-- verify: expect -->
+```text
+hi
+```
+
+<!-- verify: run skip reason="shown for reading, not replayed" -->
+```sh
+edit /root/backup.sh
+```

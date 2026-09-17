@@ -176,10 +176,17 @@ local function parseDirective(directive)
 		-- above a ```sh``` block whose body is typed commands, one per
 		-- line, no '$ '/'# ' prompt -- the "paste this at the prompt"
 		-- recipe block, replayed line by line in sequence.
+		-- 'run skip reason="..."': same shape of block (a command shown to
+		-- the reader), but never replayed -- for a command whose real
+		-- effect needs something vmrun does not have (a clock tick driving
+		-- cron/at, a keystroke-by-keystroke editor session). Counts as
+		-- skipped, same as a console block's plain 'skip'.
 		out.mode = directive:match("^run%s+(%a+)") or "continue"
 		if out.mode == "fresh" then
 			out.user = directive:match("user=(%S+)") or "root"
 			out.password = directive:match("password=(%S+)") or ""
+		elseif out.mode == "skip" then
+			out.reason = directive:match('reason="([^"]*)"') or "(no reason given)"
 		end
 	elseif action == "expect" then
 		-- Marks the ```text``` block right after a 'run' block as its
@@ -236,6 +243,19 @@ local function execWithControls(vm, cmd, report)
 	return actual, true
 end
 
+-- A 'run'/'expect' pair ignores TRAILING blank lines on both sides: the
+-- engine's own file-writing (a trailing "\n" becoming a last empty line
+-- through splitLines) is a storage artifact, not something a beginner's
+-- recipe should have to explain or paste as a mystery empty line at the
+-- bottom of a "you should see" box. Leading and inner blank lines still
+-- matter and are not touched. See _verify/STYLE.txt, "Recipe format".
+local function trimTrailingBlank(list)
+	local out = {}
+	for i = 1, #list do out[i] = list[i] end
+	while #out > 0 and out[#out] == "" do out[#out] = nil end
+	return out
+end
+
 local function diffLines(expected, actual)
 	local out = {}
 	local n = math.max(#expected, #actual)
@@ -287,6 +307,41 @@ local function lintCommentPlacement(path, lines, totals)
 	end
 end
 
+-- A page in the new step-by-step recipe format (see _verify/STYLE.txt,
+-- "Recipe format") never uses a 4-space indented code block: every block a
+-- reader might copy has to be a labeled fence so the harness can see it,
+-- and an indented block is invisible to the fence scanner the same way a
+-- bare ``` used to be. Only fires on a page that already uses 'run'
+-- somewhere (see newFormatPage in checkFile); every other page on the wiki
+-- still uses indentation for a plain "here is the equivalent line" aside
+-- and is untouched. A line right under a list item ('- ' or '1. ') is an
+-- ordinary paragraph continuation, not a stray code block, and is not
+-- flagged.
+local function lintIndentedCode(path, lines, totals, newFormatPage)
+	if not newFormatPage then return end
+	local inCode = false
+	for i, line in ipairs(lines) do
+		if line:match("^```%a*%s*$") then
+			inCode = not inCode
+		elseif not inCode and line:match("^    %S") then
+			local prev = lines[i - 1] or ""
+			if prev:match("^%s*$") then
+				local j = i - 1
+				while j >= 1 and lines[j]:match("^%s*$") do j = j - 1 end
+				local underList = j >= 1 and (lines[j]:match("^%s*[-*+]%s") ~= nil
+					or lines[j]:match("^%s*%d+%.%s") ~= nil)
+				if not underList then
+					io.stderr:write("FAIL " .. path .. ":" .. i ..
+						": indented code block (4 spaces after a blank line, " ..
+						"outside a list) on a page in the new recipe format -- " ..
+						"use a labeled fence instead (see _verify/STYLE.txt)\n")
+					totals.failed = totals.failed + 1
+				end
+			end
+		end
+	end
+end
+
 local function checkFile(path, totals)
 	local text, err = readFile(path)
 	if not text then
@@ -295,7 +350,12 @@ local function checkFile(path, totals)
 		return
 	end
 	local lines = splitLines(text)
+	-- A page that uses 'run' anywhere has opted into the new step-by-step
+	-- recipe format; computed early so both lints below and the block loop
+	-- further down can all key off the same one flag.
+	local newFormatPage = text:find("verify: run", 1, true) ~= nil
 	lintCommentPlacement(path, lines, totals)
+	lintIndentedCode(path, lines, totals, newFormatPage)
 	-- extractBlocks can still raise (an unterminated fence): pcall it so one
 	-- broken page reports FAIL and lets the rest of the run continue instead
 	-- of aborting checkrunner entirely with a path-less Lua error.
@@ -325,11 +385,9 @@ local function checkFile(path, totals)
 
 	local vm = nil
 	local pendingFile = nil -- path staged by a `file=` directive, for the NEXT sh block
-	-- A page that uses 'run' anywhere has opted into the new step-by-step
-	-- recipe format; from then on an sh block with no directive at all is a
-	-- hard failure on THIS page, not silent sample text, so a typed-command
-	-- block can never pass unseen. Pages that never use 'run' are untouched.
-	local newFormatPage = text:find("verify: run", 1, true) ~= nil
+	-- newFormatPage (above): an sh block with no directive at all is a hard
+	-- failure once a page has opted into the new format, so a typed-command
+	-- block can never pass unseen.
 
 	local idx = 1
 	while idx <= #blocks do
@@ -360,6 +418,9 @@ local function checkFile(path, totals)
 					pendingFile = d.filePath
 				elseif d.action == "file" then
 					pendingFile = d.path
+				elseif d.action == "run" and d.mode == "skip" then
+					totals.skipped = totals.skipped + 1
+					io.write("SKIP " .. path .. ":" .. b.line .. ": " .. d.reason .. "\n")
 				elseif d.action == "run" then
 					if d.mode == "fresh" then
 						vm = Vmrun.newMachine()
@@ -399,7 +460,7 @@ local function checkFile(path, totals)
 							expected = nextB.body
 							idx = idx + 1 -- consumed as this block's expected output
 						end
-						local d2 = diffLines(expected, actualAll)
+						local d2 = diffLines(trimTrailingBlank(expected), trimTrailingBlank(actualAll))
 						if #d2 > 0 then
 							blockOk = false
 							for _, l in ipairs(d2) do report[#report + 1] = l end
