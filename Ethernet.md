@@ -34,6 +34,24 @@ drive check and the login prompt. (Not shown here as a live example: this
 wiki's verification harness has no map, so it can only stand up a machine
 with no premises at all, the case above.)
 
+## Carrying a computer outside
+
+The address never moves, because it is a fact about the card, the way a
+hostname is a fact about the machine -- but the wire it is on can. A machine
+carried out of the building it was numbered in keeps its two address bytes
+(somebody may have written them into `/etc/hosts`) and loses the coax: to be
+on a premises' wire, a machine has to be standing IN that premises. Set it
+down on the pavement and `rlogin` to it, or from it to the house, answers
+`No route to host`, and its own `arp -a` comes back empty.
+
+Two machines carried out of the SAME premises and set down together, in a
+base you build or on the same stretch of street, are on a wire again with
+each other, as long as they are within ten tiles of one another on the same
+floor -- and on nobody else's. Nothing is renumbered by any of this: no
+address and no netmask changes.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecNet.lua:1257-1288 -->
+
 ## Hostnames: /etc/hosts
 
 `/etc/hosts` is your OWN list of who is who; nobody publishes one for you.

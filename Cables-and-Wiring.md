@@ -58,11 +58,23 @@ nobody who could not fit it can re-route somebody else's wiring.
 
 ## Running one
 
-You do not need to be indoors to run a cable, and the fixture does not need
-to be open, closed, on or off: a cable lands on the terminals of a box that
-is already fitted, not on the moving part itself.
+For most fixtures you do not need to be indoors to run a cable, and the
+fixture does not need to be open, closed, on or off: a cable lands on the
+terminals of a box that is already fitted, not on the moving part itself.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1217-1237 -->
+
+A door, a window or a curtain is the exception: running a cable to one, or
+cutting it loose, now asks the SAME envelope a module's own fitting or
+removal asks -- you have to be standing inside the room it belongs to, and
+the door or window has to be open (the curtain drawn back). A closed front
+door can no longer be wired, or unwired, from the street: without that
+check, a stranger could stand on the pavement, run a cable to your shut
+front door, and unlock it from a computer he never had to walk in to reach.
+A lamppost, a light switch, an appliance, a generator, a television or a
+radio still asks none of this.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1209-1225,1317 -->
 
 The machine you are cabling to does not have to be switched on either: you
 are wiring a terminal block, not logging in.
@@ -87,10 +99,11 @@ the price, taken from whichever bag it is actually sitting in.
 
 Cutting a cable asks less than running one: nothing about range, nothing
 about how full the fixture's four slots are, and nothing about what you are
-carrying. It only asks whose house it is, and that a cable actually runs
-between that fixture and that machine.
+carrying. It asks whose house it is, that a cable actually runs between
+that fixture and that machine, and -- for a door, window or curtain -- the
+same envelope running one asks: open (or drawn back) and from the inside.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1278-1298 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1278-1298,1352 -->
 
 A bare fixture is not refused here, even though running a cable to one is: if
 the module comes off a fixture that still has a cable on it, cutting the
@@ -115,6 +128,25 @@ anything else changes.
   discovery walks: whichever side no longer names the other is dropped.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:203-209 -->
+
+## A cable a moved computer leaves behind
+
+A cable is written against the SQUARE the machine stood on when you ran it,
+never against the machine itself. Carry the computer off that tile -- to
+another room, another house, or just the next tile over -- and the run does
+not follow it: the fixture's line still points at the empty square, and the
+cable sitting there is now loose.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:308-338 -->
+
+The fixture's own "Link to computer" submenu shows this as "Unlink loose
+cable", with the distance the machine used to be at, instead of making up a
+hostname for an empty tile. Choosing it cuts the cable and hands the wire
+back, one item a tile, same as cutting any other. Put a computer back down
+on that exact square and the run reconnects on its own, the next time the
+machine's discovery walks.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:264-284,341-360 -->
 
 ## Not verified yet
 

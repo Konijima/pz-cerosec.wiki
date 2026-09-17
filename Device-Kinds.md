@@ -25,6 +25,18 @@ onto it before a computer can reach it.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:764-870; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:552-745; 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-162 -->
 
+## Where a sensor watches
+
+A motion sensor's field depends on whether it is standing in a room. Dropped
+inside one, it watches every tile of that room and nothing past its walls,
+however far the room runs. Dropped outdoors, with no room of its own -- a
+base you built, a yard, a street -- it watches a plain radius of tiles
+around itself instead, and any of those tiles that turns out to belong to a
+room is dropped from the field: a sensor set against the outside of a house
+wall never picks up the room behind that wall for free.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSensors.lua:257-312 -->
+
 ## Two names on one fixture
 
 A window and a door can each carry two different device kinds for two

@@ -21,6 +21,14 @@ cat: /dev/radio0: no such file
 
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSRadio.lua:396-398 -->
 
+A machine standing indoors finds any set anywhere in its own room. One
+standing outdoors, with no room of its own, only ever looks one tile around
+itself, and skips any of those tiles that turns out to have a room: a
+computer set down against the outside of a house wall does not pick up the
+set standing in the room on the other side of it.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecRadio.lua:305-349 -->
+
 On a real machine with a set in the room, the same command instead prints the
 frequency in megahertz and one of `on`, `off`, `no power`:
 

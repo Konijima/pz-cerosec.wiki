@@ -69,6 +69,12 @@ been taught yet or are not carrying: a greyed line tells you what to go get.
 
 <!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:31-45 -->
 
+Every greyed line on any of CeroSec's menus, not just this one, says why on
+its own row, in red, under the line itself: never run into the sentence
+before it.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecMenu.lua:134-149 -->
+
 Fitting one needs a screwdriver (`Base.Screwdriver`) in your bag. The
 screwdriver is never consumed or worn down by this job.
 
@@ -140,6 +146,13 @@ their box: a window somebody smashes is still a window and keeps its contact
 you walk away loses nothing.
 
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecFixtures.lua:75-76,141,260 -->
+
+All nine boxes look the same small circuit board on the ground, whichever one
+it is: a Magnetic Contact dropped from a smashed window looks exactly like a
+Door Operator dropped from a sledged door, instead of one of them turning up
+as a lump of scrap metal.
+
+<!-- src: common/media/scripts/items_cerosec.txt:326-449 -->
 
 ## The sandbox options
 
