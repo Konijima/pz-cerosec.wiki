@@ -4,6 +4,11 @@ A computer reaches its own building for free. Anything else, a porch lamp,
 a lamppost, a gate, a generator across the yard, needs a cable somebody paid
 for and ran by hand.
 
+Once a street lamppost's relay is cabled to a machine, it switches on and
+off from that machine exactly like a light switch inside a house.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1992-2008,2036-2043 -->
+
 ## What a cable is
 
 A cable, called a "link" in the code, connects one fixture (something with a

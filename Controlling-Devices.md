@@ -151,6 +151,13 @@ only a contact fitted) in a real building; this wiki's harness has no world
 to build one in, so those exact refusals are quoted from the source in
 [[The dev Directory]] and above rather than replayed here.
 
+A street lamppost with a relay wired to it answers `dev lightN on` and `off`
+the same way a light switch inside a house does, as long as the electrical
+grid is up. `no power` from that lamppost means the grid is down, not that
+the lamppost itself is broken.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1992-2008,2036-2049 -->
+
 ## See Also
 
 - [[The dev Directory]]
