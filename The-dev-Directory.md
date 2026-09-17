@@ -7,11 +7,19 @@ window and appliance a computer can reach shows up here as one entry.
 
 A device shows up under `/dev` only if:
 
-1. It is a fixture the machine can physically reach, its own building's
-   rooms, a bare radius of ten tiles if the computer stands outside any
-   building, or the far end of a [[cable|Cables and Wiring]] somebody ran.
+1. It is a fixture the machine can physically reach: every room of its own
+   building if it stands inside one; if it stands outside any building, a
+   bare radius of ten tiles around it, EXCEPT anything that is in a room, or
+   on a wall facing a room (that belongs to that room's own building, or to a
+   cable, not to open ground); or the far end of a [[cable|Cables and
+   Wiring]] somebody ran (30 tiles at most).
 2. It has at least one [[hardware module|Hardware Modules]] fitted to it, or
    the `HardwareRequired` sandbox option is off.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1423-1465,1400-1412 -->
+
+A base you built with your own hands still has no building, so it keeps its
+plain ten-tile radius, same as before.
 
 `/dev` is rebuilt from scratch at the start of every command you run and torn
 down again once it answers: nothing about the world is ever saved to disk,

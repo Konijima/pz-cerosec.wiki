@@ -5,13 +5,17 @@ Symptom, cause, what to do, for missing devices and phone problems. See [[Troubl
 ## A device is missing from `/dev`
 
 **Cause:** `/dev` is rebuilt each time by walking the building the computer
-stands in (or a small radius if it is not in a building) and listing what it
-finds; a device is missing when:
+stands in, or, if it is not in a building, a ten-tile radius around it that
+skips anything already inside a room or on a wall facing one; a device is
+missing when:
 
-- the machine's own area is not currently loaded; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1364 -->
-- the fixture has no cable run to it, or the run is broken partway; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1330-1335 -->
+- the machine's own area is not currently loaded; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1437 -->
+- the machine stands outside, near a building, and the device is inside that
+  building or on one of its room-facing walls: proximity alone no longer
+  reaches it, only being inside the same building or a cable does; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1400-1412 -->
+- the fixture has no cable run to it, or the run is broken partway; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1316-1341 -->
 - the fixture's hardware module came off, leaving the cable but not the
-  device behind it; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1332-1334 -->
+  device behind it; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1337-1341 -->
 - or a machine already has four cables and a fifth was run to it, which has
   no effect (`LINKS_MAX = 4`, see `docs/DEVICES.md`).
 

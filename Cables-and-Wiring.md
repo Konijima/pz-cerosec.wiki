@@ -1,8 +1,14 @@
 # Cables and Wiring
 
-A computer reaches its own building for free. Anything else, a porch lamp,
-a lamppost, a gate, a generator across the yard, needs a cable somebody paid
-for and ran by hand.
+A computer standing inside a building reaches all of it for free. One
+standing outside reaches a plain ten-tile radius and nothing that is in a
+room or on a room's wall: a building belongs to its own machine, or to a
+cable, never to whoever happens to stand near it. A porch lamp, a lamppost, a
+gate, a generator across the yard, anything one tile past that reach, needs a
+cable somebody paid for and ran by hand, up to 30 tiles.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1423-1465,1400-1412 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecManualAdmin.lua:2115 -->
 
 Once a street lamppost's relay is cabled to a machine, it switches on and
 off from that machine exactly like a light switch inside a house.
