@@ -1,10 +1,10 @@
 # Computer Mod Compatibility
 
 Yes, CeroSec and the Workshop mod *Computer Mod* (id `ComputerModkum`, Workshop
-3725497089) work side by side. This page is about what that actually means on
-one of the eight vanilla desktop computers both mods put their machine on.
+3725497089) work side by side. Both mods build their machine on the same
+eight vanilla desktop computers, so this page says who gets the right-click.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:4-8,43-45 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:4-8;43-45 -->
 
 ## Who owns a computer
 
@@ -43,7 +43,7 @@ shutdown for a CeroSec machine, Computer Mod's own for one of theirs. CeroSec
 never sets Computer Mod's power flag, in either direction; it only ever reads
 it.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:33-34,68-77 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:33-34;68-77 -->
 
 ## What is not shared
 
@@ -52,7 +52,7 @@ computer. CeroSec never writes a single `ComputerMod*` key; the only thing it
 reads from Computer Mod's side is that one power flag, to decide who currently
 owns the machine.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:33-34,68-77 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:33-34;68-77 -->
 
 Loading order between the two mods does not matter. CeroSec looks for
 Computer Mod once, at game start, by its `mod.info` id rather than by any
@@ -67,14 +67,16 @@ eight vanilla desktop objects, CeroSec keeps the click for itself and Computer
 Mod's menu does not appear there at all, regardless of which one (if either)
 is switched on.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:100-125,158-165 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:100-125;158-165 -->
 
 **A future Computer Mod update.** This only works because CeroSec found
 Computer Mod's context menu code exactly where it expects it, at game start.
-If a later Computer Mod release moves or renames that code, CeroSec notices,
-logs it once, and then changes nothing: it takes over no clicks and adds no
-guard, so the two mods' menus simply coexist the way they did before this
-compatibility code existed.
+This is the code that stopped Computer Mod's own menu from switching a
+CeroSec-run computer's screen back off on the next right-click. If a later
+Computer Mod release moves or renames that code, CeroSec notices, logs it
+once, and does not step in at all: both menus may show on a running computer
+again, and that is worth a note on this mod's Workshop page for other
+players.
 
 <!-- src: 42/media/lua/client/CeroSec/CeroSecCompatComputerMod.lua:171-190 -->
 
