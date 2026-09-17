@@ -81,7 +81,7 @@ A pending `shutdown +N` is a real scheduled job, not a timer bolted onto the com
 
 A reboot is the power actually going and coming back: the screen goes dark, the BIOS runs again, and anything that was mounted comes back unmounted (a disk in the drive is still in the drive, but a fresh `mount` is needed). Three seconds is the real-time length of that dark interval.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:687-698;42/media/lua/server/CeroSec/SCeroSecSystem.lua:1080-1121 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:687-698;42/media/lua/server/CeroSec/SCeroSecSystem.lua:1080-1125 -->
 
 ## What survives being switched off
 
@@ -93,7 +93,7 @@ Turning a machine off is not the same as forgetting it. The filesystem, accounts
 - The list of stations the TNC has heard (`MHEARD`), which is memory with no battery behind it on a real TNC-2 too.
 - The screen itself: a dark machine has no console object at all until it is switched on again.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:965-1008 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:987-1033 -->
 
 ## Picking it up and moving it
 

@@ -24,7 +24,7 @@ all; a powered-off one offers only "Turn on computer" instead.
 If there is no CeroSec entry at all, not even "Turn on computer," the object
 under the cursor is not registered as a CeroSec computer in the first place.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:309-367 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:306-381 -->
 
 **What to do:** stand directly in front of it at normal height, and check
 [[Machines and Power]] if it is switched off.

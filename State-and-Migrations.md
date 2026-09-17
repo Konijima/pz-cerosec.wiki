@@ -4,7 +4,7 @@ One sentence: what a machine's saved state holds, the three numbers that version
 
 ## What Is In The State
 
-One plain table per machine, held as `self.os` on the server object and saved as the `os` key of the computer's modData. <!-- src: server/CeroSec/SCeroSecObject.lua:432-434; shared/CeroSec/CeroSecDefs.lua:224 -->
+One plain table per machine, held as `self.os` on the server object and saved as the `os` key of the computer's modData. <!-- src: server/CeroSec/SCeroSecObject.lua:432-434; shared/CeroSec/CeroSecDefs.lua:235 -->
 
 Its real keys, from `CeroSecOS.newState`: <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:15-67 -->
 

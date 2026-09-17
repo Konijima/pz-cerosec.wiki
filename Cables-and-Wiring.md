@@ -62,7 +62,7 @@ For most fixtures you do not need to be indoors to run a cable, and the
 fixture does not need to be open, closed, on or off: a cable lands on the
 terminals of a box that is already fitted, not on the moving part itself.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1217-1237 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1209-1226 -->
 
 A door, a window or a curtain is the exception: running a cable to one, or
 cutting it loose, now asks the SAME envelope a module's own fitting or
@@ -122,7 +122,7 @@ anything else changes.
 - **You cut it yourself**, from the fixture's own menu.
 - **A stranger cannot.** With `SafehouseModules` on, only the safehouse's
   owner, its members, or a player with admin rights over safehouses may
-  run or cut a cable there, the same rule that gates fitting a module. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1057-1080;1108-1116 -->
+  run or cut a cable there, the same rule that gates fitting a module. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1057-1080;1108-1109;1118-1133 -->
 - **The two ends stay in step on their own.** The fixture's list and the
   machine's list are kept true to each other the next time the machine's
   discovery walks: whichever side no longer names the other is dropped.

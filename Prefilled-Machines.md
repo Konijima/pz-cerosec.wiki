@@ -18,7 +18,7 @@ Only once: **the first time that specific computer is ever switched on.** The se
 
 Picking a computer up and placing it back down undoes this: the pickup path counts as "no state yet" the next time it is switched on, so it prefills again as though it were new. There is no action reachable by an ordinary player that resets a machine in place; the only reset exists behind the mod's developer debug window, gated the same way every other debug action is.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:788-797; 42/media/lua/server/CeroSec/SCeroSecObject.lua:924-963; 42/media/lua/server/CeroSec/SCeroSecObject.lua:1045-1117; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:141 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:788-797; 42/media/lua/server/CeroSec/SCeroSecObject.lua:924-967; 42/media/lua/server/CeroSec/SCeroSecObject.lua:1045-1117; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:141 -->
 
 ## Picking a profile for a place
 

@@ -25,7 +25,7 @@ This is why the engine can be driven outside the game entirely: `_verify/vmrun.l
 
 ## Where State Lives
 
-Every machine's state is one plain table (filesystem tree, `/etc/passwd`, sessions, floppy drive) stored as `self.os` on the server-side `SCeroSecObject`, which is saved to disk as the `os` key of the `IsoObject`'s modData (`isoObject:getModData()`), listed in `CeroSec.OBJECT_SAVE_KEYS`. <!-- src: server/CeroSec/SCeroSecObject.lua:432-434; shared/CeroSec/CeroSecDefs.lua:224 -->
+Every machine's state is one plain table (filesystem tree, `/etc/passwd`, sessions, floppy drive) stored as `self.os` on the server-side `SCeroSecObject`, which is saved to disk as the `os` key of the `IsoObject`'s modData (`isoObject:getModData()`), listed in `CeroSec.OBJECT_SAVE_KEYS`. <!-- src: server/CeroSec/SCeroSecObject.lua:432-434; shared/CeroSec/CeroSecDefs.lua:235 -->
 
 The client never receives it: `CeroSec.SYSTEM_SAVE_KEYS`/the object's network keys deliberately leave `os` and `console` out, so the client only ever sees the lines the server answers with, never the filesystem itself. <!-- src: server/CeroSec/SCeroSecSystem.lua:88-93 -->
 
@@ -61,7 +61,7 @@ See [[State and Migrations]] for what is inside that table.
 | Add radio/TNC behaviour | `shared/CeroSec/OS/CeroSecOSRadio.lua` |
 | Add a floppy/loot spawn | `server/CeroSec/CeroSecFloppyLoot.lua` |
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1098;1152;1172; 42/media/lua/shared/CeroSec/CeroSecModules.lua:66;136;149; 42/media/lua/shared/CeroSec/CeroSecContent.lua:60;79;198;270; 42/media/sandbox-options.txt; 42/media/lua/shared/Translate/EN; 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:420-421; 42/media/lua/server/CeroSec/SCeroSecSystem.lua -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1098;1152;1172; 42/media/lua/shared/CeroSec/CeroSecModules.lua:66;136;149; 42/media/lua/shared/CeroSec/CeroSecContent.lua:60;79;198;270; 42/media/sandbox-options.txt; 42/media/lua/shared/Translate/EN; 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:422-424; 42/media/lua/server/CeroSec/SCeroSecSystem.lua -->
 
 ## Not Verified Yet
 

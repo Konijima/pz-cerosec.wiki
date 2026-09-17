@@ -50,7 +50,7 @@ Both **Turn on/off computer** and **Use computer** are greyed out with a
 tooltip if the computer is too high to reach, or if you cannot stand at the
 square in front of it.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:339-374; 42/media/lua/shared/Translate/EN/Tooltip.json:3-4 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:346-377; 42/media/lua/shared/Translate/EN/Tooltip.json:3-4 -->
 
 ## Switching it on and sitting down
 

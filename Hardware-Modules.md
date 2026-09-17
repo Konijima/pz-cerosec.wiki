@@ -128,7 +128,7 @@ The "you are indoors" rule above only ever applies to the door, window and
 curtain rows: an appliance, a set, or a generator asks about its OWN state
 (off, or stopped) and nothing about the room around it.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1118-1136,1142-1204; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1134-1152,1158-1199,1228-1247; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
 
 Taking a module off hands you the item back, whole; the server gives it back
 into your hands before it changes anything, and undoes that if the removal

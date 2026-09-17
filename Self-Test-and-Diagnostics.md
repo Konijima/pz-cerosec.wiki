@@ -36,7 +36,7 @@ player sees. It only appears on the right-click menu, under a **CeroSec Dev**
 submenu, for a player whose connection is an admin (or who has the game's own
 debug mode on); for anyone else, that submenu entry does not exist at all.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:410-441; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:141-155 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:414-448; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:141-155 -->
 
 1. Right-click a CeroSec computer (or empty ground, for a window with nothing
    selected).
