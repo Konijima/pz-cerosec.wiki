@@ -14,6 +14,7 @@ on. Your own history keeps the line you typed to connect and nothing you
 typed over there; the far machine's history keeps that, in its own home. The
 editor travels too: `edit` down a session opens the far machine's file and
 saves it there.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:803-816 -->
 
 ## Who is logged in
@@ -57,6 +58,7 @@ its own `/etc/hosts`. A caller with a name in that file shows the name; one
 without shows the bare address or phone number. This is also why nothing your
 own `/etc/hostname` says can be used to talk your way past a trust file (see
 [[Ethernet]]).
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:276-286 -->
 
 ## wtmp and last
@@ -81,11 +83,13 @@ admin    console             Jul  8 14:32  still logged in
 
 The host column names whatever the far end was: a machine name over Ethernet,
 a phone number over a call, a callsign over the radio.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1133-1157 -->
 
 `wtmp begins` is a real, meaningful line here, unlike on an old real Unix box:
 two hundred lines is not many, so a busy machine really does wrap around and
 lose its earliest logins.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1745-1755 -->
 
 ## What the person at the console sees
@@ -99,20 +103,16 @@ There is no silent or hidden connection.
 
 - **Four sessions at once.** A fifth inbound connection is refused
   (`rlogin: connect: Connection refused` over Ethernet, the modem's `BUSY`
-  over the phone, `*** BUSY` over radio).
-  <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:86,1846-1867 -->
+  over the phone, `*** BUSY` over radio). <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:86,1846-1867 -->
 - **Two machines deep.** A chain of `rlogin`s (or a call, or a radio connect
   used the same way) can only go two hops before the third is refused the
-  same way.
-  <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:92,2087-2088 -->
+  same way. <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:92,2087-2088 -->
 - **A session costs the FAR machine, never yours.** A loop left running on
   another computer slows that computer down and leaves yours sitting at an
-  idle prompt.
-  <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:270-274 -->
+  idle prompt. <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:270-274 -->
 - **A session needs a real terminal to hand over.** A crontab line, a
   background job (`&`), or a stage of a pipeline gets a refusal instead of a
-  session, because there is nobody there to hand the far machine's screen to.
-  <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1920-1928 -->
+  session, because there is nobody there to hand the far machine's screen to. <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1920-1928 -->
 
 ## Ending a session
 
@@ -121,6 +121,7 @@ cleanly (`Connection closed.` over Ethernet). Escape while something is
 running over there is that job's own Escape/`^C` and does not end the
 session. The far machine going dark (power lost, picked up, switched off) or
 a `shutdown` typed inside the session ends it too.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:220-226 -->
 
 ## Not verified yet

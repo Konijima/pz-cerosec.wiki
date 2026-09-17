@@ -59,6 +59,7 @@ man: ls: no manual entry
 ## help, and the full list
 
 `help` prints the same information for every command in `/bin` all at once, again read live off the directory rather than off a fixed table, followed by the shell's own built-in words. This build ships just over a hundred documented commands and words in total (81 files in `/bin` plus 25 shell words, per a fresh machine's `help`), and a full dump does not belong on this page; run `help` yourself, or see the [[Command Index]] on this wiki for the browsable list.
+
 <!-- src: vmrun `help` on a fresh machine -->
 
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1098-1130 -->

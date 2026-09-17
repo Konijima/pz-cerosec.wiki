@@ -13,6 +13,7 @@ each link needs, how far it reaches, and how to pick the right one.
 
 A **premises** is not always a building: a house is one premises, but a mall is
 many, one per shop.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:15-30 -->
 
 ## How to choose
@@ -26,6 +27,7 @@ many, one per shop.
 Only Ethernet and the telephone are "network" commands in the Unix sense
 (`rlogin`, `rsh`, `rcp`): they need a route, not a dial tone or a frequency, so
 they never work over the phone or the radio.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:420-423 -->
 
 ## Minimal vocabulary
@@ -41,6 +43,7 @@ they never work over the phone or the radio.
 - **Session**: what you get after `rlogin`, `cu <number>`, or connecting over
   radio and logging in: a shell running on the far machine, showing on your
   screen.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:209-219,589-601; 42/media/lua/shared/CeroSec/OS/CeroSecOSRadio.lua:363-376 -->
 
 ## What none of the three links do

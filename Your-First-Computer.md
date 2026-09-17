@@ -7,23 +7,27 @@ Finding a computer, switching it on, and getting to a login prompt.
 CeroSec runs on the game's own vanilla desktop computers, the ones already
 standing on desks in offices, homes, and shops across Knox County. It does
 not add a new item to look for; it puts a small Unix machine behind a
-computer object that was already there
-<!-- src: 42/mod.info:4 -->.
+computer object that was already there.
+
+<!-- src: 42/mod.info:4 -->
 
 ## Does it need power?
 
 Yes. A computer can only be switched on at a square that has electricity,
 the same test the game uses for a car battery charger: either the square is
-wired to a running generator, or it has grid power and is inside a room
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:12-16; 42/media/lua/server/CeroSec/SCeroSecObject.lua:355-365 -->.
+wired to a running generator, or it has grid power and is inside a room.
 If neither is true, the right-click menu still shows **Turn on computer**,
 but it is greyed out with the tooltip "This computer has no power."
+
 <!-- src: 42/media/lua/shared/Translate/EN/Tooltip.json:2 -->
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:12-16; 42/media/lua/server/CeroSec/SCeroSecObject.lua:355-365 -->
 
 The floppy drive is the one thing on the machine that does not care about
 power: you can insert or eject a disk in a dark computer exactly as you can
-in a lit one, because the slot is mechanical
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:62-64 -->.
+in a lit one, because the slot is mechanical.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:62-64 -->
 
 If the world's sandbox option `CeroSec.HardwareRequired` is on (the
 default), reaching a door, light or other device from the terminal later
@@ -44,8 +48,9 @@ Right-clicking a computer offers, among other options:
 
 Both **Turn on/off computer** and **Use computer** are greyed out with a
 tooltip if the computer is too high to reach, or if you cannot stand at the
-square in front of it
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:339-374; 42/media/lua/shared/Translate/EN/Tooltip.json:3-4 -->.
+square in front of it.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:339-374; 42/media/lua/shared/Translate/EN/Tooltip.json:3-4 -->
 
 ## Switching it on and sitting down
 
@@ -53,17 +58,17 @@ square in front of it
    power, as above). Your character walks to the square in front of the
    screen and throws the switch.
 2. Right-click it again and choose **Use computer**. If there is a chair on
-   that same front square, your character sits in it first
-   <!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:31-56 -->.
+   that same front square, your character sits in it first. <!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:31-56 -->
    The terminal window opens.
 
 ## The login screen
 
 The screen you get is not decoration: the lines it shows are the same ones
 the server wrote the first time anyone opened this particular machine after
-it was switched on, so every player who looks at it sees the same boot
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:831-834 -->. It reads
-something like:
+it was switched on, so every player who looks at it sees the same boot.
+It reads something like:
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:831-834 -->
 
 ```text
 CeroSec BIOS 1.0 -- (c) 1993 CeroSec Systems
@@ -78,22 +83,23 @@ login:
 
 A machine standing on a wired network card, phone line or radio prints an
 extra line under "Booting from hda" for each of those, but a bare, offline
-machine shows exactly the five lines above
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:893-922 -->.
+machine shows exactly the five lines above.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:893-922 -->
 
 ## Logging in for the first time
 
 Type a login name at `login:` and press Enter, then a password at
-`password:` (typed characters are not shown)
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1082-1084 -->.
+`password:` (typed characters are not shown).
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1082-1084 -->
 
 What you type in depends on the sandbox option `CeroSec.PrefilledMachines`
 (on by default, see [[Sandbox Options]]):
 
 - **A machine nobody has switched on before, with that option off**, or any
   machine on a server that turns it off: two open accounts, `root` and
-  `admin`, both with an **empty password**
-  <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:487-496 -->.
+  `admin`, both with an **empty password**. <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:487-496 -->
   Log in as `admin` and press Enter at the password prompt.
 - **A machine nobody has switched on before, with the option on (the
   default)**: the machine comes up prefilled as somebody's, with that

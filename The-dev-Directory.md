@@ -17,11 +17,13 @@ A device shows up under `/dev` only if:
 down again once it answers: nothing about the world is ever saved to disk,
 which is why `/dev` on a machine you have just loaded looks exactly like it
 did when you saved.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:78-89 -->
 
 The one entry that IS on the disk and always there is `/dev/null`, mode 666:
 it reads empty and swallows anything written to it, on a machine standing in
 the middle of nowhere as much as one in a mall.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:253-271 -->
 
 ## Naming
@@ -32,11 +34,13 @@ fixture, from every candidate of that kind sorted by position, and then it is
 written into the machine's own memory for good. A fixture that goes away
 keeps its number spent: nothing already written into a script ever points at
 the wrong door because a light switch was removed.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:51-58 -->
 
 `dev` and `dev <kind>` list devices sorted by kind, then by that trailing
 number, which is why `light10` sorts after `light9` rather than between
 `light1` and `light2`.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1524-1531 -->
 
 ## Every kind, what it reads, what it takes
@@ -63,17 +67,20 @@ permission.
 | radio | radio0 | the aerial's own reading | (none, read-only) | 440 |
 | floppy | fd0 | drive status; see [[Floppy Disks]] | (none through a redirect; `newfs` opens it directly) | 660 |
 | null | null | (always empty) | anything, and discards it | 666 |
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-163,189-192,228-235; 42/media/lua/shared/CeroSec/OS/CeroSecOSDisk.lua:60-77; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1574-1590 -->
 
 A `win` node and a `window` node can both exist on the same physical window:
 `win` is the magnetic contact reading the catch, `window` is the operator
 moving the sash. They are two different kinds because a contact and an
 operator are two different jobs.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:137-142 -->
 
 A door can also carry both a `door` node and a `lock` node for the same
 reason: `door` is what an operator opens and closes, `lock` is the key a
 strike turns.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:23-26 -->
 
 ## The dial
@@ -83,6 +90,7 @@ and a number, written as two words, `channel 203`. The name has to be one of
 the kind's named arguments, the digits have to be seven or fewer (the
 engine's own channel ceiling), and both sides read it through the same
 function so the rule cannot drift between the check and the write.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:165-213 -->
 
 ## Read-only for a second reason
@@ -96,6 +104,7 @@ Two different things both come out as mode 440, but for different reasons:
   writable kind; this one instance just has nothing behind it to carry a
   write out. Root chmodding it to 660 does not help: the write is refused
   in the device's own name, `operation not supported`.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:28-34,214-251 -->
 
 ## Errors
@@ -111,11 +120,13 @@ light0: invalid value
 A refusal about the filesystem rather than the device (removing a node,
 say) keeps the filesystem's own grammar instead: `rm: /dev/light0: is a
 device`.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:90-99 -->
 
 A device the machine remembers but cannot currently reach (dead) is mounted
 but never listed, which is why `cat`ing a number you wrote down long ago can
 say `no such device` while `ls /dev` shows nothing at that name at all.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:73-76 -->
 
 ## Not verified yet

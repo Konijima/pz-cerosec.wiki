@@ -22,8 +22,9 @@ echo: /etc/newfile: permission denied
 
 The same message covers root-only commands (`hostname`, `useradd`, `passwd`
 on someone else's account, and more), always for the same reason: the
-account at the prompt is not allowed to do that
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1192;4645;4700;4779;4796;5348 -->.
+account at the prompt is not allowed to do that.
+
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1192;4645;4700;4779;4796;5348 -->
 
 **What to do:** log in as (or `su` to) an account that owns the file or has
 the right group, or as root for anything root-only. See
@@ -33,11 +34,11 @@ the right group, or as root for anything root-only. See
 ## "command not found"
 
 **Cause:** the shell walked every directory in `PATH`, left to right, and
-none of them had a file by that name with the execute bit set for you
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:5753-5784 -->.
+none of them had a file by that name with the execute bit set for you.
 A typo is the usual reason; an emptied `PATH` is the other one, since `PATH=`
-means "look only in the current directory"
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:5691-5693 -->.
+means "look only in the current directory".
+
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:5753-5784; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:5691-5693 -->
 
 <!-- verify: fresh user=root -->
 ```console
@@ -59,8 +60,7 @@ same.
 
 - Every job shares the machine's per-tick budget with whatever else is
   running on it, so a busy machine makes a script slower, not longer than
-  it needs to be, by spreading its steps over more ticks
-  <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:668-669; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:740;794;825-828 -->.
+  it needs to be, by spreading its steps over more ticks. <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:668-669; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:740;794;825-828 -->
   This alone never kills a job.
 - A job that runs for 300 continuous seconds of processor time with no wait
   in that time is killed outright, with the reason attached to the word
@@ -73,8 +73,9 @@ killed: cpu limit
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:732; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:697-710;820-821 -->
 
 Plain `killed`, with no reason, is what the `kill` command itself leaves
-behind
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:813 -->.
+behind.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:813 -->
 
 **What to do:** a script that legitimately needs to run a long time should
 sleep or wait somewhere in its loop rather than spin; a `killed: cpu limit`
@@ -85,10 +86,10 @@ means it never did. See [[Script Limits]].
 
 **Cause:** the hard disk holds 65536 bytes and 512 nodes total, machine-wide,
 root included, and every write past either ceiling is refused rather than
-half-written
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:147;167-168 -->.
-A floppy has its own, much smaller ceiling of 4096 bytes
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:175 -->.
+half-written.
+A floppy has its own, much smaller ceiling of 4096 bytes.
+
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:147;167-168; 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:175 -->
 
 <!-- verify: fresh user=root -->
 ```console
@@ -138,17 +139,18 @@ cp: over.txt: disk full
 
 **What to do:** run `df`, then remove or shrink files with `rm`. Cron and a
 floppy write fail the same way, with `disk full` and `floppy: disk full`
-respectively
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSCron.lua:779; 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:449 -->.
+respectively.
+
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSCron.lua:779; 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:449 -->
 
 
 ## A file will not copy or link: "file too large"
 
 **Cause:** a single file is capped at 4096 bytes regardless of how much room
-is left on the disk; this is separate from the disk being full
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSFS.lua:722-723;823 -->,
-and `ln` enforces the same ceiling on its own
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1945 -->.
+is left on the disk; this is separate from the disk being full,
+and `ln` enforces the same ceiling on its own.
+
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSFS.lua:722-723;823; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1945 -->
 
 **What to do:** split the content into more than one file.
 

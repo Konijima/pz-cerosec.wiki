@@ -14,6 +14,7 @@ It is seven digits, `NNN-NNNN`:
   in, shared by every subscriber nearby;
 - the last four are derived from the same two numbers your Ethernet address's
   middle is made of, so nobody can type a new one.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:293-314 -->
 
 The BIOS shows it under the drive check, with the premises name behind it when
@@ -25,6 +26,7 @@ Phone line: 555-0417 (CoffeeShop)
 
 A computer in a base you built has no premises the map knows, so it has no
 line at all: `cu` refuses to dial before it even tries.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:315-326,1998 -->
 
 <!-- verify: fresh user=root -->
@@ -51,11 +53,13 @@ login:
 are the **modem** talking, not this machine: they are a Hayes-compatible
 modem's own result codes. `Connected.` and `Disconnected.` are `cu`'s own two
 lines.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1919-1950 -->
 
 Dialling a real machine over a live phone line needs the world (the exchange,
 the far premises, the far machine's own power) behind it, which this wiki's
 single-machine harness has none of.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:2210-2230 -->
 
 ## The ring, and what each outcome means
@@ -71,10 +75,12 @@ A dial is a wait, with nothing on the screen until it is over:
 | `cu: no phone line` | none | the machine never lifted a receiver at all |
 
 The wait costs the machine nothing while it lasts.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1952-1980 -->
 
 Escape while a dial is ringing aborts it with `NO CARRIER`, the same word a
 real modem prints when the receiver goes down before a carrier comes up.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:2011-2022 -->
 
 ## Once you're through
@@ -87,11 +93,13 @@ From `login:` on, it is a session exactly like `rlogin`'s (see
 - **It is slow.** 2400 baud on a sixty-column screen is four lines of text a
   second, well under the machine's own twenty. Nothing is dropped, it just
   arrives in handfuls.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:452,1919-1950 -->
 
 `~.` typed alone on a line at the far machine's prompt hangs up the whole call
 from your end (`cu`'s own escape; it is read here and never sent down the
 line). `exit` on the far machine ends it from that end.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:2011-2022 -->
 
 `rsh` and `rcp` never dial: they need a route, and a phone call is not one.
@@ -116,6 +124,7 @@ never changes afterwards, so a book found in one town and read in another is
 still the first town's book. It lists every premises of that exchange:
 zones the map tags as shops, and, separately, the tenancies of buildings with
 no such zone (the malls).
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecNet.lua:787-945; 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:525-550 -->
 
 Houses are never listed (a white pages line needs a family name the map does

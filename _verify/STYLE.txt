@@ -47,6 +47,45 @@ announced as a feature. Something you believe but have not pinned to a line
 goes in a "Not verified yet" section at the bottom of the page -- never
 stated as fact above the fold.
 
+Comments that interrupt a paragraph
+------------------------------------
+In Markdown (CommonMark/GFM), a line that STARTS with `<!--` opens an HTML
+block. That INTERRUPTS whatever paragraph, list item or table it sits in:
+the page renders as a paragraph cut off mid-sentence, then a new paragraph
+starting with whatever text followed the comment. `_verify/checkrunner.lua`
+fails hard on this for every `.md` file, comment content included, whether
+or not the page has a single ```console``` block.
+
+Wrong (comment glued under a line of prose, sentence continues past it):
+
+    Powering the machine down, and a green terminal opens on a login prompt
+    <!-- src: 42/mod.info:4 -->. It is a real filesystem, real accounts and
+    a real shell behind that prompt.
+
+Right (the sentence ends before the comment; the comment sits alone, after
+a blank line, at the end of the paragraph; several sources for one
+paragraph merge into one comment):
+
+    Powering the machine down, and a green terminal opens on a login
+    prompt. It is a real filesystem, real accounts and a real shell behind
+    that prompt.
+
+    <!-- src: 42/mod.info:4 -->
+
+Inside a list item or a table cell, there is no room for a comment on its
+own line without breaking the item out of the list/table: put it at the
+END of that item's or cell's own line instead, after the text, still with
+the sentence-ending punctuation before it:
+
+    - **A stranger cannot.** With `SafehouseModules` on, only the
+      safehouse's owner, its members, or a player with admin rights over
+      safehouses may run or cut a cable there, the same rule that gates
+      fitting a module. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1057-1080;1108-1116 -->
+
+A `<!-- src: ... -->` or `<!-- verify: ... -->` comment at the very end of
+its line, after real text, is fine either way: it is inline, not opening a
+new HTML block, so it never interrupts anything.
+
 Examples
 --------
 Follow the block convention in _verify/README.txt exactly: a directive

@@ -13,6 +13,7 @@ add to it.
   `projectzomboid.jar` and run under its bundled `jre64`. `tests/kahlua-run.sh`
   looks for it at the Steam default on Linux; set `GAME=` to your
   `projectzomboid` folder if it lives elsewhere.
+
 <!-- src: tests/kahlua-run.sh:24-27 -->
 
 If the game is not installed, the two Kahlua suites cannot run and the whole
@@ -31,6 +32,7 @@ sh tests/run.sh ; echo $?
 own checks are deliberately not piped into anything else, so a pipe can never
 swallow their exit status. Read the exit code, not the last friendly line it
 printed. 0 is a pass; anything else is a fail somewhere above.
+
 <!-- src: tests/run.sh:6 -->
 
 ## What each part of the suite covers
@@ -55,6 +57,7 @@ In the order `run.sh` runs them (sources: each file's own header comment):
 | `kahlua-run.sh` | loads every shipped file on the real Kahlua out of the game's own jar, and runs the self-test's vectors on both VMs to compare the answers (see "Two VMs" below) |
 | `public-check.sh` | this repository is public, so it greps every comment for anything that would identify the machine it was written on |
 | `tools/check-workshop.py` | holds `workshop/workshop.txt` and `workshop/preview.png` to Steam's own size ceilings |
+
 <!-- src: tests/defs_test.lua:1-2; tests/os_test.lua:1-5; tests/migrate_test.lua:2-8; tests/content_test.lua:1-8; tests/manual_test.lua:1-8; tests/terminal_test.lua:1-5; tests/window_test.lua:1-8; tests/hostile_test.lua:1-8; tests/manual_ui_test.lua:1-8; tests/debug_ui_test.lua:1-8; tests/selfcalls-check.sh:3-8; tests/run.sh:28-49; tests/kahlua-check.sh:3-8; tests/kahlua-run.sh:2-11; tests/public-check.sh:2-8; tools/check-workshop.py:2-10 -->
 
 ## Running just one suite
@@ -68,6 +71,7 @@ lua5.1 tests/os_test.lua
 The three shell/Python checks run the same way: `sh tests/selfcalls-check.sh`,
 `sh tests/kahlua-check.sh`, `sh tests/kahlua-run.sh`, `sh tests/public-check.sh`,
 `python3 tools/check-workshop.py`.
+
 <!-- src: tests/run.sh:9-90 -->
 
 ## Reading a failure
@@ -78,6 +82,7 @@ clean, then run the whole suite again before you call it done. `kahlua-run.sh`
 prints the shipped file, the line and the message for a compile or load-time
 error; the stale-vector guard prints a diff and one instruction, run
 `lua5.1 tools/make-selftest-vectors.lua`, never hand-edit the table.
+
 <!-- src: tests/run.sh:36-40 -->
 
 ## Two VMs, and why both matter
@@ -90,6 +95,7 @@ of all eight-digit hashes under Kahlua, and `%` on a big enough quotient gave
 a different number outright, because Kahlua's modulo clamps through a 32-bit
 Java `int` on the way. Both bugs shipped past a fully green `lua5.1` suite in
 the same day before `kahlua-run.sh` existed.
+
 <!-- src: docs/TESTING.md:316-402 -->
 
 So `kahlua-run.sh` loads every shipped file on the real Kahlua out of the

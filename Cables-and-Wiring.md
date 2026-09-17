@@ -11,11 +11,13 @@ A cable, called a "link" in the code, connects one fixture (something with a
 square. It is written on both ends: the fixture remembers which machines it
 answers to, and the machine remembers which squares to go and look at, so
 neither side has to walk the whole map to find the other.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:177-210 -->
 
 A cable to a fixture with nothing on it buys nothing and is refused: a link
 carries a module's device to a machine, and a bare fixture has no device to
 carry.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1257-1260 -->
 
 ## Requirements and limits
@@ -28,16 +30,19 @@ carry.
 | cables on one fixture | 4 at most |
 | skill needed | the highest Electricity level any module already on that fixture needs |
 | tool | a screwdriver (`Base.Screwdriver`), not consumed |
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:211-284,1305-1319 -->
 
 The distance is rounded UP to the next whole tile before the floors are
 added, so a run of twelve and a bit tiles on the flat costs thirteen, and a
 one-tile hop up a single storey costs five (one flat tile plus four for the
 floor). The game never uses a fraction of a tile of wire.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:239-284 -->
 
 Anybody who could fit the module in the first place can run the cable to it;
 nobody who could not fit it can re-route somebody else's wiring.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1300-1313 -->
 
 ## Running one
@@ -45,10 +50,12 @@ nobody who could not fit it can re-route somebody else's wiring.
 You do not need to be indoors to run a cable, and the fixture does not need
 to be open, closed, on or off: a cable lands on the terminals of a box that
 is already fitted, not on the moving part itself.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1217-1237 -->
 
 The machine you are cabling to does not have to be switched on either: you
 are wiring a terminal block, not logging in.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1675-1679 -->
 
 Right-click the fixture and choose to run a cable to a machine (the menu
@@ -57,10 +64,12 @@ position, not its name, so renaming a machine later does not break the run).
 Paying out the reel is a timed action: twelve ticks a tile, capped at 240
 ticks for the longest runs, brought down by three ticks a level of
 Electricity, the same way fitting a module is.
+
 <!-- src: 42/media/lua/client/CeroSec/ISCeroSecLinkAction.lua:100-111 -->
 
 The wire leaves your bags before the cable is written, one item per tile of
 the price, taken from whichever bag it is actually sitting in.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1701-1719 -->
 
 ## Cutting one
@@ -69,16 +78,19 @@ Cutting a cable asks less than running one: nothing about range, nothing
 about how full the fixture's four slots are, and nothing about what you are
 carrying. It only asks whose house it is, and that a cable actually runs
 between that fixture and that machine.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1278-1298 -->
 
 A bare fixture is not refused here, even though running a cable to one is: if
 the module comes off a fixture that still has a cable on it, cutting the
 cable is still allowed, so you are never forced to tear the door down just to
 get your wire back.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1285-1288 -->
 
 Cutting it hands the wire back, one item a tile, into your hands before
 anything else changes.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1721-1732 -->
 
 ## What breaks a link
@@ -86,11 +98,11 @@ anything else changes.
 - **You cut it yourself**, from the fixture's own menu.
 - **A stranger cannot.** With `SafehouseModules` on, only the safehouse's
   owner, its members, or a player with admin rights over safehouses may
-  run or cut a cable there, the same rule that gates fitting a module.
-  <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1057-1080;1108-1116 -->
+  run or cut a cable there, the same rule that gates fitting a module. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1057-1080;1108-1116 -->
 - **The two ends stay in step on their own.** The fixture's list and the
   machine's list are kept true to each other the next time the machine's
   discovery walks: whichever side no longer names the other is dropped.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:203-209 -->
 
 ## Not verified yet

@@ -25,6 +25,7 @@ the experience it pays:
 "Job time" and "skill" are relative: a contact is two wires and a magnet, an
 operator is a motor, an arm and a limit switch, and the timed action's real
 length comes down as your Electricity skill goes up (see below).
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:436-521 -->
 
 ## What each box actually buys
@@ -47,11 +48,13 @@ length comes down as your Electricity skill goes up (see below).
 - **Generator Switch**, on a generator: the machine can switch it on and off.
 - **Tuner Control**, on a television or a radio set: the machine can switch
   it and dial a channel.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:898-994 -->
 
 A door or window with only a Magnetic Contact and nothing that can move it
 still shows up as a device, but a write to it is refused with "operation not
 supported": the machine can see it, not touch it.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:28-34 -->
 
 See [[The dev Directory]] for what each module turns into under `/dev`, and
@@ -63,10 +66,12 @@ Nine recipes teach these boxes, one book: `CeroSec.WiringGuide` (the Home
 Automation floppy points you at it). The right-click menu shows every module
 that could physically go on the thing you clicked, even ones you have not
 been taught yet or are not carrying: a greyed line tells you what to go get.
+
 <!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:31-45 -->
 
 Fitting one needs a screwdriver (`Base.Screwdriver`) in your bag. The
 screwdriver is never consumed or worn down by this job.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:517-521 -->
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1571-1576 -->
 
@@ -81,6 +86,7 @@ for repairing a generator, at waist height. The length is the module's own
 job time, brought down by three ticks per level of Electricity you have.
 Taking one off is the same action run the other way, and it is instant work
 that teaches you nothing: only fitting one pays Electricity experience.
+
 <!-- src: 42/media/lua/client/CeroSec/ISCeroSecModuleAction.lua:69-113 -->
 
 Three things about the *fixture itself* have to be true before you can start,
@@ -95,11 +101,13 @@ job finishes:
   to an oven that is cooking. Fit it when the thing is shut or switched off.
 - **Whose house it is.** With the `SafehouseModules` sandbox option on, you
   cannot fit or remove hardware in somebody else's claimed safehouse.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:996-1204 -->
 
 Taking a module off hands you the item back, whole; the server gives it back
 into your hands before it changes anything, and undoes that if the removal
 itself fails, so you never end up with two copies or none.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1614-1637 -->
 
 ## When the fixture goes away
@@ -110,6 +118,7 @@ the floor where the fixture stood, not lost. Two exceptions deliberately keep
 their box: a window somebody smashes is still a window and keeps its contact
 (it now reads `smashed`), and a fixture in a neighbourhood that unloads while
 you walk away loses nothing.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecFixtures.lua:75-76,141,260 -->
 
 ## The sandbox options
@@ -120,6 +129,7 @@ you walk away loses nothing.
   this page off.
 - **`SafehouseModules`** (default off). Turn it on and installing, removing,
   or wiring a cable in somebody else's claimed safehouse is refused.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:433-434,1087-1101; 42/media/sandbox-options.txt:24,77 -->
 
 ## Not verified yet

@@ -8,13 +8,10 @@ Symptom, cause, what to do, for missing devices and phone problems. See [[Troubl
 stands in (or a small radius if it is not in a building) and listing what it
 finds; a device is missing when:
 
-- the machine's own area is not currently loaded
-  <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1364 -->;
-- the fixture has no cable run to it, or the run is broken partway
-  <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1330-1335 -->;
+- the machine's own area is not currently loaded; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1364 -->
+- the fixture has no cable run to it, or the run is broken partway; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1330-1335 -->
 - the fixture's hardware module came off, leaving the cable but not the
-  device behind it
-  <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1332-1334 -->;
+  device behind it; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1332-1334 -->
 - or a machine already has four cables and a fifth was run to it, which has
   no effect (`LINKS_MAX = 4`, see `docs/DEVICES.md`).
 
@@ -32,8 +29,9 @@ change. See [[Controlling Devices]] and [[Sandbox Options]].
 ## The phone gives no dial tone, or says busy
 
 **Cause:** the exact word printed is decided by whichever end of the call
-answers, using the modem's own vocabulary
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1947-1952 -->:
+answers, using the modem's own vocabulary:
+
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1947-1952 -->
 
 | You see | Meaning |
 | --- | --- |

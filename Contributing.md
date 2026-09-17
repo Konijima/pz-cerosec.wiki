@@ -16,6 +16,7 @@ A behaviour with no 1993 model is only kept as a **declared deviation**:
 listed in `CeroSecOS.DEVIATIONS` and on the in-game Volume 1 page *What is
 not Unix here*. A test checks the two lists against each other in both
 directions, so declaring a deviation in only one place is a red suite.
+
 <!-- src: docs/CONTRIBUTING.md:56-77 -->
 
 ## Repository layout
@@ -32,6 +33,7 @@ The repository root **is** the mod folder, at a real directory under
 - `docs/`: documentation and in-game checklists.
 - `tools/`: generators and checks.
 - `workshop/`: the Steam Workshop page's art and text.
+
 <!-- src: docs/CONTRIBUTING.md:215-231 -->
 
 ## The Lua style, as the code shows it
@@ -47,6 +49,7 @@ The repository root **is** the mod folder, at a real directory under
   is written, never guessed at.
 - `luac5.1 -p <file>` on every file you touch, every time. It catches a
   syntax error and nothing else.
+
 <!-- src: docs/CONTRIBUTING.md:233-253 -->
 
 ### Sources of truth, in order
@@ -63,6 +66,7 @@ The repository root **is** the mod folder, at a real directory under
 Never a decompiled dump, another mod, or an answer that begins "it probably".
 A call that was never proven to exist is a silent `nil` call, not a syntax
 error `luac5.1` would catch.
+
 <!-- src: docs/CONTRIBUTING.md:79-98 -->
 
 ### Kahlua, not lua5.1
@@ -73,6 +77,7 @@ has answered a real question differently from `lua5.1`'s more than once (see
 [[Running the Tests]]). Never evaluate Lua from a file or player input in
 either direction, and never let a player-supplied string reach Lua's own
 pattern matching unescaped, a grep enforces this rule and not a reviewer.
+
 <!-- src: docs/CONTRIBUTING.md:100-121 -->
 
 ## The symlink trap
@@ -89,6 +94,7 @@ git worktree add -b my-change ../cerosec-my-change
 
 Never edit the folder the game is currently loading, and never reset a
 shared branch.
+
 <!-- src: README.md:37-41; docs/CONTRIBUTING.md:202-213 (worktree workflow) -->
 
 ## After a change in `shared/`
@@ -107,12 +113,14 @@ byte on the wire means.
    that reason and no other, put the code back, watch it pass. A suite that
    has never gone red on the bug it claims to catch might be green because
    the code is right, or green because the assertion never runs.
+
 <!-- src: docs/CONTRIBUTING.md:159-174 -->
 3. Update `CHANGELOG.md`, one line under **Unreleased**, in the words a
    subscriber reads, not the words a commit reads.
 4. If your change touches anything a player sees on the glass, add or
    update the matching step in `docs/PARCOURS-TEST.md` (French; an English
    version is welcome as its own change).
+
 <!-- src: docs/CONTRIBUTING.md:178-190 -->
 5. If your change alters a behaviour the wiki documents, update that page
    too and run `_verify/check.sh` on it before you call the change done, see
@@ -124,6 +132,7 @@ A branch or worktree off `main`, small commits that each leave the mod
 working, a message that says *why* rather than repeating the diff. Open a
 pull request and say plainly what you could **not** verify, an unverified
 claim costs more to unpick later than an honest gap does now.
+
 <!-- src: docs/CONTRIBUTING.md:367-378 -->
 
 ## Not verified yet

@@ -1,0 +1,6 @@
+# Fixture: comment glued mid-paragraph (sain)
+
+Powering the machine down, and a green terminal opens on a login prompt. It
+is a real filesystem, real accounts and a real shell behind that prompt.
+
+<!-- src: 42/mod.info:4 -->

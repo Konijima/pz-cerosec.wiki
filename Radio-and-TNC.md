@@ -30,6 +30,7 @@ frequency in megahertz and one of `on`, `off`, `no power`:
 
 `dev radio` shows the same information the way every other device does, and
 `dev find radio0` outlines the set when there is more than one in the room.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecRadio.lua:301-394 -->
 
 Every station needs a **callsign**, kept as a real file, unlike the address or
@@ -42,6 +43,7 @@ KD4AXR
 
 It ships seeded from the premises key and the machine's own number, root's and
 `644` so root may rewrite it to anything.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSRadio.lua:55-95,367-390 -->
 
 With no radio at all in the room, `cu -l /dev/radio0` refuses before doing
@@ -74,6 +76,7 @@ login:
 Lines with three stars are the TNC talking, not a command you typed:
 `*** CONNECTED to <call>`, `*** DISCONNECTED`, `*** retry count exceeded`, and
 `*** BUSY` for a station that already has a link up.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSRadio.lua:280-321,548-570 -->
 
 ## Commands at `cmd:`
@@ -98,6 +101,7 @@ Three different ways out of a link: **Escape** is the TNC's interrupt key
 stays at `cmd:`; **`~.`** alone on a line is `cu`'s own escape and hangs up
 the whole line, link and `cu` together, and gives the shell back. `exit` on
 the far machine ends it from that end.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSRadio.lua:280-330 -->
 
 ## Frequencies and range
@@ -107,17 +111,20 @@ is on the radio, not the computer, so agreeing a frequency happens off the
 air. The link holds out to the smaller of the two transmit ranges: 7500 tiles
 for a ham set, 8000 for a walkie, measured on x and y with no floor
 difference counted.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecRadio.lua:85-87; 42/media/lua/server/CeroSec/SCeroSecNet.lua:1679-1723 -->
 
 `*** retry count exceeded` is the single answer to every way a connect goes
 unanswered: no such station, either set switched off or unpowered, the wrong
 frequency, out of range, or a part of the county the server has not loaded. A
 station that hears nothing cannot say which.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecNet.lua:1674-1723 -->
 
 A password is asked every time a connect succeeds: a callsign is a file
 anyone with a radio and a text editor can set, so no trust file is ever
 consulted over the air.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecNet.lua:1577 -->
 
 ## What everybody hears
@@ -127,10 +134,12 @@ heard by anybody nearby with a set tuned to it: `KE4QWZ de KD4AXR ***
 CONNECTED`. Changing the eavesdropping risk means changing frequency and
 agreeing the new one off the air; there is no encryption and no private
 channel.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecRadio.lua:109-133 -->
 
 There is no sandbox option for radio range: the ranges are the game's own
 numbers for the game's own sets.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecRadio.lua:85-87 -->
 
 ## Not verified yet

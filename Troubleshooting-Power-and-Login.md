@@ -6,11 +6,11 @@ Symptom, cause, what to do, for getting a computer switched on and logged into. 
 
 **Cause:** the square it stands on has no power, either the grid does not
 reach a proper room there, or nothing is generating power to that room at
-all: the same test the game uses for a car battery charger
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:361-365 -->.
+all: the same test the game uses for a car battery charger.
 A computer that loses power while nobody is nearby is switched off the next
-time it is checked, once a minute, or when its chunk comes back
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:386-389 -->.
+time it is checked, once a minute, or when its chunk comes back.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:361-365; 42/media/lua/server/CeroSec/SCeroSecObject.lua:386-389 -->
 
 **What to do:** get power to the room (grid, or a generator wired to it) and
 try again.
@@ -20,10 +20,11 @@ try again.
 **Cause:** the menu is built by three cheap checks, in order, and stops at
 the first one that fails: too high to reach, no square to stand at while
 using it, or no power. Only a powered-on machine offers "Use computer" at
-all; a powered-off one offers only "Turn on computer" instead
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:309-367 -->.
+all; a powered-off one offers only "Turn on computer" instead.
 If there is no CeroSec entry at all, not even "Turn on computer," the object
 under the cursor is not registered as a CeroSec computer in the first place.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:309-367 -->
 
 **What to do:** stand directly in front of it at normal height, and check
 [[Machines and Power]] if it is switched off.
@@ -50,10 +51,11 @@ one; see [[Accounts and Login]].
 ## The terminal window stays blank
 
 **Cause:** the window shows nothing until the server answers its own "open"
-request, on purpose, rather than inventing a screen ahead of the real state
-<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:305-308 -->.
+request, on purpose, rather than inventing a screen ahead of the real state.
 If ten seconds pass with no answer, the window prints its own explanation
 instead of staying silent:
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:305-308 -->
 
 ```text
 cerosec: no answer from the machine
@@ -62,8 +64,9 @@ cerosec: no answer from the machine
 <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:104;1128-1133 -->
 
 If the machine is off, broken, or newer than the mod understands, the server
-tells the window to close instead of leaving it blank
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:298-300; 42/media/lua/client/CeroSec/CeroSecTerminal.lua:509-512 -->.
+tells the window to close instead of leaving it blank.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:298-300; 42/media/lua/client/CeroSec/CeroSecTerminal.lua:509-512 -->
 
 **What to do:** wait the ten seconds for the timeout message, then try again;
 a machine that keeps failing to answer is worth checking for the causes

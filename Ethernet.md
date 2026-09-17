@@ -11,6 +11,7 @@ shopping mall is split into one premises per shop, because that is how a real
 building like that was wired and phoned in 1993. Every computer of one
 premises shares the same coax and answers on the same phone line; a computer
 in the shop next door is on neither.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:15-30 -->
 
 Your own address and interface come from `ifconfig`. A computer standing in a
@@ -74,6 +75,7 @@ rlogin: 10.4.17.4: No route to host
 `ruptime` and `rwho` are the one exception: they always show names, because
 they are reports the machines broadcast about themselves, not something you
 look up.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:178-179 -->
 
 ## Seeing your neighbours: arp
@@ -112,6 +114,7 @@ The card address (the three pairs of hex after `at`) is derived from the
 network address, not stored: the same machine always answers the same card,
 and there is no `arp -d`, `-s` or `-f` to change one, because there is nothing
 to change.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:1367-1440 -->
 
 A working `arp -a` with real neighbours needs two machines actually wired

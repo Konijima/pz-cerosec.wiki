@@ -5,9 +5,10 @@ from source if you are modding.
 
 ## Installing from the Steam Workshop
 
-CeroSec is published on the Steam Workshop as item `3801094056`
-<!-- src: workshop/workshop.txt:48,171 -->. This wiki documents the mod's
-0.5.0 release; it does not track Workshop version numbers.
+CeroSec is published on the Steam Workshop as item `3801094056`.
+This wiki documents the mod's 0.5.0 release; it does not track Workshop version numbers.
+
+<!-- src: workshop/workshop.txt:48,171 -->
 
 1. Subscribe: <https://steamcommunity.com/sharedfiles/filedetails/?id=3801094056>.
 2. Start Project Zomboid, and either open a save (new or existing) or go to
@@ -55,9 +56,10 @@ holding `mod.info` and the `42` folder is the one the game has to find under
 loader resolves the mod's `media/scripts` files against the folder's real,
 symlink-resolved location while it is still being *found* through the link,
 so every script fails to load with a file-not-found error even though the
-Lua and the translations load fine
-<!-- src: README.md:37-41 -->. Clone (or copy) the repository itself into
-place; do not link to a checkout that lives somewhere else.
+Lua and the translations load fine.
+Clone (or copy) the repository itself into place; do not link to a checkout that lives somewhere else.
+
+<!-- src: README.md:37-41 -->
 
 Enabling a source checkout uses the same three steps as the Workshop copy,
 above.

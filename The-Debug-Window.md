@@ -18,6 +18,7 @@ there when any of three things is true:
    on `zombie.Lua.LuaManager$GlobalObject`).
 3. You are an admin on a multiplayer server, checked by the game's own
    `getAccessLevel()`/`isAccessLevel()` on your character.
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:66-142 -->
 
 The window opens with the right-clicked computer already selected.
@@ -35,6 +36,7 @@ The window opens with the right-clicked computer already selected.
 | **Network** | five sections in one list: ethernet segments, telephone, radio, live remote sessions, and the last fifty things the wire was asked |
 | **Scheduler** | every job on every machine, plus the selected machine's crontab |
 | **Log** | the mod's own log lines, filterable to All, Warnings or Errors |
+
 <!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:165-198 -->
 
 Files, Devices and Scheduler are the three tabs about **one** machine: a
@@ -42,6 +44,7 @@ banner over their list names it, and a combo box in that banner switches
 which machine you are looking at without leaving the tab. Machines is the
 county, not a machine, and it is where you select one; Log is the client's
 own ring and is not about any machine at all.
+
 <!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:200-208 -->
 
 The Machines tab shows only **used** machines by default (switched on, or
@@ -56,6 +59,7 @@ cell contains what you type, taken literally and never as a pattern.
 It refreshes itself every two seconds while open, and the handler comes off
 the moment it closes: a debug window left ticking after it is shut is
 exactly what `tests/debug_ui_test.lua` fails on.
+
 <!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:1994,1999 -->
 
 ## The buttons, and the reset
@@ -67,6 +71,7 @@ note, showing accounts in plaintext, clearing a password, logging in as
 root, running cron immediately, and forcing an unwired premises to wire
 itself. Every button that cannot currently act is greyed, with the reason on
 the line under the list, a refusal from the server included.
+
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecDebug.lua:458-479 -->
 
 **Reset machine** is the one act that cannot be undone: it throws away the
@@ -74,6 +79,7 @@ selected machine's whole state so its very first power-on can happen again,
 which is the only way to retry a prefill that crashed halfway. It needs two
 clicks (the first arms it for five seconds), is refused on any machine that
 is not off, and leaves a disk in the drive exactly where it was.
+
 <!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:72,1611; 42/media/lua/server/CeroSec/SCeroSecDebug.lua:224; 42/media/lua/server/CeroSec/SCeroSecObject.lua:1046-1081 -->
 
 ## The self-test
@@ -89,6 +95,7 @@ lands under the list, in the Log tab at warn for any failing line, and in
 checks and why there are two Kahlua checks (this one, and the
 `selftest.sh` script off the diagnostics floppy that **Give diagnostics
 disk** hands you).
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecSelfTest.lua:542,781 -->
 
 ## Development flags
@@ -99,6 +106,7 @@ manual volumes on the same submenu, for reading them without finding one in
 the world). Both are `false` in every shipped build; a release turns them
 off as one of the last steps before publishing, and a grep across
 `42/media/lua` checks neither crept back on. See [[Release Process]].
+
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:66-79 -->
 
 ## Not verified yet

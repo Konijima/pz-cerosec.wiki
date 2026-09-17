@@ -211,6 +211,43 @@ local function diffLines(expected, actual)
 	return out
 end
 
+-- A line that starts (after leading whitespace) with `<!--` opens an HTML
+-- block in CommonMark/GFM, which INTERRUPTS whatever paragraph, list item
+-- or table it sits inside: the rendered page shows a paragraph cut off mid-
+-- sentence and a new one starting with the leftover punctuation. This runs
+-- on every .md file, fence-aware but independent of ```console```/```sh```
+-- replay, so a page with no example block at all (Home.md, _Sidebar.md) is
+-- still checked. See _verify/STYLE.txt, "Comments that interrupt a
+-- paragraph".
+local function lintCommentPlacement(path, lines, totals)
+	local inCode = false
+	for i, line in ipairs(lines) do
+		if line:match("^```%a*%s*$") then
+			inCode = not inCode
+		elseif not inCode then
+			if line:match("^%s*<!%-%-") then
+				local prev = lines[i - 1] or ""
+				local prevTrim = prev:match("^%s*(.-)%s*$")
+				local prevOk = prevTrim == "" or prevTrim:match("^<!%-%-.*%-%->$") or prevTrim == "```"
+				if not prevOk then
+					io.stderr:write("FAIL " .. path .. ":" .. i ..
+						": comment glued to the previous line with no blank line " ..
+						"between them -- it interrupts the paragraph when rendered " ..
+						"(see _verify/STYLE.txt)\n")
+					totals.failed = totals.failed + 1
+				end
+				local trailing = line:match("%-%->%s*(.-)%s*$")
+				if trailing and trailing ~= "" then
+					io.stderr:write("FAIL " .. path .. ":" .. i ..
+						": text follows --> on the same line -- move the comment " ..
+						"after the text instead (see _verify/STYLE.txt)\n")
+					totals.failed = totals.failed + 1
+				end
+			end
+		end
+	end
+end
+
 local function checkFile(path, totals)
 	local text, err = readFile(path)
 	if not text then
@@ -219,6 +256,7 @@ local function checkFile(path, totals)
 		return
 	end
 	local lines = splitLines(text)
+	lintCommentPlacement(path, lines, totals)
 	-- extractBlocks can still raise (an unterminated fence): pcall it so one
 	-- broken page reports FAIL and lets the rest of the run continue instead
 	-- of aborting checkrunner entirely with a path-less Lua error.

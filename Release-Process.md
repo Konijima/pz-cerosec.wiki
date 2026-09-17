@@ -10,6 +10,7 @@ scripts in the repository.
 The mod is at version **0.5.0** and **is published on the Steam Workshop**
 (item `3801094056`, `visibility=public`). This wiki documents the 0.5.0
 release; it does not track Workshop version numbers.
+
 <!-- src: 42/mod.info:12; workshop/workshop.txt:48,171 -->
 
 ## The version numbers involved
@@ -50,6 +51,7 @@ cut a release. See [[Contributing]] for when those two move instead.
     tools/workshop-sync.sh clean`.
 11. Tag the commit, make the GitHub repository public, open the item page
     and check the media-repo images rendered, then flip the item public.
+
 <!-- src: docs/RELEASE.md:31-61 -->
 
 ## Steps 8 and 9: the two the headless suite cannot do
@@ -76,6 +78,7 @@ from the one being shipped.
   also written to `RESULTS.TXT` on the floppy.
 
 Paste both summaries, with the build's own numbers, into the release notes.
+
 <!-- src: docs/RELEASE.md:79-128 -->
 
 ## What each release changes in an existing world
@@ -90,6 +93,7 @@ option to change a world if the release notes say so.
 - **0.2.0**: `CeroSec.PrefilledMachines` defaults **on**: an untouched
   computer comes up prefilled next time it is switched on. A machine
   already in use is never touched.
+
 <!-- src: docs/RELEASE.md:130-197 -->
 
 ## Closing the changelog and the fixture
@@ -102,6 +106,7 @@ player-facing list grouped New / Fixed / Servers / Interface, ending with a
 link to the full changelog. `python3 tools/changelog-steam.py` still prints
 the newest section as BBCode for reading back, but that is not what goes on
 Steam any more.
+
 <!-- src: docs/RELEASE.md:200-224 -->
 <!-- src: tools/changelog-steam.py:8-17 -->
 
@@ -109,6 +114,7 @@ Steam any more.
 `tests/fixtures/state-v<N>.lua` (`<N>` from `CeroSecOS.STATE_VERSION`).
 **Capture before bumping `STATE_VERSION`**, so the next release has a real
 older save to migrate; never hand-edit a fixture, it is a photograph.
+
 <!-- src: docs/RELEASE.md:226-255 -->
 
 ## Three things that bite
@@ -124,6 +130,7 @@ older save to migrate; never hand-edit a fixture, it is a photograph.
   `Konijima/pz-cerosec-media`; those URLs are already in
   `workshop/workshop.txt`, but they are 404 until that repository is made
   public (checklist step 16, before step 18).
+
 <!-- src: docs/RELEASE.md:257-280 -->
 
 ## The description size ceiling
@@ -136,6 +143,7 @@ tools/check-workshop.py`, run inside `sh tests/run.sh`, now checks the
 joined description (including what it becomes once the ten `# SHOT` slots
 turn into real `[img]` lines), the title and tag lengths, that every tag is
 one the game knows, `visibility=`, and `workshop/preview.png`'s own shape.
+
 <!-- src: docs/RELEASE.md:342-372 -->
 
 ## Not verified yet

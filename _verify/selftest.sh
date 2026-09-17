@@ -53,6 +53,8 @@ expect_pass bare-fence-good
 expect_fail stacked-bad "stacked verify directives"
 expect_pass stacked-good
 expect_fail malformed-console-bad "output line before any '\$ ' or '# ' prompt"
+expect_fail comment-glue-bad "comment glued to the previous line"
+expect_pass comment-glue-good
 
 if [ "$fail" -ne 0 ]; then
 	echo "selftest.sh: the harness let a known hole back open" >&2

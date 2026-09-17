@@ -57,6 +57,7 @@ $ allsafe.sh
 
 Run it with `allsafe.sh` from any directory: `/usr/local/bin` is on every
 machine's `PATH`.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:231-245 -->
 
 ## Check whether the front door is open

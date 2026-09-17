@@ -22,6 +22,7 @@ Add a name for it, as root:
 Now `ping office` and `rlogin office` both work. (This needs a real neighbour
 on the wire to have an address `arp` can report; see [[Ethernet]] for the
 checked no-neighbour case this wiki's harness can actually run.)
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:143-160 -->
 
 ## Call another premises
@@ -121,6 +122,7 @@ $ rcp notes.txt gate:/tmp/notes.txt
 
 Judged by the FAR machine's own permissions and its own 64K disk; expect
 about a kilobyte a second.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSNet.lua:2277-2335 -->
 (`rcp` ends in an order to the server for a second machine; this wiki's
 harness runs one machine at a time, so this recipe is not run live here.)

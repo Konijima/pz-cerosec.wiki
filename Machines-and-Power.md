@@ -20,6 +20,7 @@ Each sprite name also encodes which way the computer is facing (`facingByName`) 
 There are two independent ways to change a machine's power state:
 
 - **The physical switch.** Right-clicking a computer offers "Turn on computer" or "Turn off computer", depending on its current state. This calls the same toggle the terminal commands do.
+
 <!-- src: 42/media/lua/shared/Translate/EN/ContextMenu.json:2-3 -->
 - **From the terminal**, once logged in as `root`: `halt`, `shutdown`, and `reboot` (see below). An ordinary account gets "permission denied".
 

@@ -18,6 +18,7 @@ echo channel 203 > /dev/tv0
 `cat` prints the device's state. A redirect (`>`) writes to it: leading and
 trailing blanks around the value do not matter, `echo on` and `echo "on"`
 land the same way. There is no `>>`; a device has no history to append to.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:1-16,654-660 -->
 
 ## Who may do it
@@ -27,10 +28,12 @@ default: root, and any account in `/etc/passwd`'s `sudo` group (see
 [[Commands Users and Groups]]), can read and write it with no `sudo` typed at
 all. Anybody else gets nothing. `chmod` moves this the same as it moves a
 file's, and a device's mode outlives the command it was set in.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:106-116,214-251 -->
 
 A permission refusal reads `<id>: permission denied`, the device's own name
 first, the same shape every other refusal on this machine wears.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:90-99,646-648,667-669 -->
 
 ## The dev command
@@ -50,12 +53,14 @@ A word after `dev` is a kind if it does not end in a digit, an id if it
 does: every id this machine hands out is a kind with a number stuck on the
 end, and no kind name ends in one. So `dev lock` lists every lock and
 `dev lock9` asks about lock9 specifically.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1533-1539 -->
 
 `dev` with no arguments, or `dev <kind>`, prints a table: id, description,
 position (offset from the machine), side, and state, sixty columns wide. It
 never runs out of room the way `ls -l /dev` can: the id column here is nine
 characters, and `curtain0` fits with room to spare.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1486-1513 -->
 
 ### toggle, a whole kind at once, find, and the dial
@@ -65,6 +70,7 @@ of whatever was last written (a locked door "toggles" to `open`, which the
 world then refuses in its own words if it really is still locked). A device
 with no opposite for its state (a smashed window, a broken stove) answers
 `<id>: cannot toggle` rather than guess.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1551-1590,1638-1662 -->
 
 `dev window close` shuts every window the machine can reach, one line per
@@ -73,6 +79,7 @@ exact same single-device gate `dev window0 close` goes through: the mode,
 the vocabulary and the refusal are all asked per device, and a broadcast is
 not a way past any of them. Any refusal in the set fails the whole command,
 the way `cat a nosuch b` fails; an empty set is no lines and no failure.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1592-1699 -->
 
 `dev find <id>` makes one device show itself in the world for a few seconds:
@@ -80,6 +87,7 @@ a light blinks, a door or window is drawn round. It asks read permission,
 except a light, which asks write permission, since making it blink really
 does switch it. There is no `dev find` on a whole kind: pointing at every
 light at once points at nothing.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:716-747; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1718-1747 -->
 
 A television or radio's channel is set with two words joined into one
@@ -87,6 +95,7 @@ value, name then number: `dev tv0 channel 203`, or `echo channel 203 >
 /dev/tv0`. A bad fourth word on the `dev` line is a typing mistake (the
 usage line); the same text through a redirect has no fourth word to
 separate, so it is one bad value and answers `invalid value` instead.
+
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:165-213; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1748-1783 -->
 
 ## Common errors, verbatim
