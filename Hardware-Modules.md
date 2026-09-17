@@ -78,8 +78,15 @@ screwdriver is never consumed or worn down by this job.
 ## Installing and removing
 
 Right-click the door, window, light switch, curtain, appliance, generator,
-television or radio and open the **CeroSec hardware** submenu. Pick Install
-for a box you are carrying, or Remove for one already fitted.
+television or radio and open the **CeroSec: <thing>** submenu, for example
+**CeroSec: Door**. Pick Install for a box you are carrying, or Remove for one
+already fitted. The same submenu also holds **Link to computer** (see
+[[Cables and Wiring]]): a fixture with a module and a cable both get one entry,
+not two. Hovering the submenu itself highlights the fixture; hovering a line
+under "Link to computer" highlights the computer that line points to instead.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:205-219 -->
+
 
 Fitting one is a timed action: the same generic "Loot" motion the game uses
 for repairing a generator, at waist height. The length is the module's own

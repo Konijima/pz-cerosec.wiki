@@ -18,7 +18,7 @@ The name a player reads on that screen is `Sandbox_CeroSec_<name>`, translated i
 - **On** (the default): a computer only reaches a door, window, lock or
   light that somebody has physically fitted a CeroSec module to (a
   magnetic contact, a relay, an electric strike, or a door operator), and
-  the right-click **CeroSec hardware** submenu that installs and removes
+  the right-click **CeroSec: <thing>** submenu that installs and removes
   those modules is offered on doors, windows and light switches. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:434,563-566; 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:20-22 -->
 - **Off**: every door, window, lock and light in the building is already
   in `/dev`, wired or not, and the hardware submenu does not appear at
