@@ -96,13 +96,20 @@ job finishes:
 - **You are indoors.** You install from inside the building the fixture
   belongs to, not from the street. A generator is the one exception: it has
   to sit outside to begin with.
-- **The thing is in the right state.** You cannot fit an operator to a door
-  while it is standing open, a motor to a curtain that is drawn, or a switch
-  to an oven that is cooking. Fit it when the thing is shut or switched off.
-- **Whose house it is.** With the `SafehouseModules` sandbox option on, you
-  cannot fit or remove hardware in somebody else's claimed safehouse.
+- **The thing is in the right state.** A door, a window or a curtain has to
+  be OPEN (the curtain drawn back); an oven, a washer, a set or a generator
+  has to be OFF. Taking the box off asks the same question. A light switch
+  asks for nothing at all: the plate comes off with the light burning.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:996-1204 -->
+| Fixture | State to install or remove | If it is not |
+| --- | --- | --- |
+| Door, window (contact, strike, operator) | Open | "Open it first." |
+| Curtain, or a door's own sheet | Drawn back (open) | "Draw the curtain back first." |
+| Oven, washer/dryer, television/radio set | Switched off | "Switch it off first." |
+| Generator | Stopped | "Switch it off first." |
+| Light switch (relay) | Any | (never refused) |
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1142-1204; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
 
 Taking a module off hands you the item back, whole; the server gives it back
 into your hands before it changes anything, and undoes that if the removal
