@@ -37,7 +37,7 @@ Press Tab to save, then Escape to leave the editor. If it asks "Save
 modified buffer? (y/n)" first, that only means Escape came before Tab:
 answer `y`.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1459-1462;1537-1559 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1470-1473;1548-1570 -->
 
 **3. Make it executable, then try it once.**
 

@@ -80,7 +80,7 @@ which is the only way to retry a prefill that crashed halfway. It needs two
 clicks (the first arms it for five seconds), is refused on any machine that
 is not off, and leaves a disk in the drive exactly where it was.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:72,1611; 42/media/lua/server/CeroSec/SCeroSecDebug.lua:224; 42/media/lua/server/CeroSec/SCeroSecObject.lua:1046-1081 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:72,1611; 42/media/lua/server/CeroSec/SCeroSecDebug.lua:224; 42/media/lua/server/CeroSec/SCeroSecObject.lua:1073-1108 -->
 
 ## The self-test
 

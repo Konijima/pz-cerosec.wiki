@@ -21,7 +21,7 @@ but it is greyed out with the tooltip "This computer has no power."
 
 <!-- src: 42/media/lua/shared/Translate/EN/Tooltip.json:2 -->
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:12-16; 42/media/lua/server/CeroSec/SCeroSecObject.lua:355-365 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:12-16; 42/media/lua/server/CeroSec/SCeroSecObject.lua:366-376 -->
 
 The floppy drive is the one thing on the machine that does not care about
 power: you can insert or eject a disk in a dark computer exactly as you can
@@ -44,7 +44,7 @@ Right-clicking a computer offers, among other options:
 | **Use computer** | Only appears once the machine is on. Walks you to the machine (sitting down in a chair in front of it, if there is one) and opens the terminal. |
 | **Insert floppy** / **Eject floppy** | Works whether the machine is on or off. |
 
-<!-- src: 42/media/lua/shared/Translate/EN/ContextMenu.json:2-4,10-11; 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:25-56,354-356 -->
+<!-- src: 42/media/lua/shared/Translate/EN/ContextMenu.json:2-4,10-11; 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:25-56,358-360 -->
 
 Both **Turn on/off computer** and **Use computer** are greyed out with a
 tooltip if the computer is too high to reach, or if you cannot stand at the
@@ -68,7 +68,7 @@ the server wrote the first time anyone opened this particular machine after
 it was switched on, so every player who looks at it sees the same boot.
 It reads something like:
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:831-834 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:842-845 -->
 
 ```text
 CeroSec BIOS 1.0 -- (c) 1993 CeroSec Systems
@@ -79,20 +79,20 @@ Booting from hda ...
 login:
 ```
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:835-849; 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:167,499-504 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:846-860; 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:167,499-504 -->
 
 A machine standing on a wired network card, phone line or radio prints an
 extra line under "Booting from hda" for each of those, but a bare, offline
 machine shows exactly the five lines above.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:893-922 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:904-933 -->
 
 ## Logging in for the first time
 
 Type a login name at `login:` and press Enter, then a password at
 `password:` (typed characters are not shown).
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1082-1084 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1093-1095 -->
 
 What you type in depends on the sandbox option `CeroSec.PrefilledMachines`
 (on by default, see [[Sandbox Options]]):

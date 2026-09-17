@@ -28,7 +28,7 @@ A floppy written by a newer build fails the same way, with
 `floppy: newer than this mod`.
 Nothing is lost or converted; the bytes are exactly what they were.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:28; 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:581; 42/media/lua/server/CeroSec/SCeroSecObject.lua:464-493; 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:551; 42/media/lua/shared/CeroSec/OS/CeroSecOSDisk.lua:345 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOS.lua:28; 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:581; 42/media/lua/server/CeroSec/SCeroSecObject.lua:475-504; 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:551; 42/media/lua/shared/CeroSec/OS/CeroSecOSDisk.lua:345 -->
 
 **What to do:** update back to the build that saved it, or a newer one. Never
 downgrade a save you want to keep working on that machine.

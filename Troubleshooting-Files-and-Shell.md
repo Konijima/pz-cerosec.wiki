@@ -60,7 +60,7 @@ same.
 
 - Every job shares the machine's per-tick budget with whatever else is
   running on it, so a busy machine makes a script slower, not longer than
-  it needs to be, by spreading its steps over more ticks. <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:668-669; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:740;794;825-828 -->
+  it needs to be, by spreading its steps over more ticks. <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:679-680; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:740;794;825-828 -->
   This alone never kills a job.
 - A job that runs for 300 continuous seconds of processor time with no wait
   in that time is killed outright, with the reason attached to the word
@@ -70,7 +70,7 @@ same.
 killed: cpu limit
 ```
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:732; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:697-710;820-821 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:743; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:697-710;820-821 -->
 
 Plain `killed`, with no reason, is what the `kill` command itself leaves
 behind.

@@ -20,7 +20,7 @@ machine may take more than 100 of them. A heavier script does not get
 more of the machine, it just takes longer wall-clock time to get its
 share.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:668-669 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:679-680 -->
 
 
 Not verified yet by this wiki's harness: this scheduling happens in the
@@ -29,7 +29,7 @@ the engine calls the harness drives directly, so an infinite loop cannot be
 made to print `killed: cpu limit` here. The numbers and the message above
 are quoted straight from the source cited below.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:668,732; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:816-822; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:697-701 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:679,743; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:816-822; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:697-701 -->
 
 ## Nesting depth
 

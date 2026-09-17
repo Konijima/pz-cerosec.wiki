@@ -10,7 +10,7 @@ all: the same test the game uses for a car battery charger.
 A computer that loses power while nobody is nearby is switched off the next
 time it is checked, once a minute, or when its chunk comes back.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:361-365; 42/media/lua/server/CeroSec/SCeroSecObject.lua:386-389 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:372-376; 42/media/lua/server/CeroSec/SCeroSecObject.lua:397-400 -->
 
 **What to do:** get power to the room (grid, or a generator wired to it) and
 try again.
@@ -38,7 +38,7 @@ on purpose, so a guess cannot tell which half was wrong:
 login incorrect
 ```
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2042-2057; 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:344-349 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2063-2078; 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:344-349 -->
 
 This message comes from the server side of the login screen, not from the
 shell, so it cannot be replayed by this wiki's own bench; the citation above

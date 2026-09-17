@@ -33,7 +33,7 @@ replayed `console` block (the wiki's harness drives command lines, not the
 Tab key's own `complete` order), so it is written here from the code, not
 from a transcript.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSComplete.lua:242-251; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2257-2262 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSComplete.lua:242-251; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2278-2283 -->
 
 **`$((5 % $1))` with a positional parameter.** Also not a real limit: this
 machine's arithmetic reader recognises `$1`..`$9`, `$#`, `$?`, `$$` and

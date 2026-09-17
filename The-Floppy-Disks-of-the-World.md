@@ -36,7 +36,7 @@ Of the eleven, only BBS LIST ships with a file that is deliberately unfinished: 
 
 The first time that disk is put into any machine, the game fills `NUMBERS.TXT` in for real, using the phone numbers of whatever telephone exchange that machine actually belongs to. After that first fill it is left alone for good: the game only ever overwrites the placeholder text itself, so if you've already written your own numbers over it, nothing touches it again. In effect, the numbers on any given copy of BBS LIST are the numbers of wherever it was first plugged in, for good.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:2090-2128,3799-3830,3899; 42/media/lua/server/CeroSec/SCeroSecNet.lua:1001-1027; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1397 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:2090-2128,3799-3830,3899; 42/media/lua/server/CeroSec/SCeroSecNet.lua:1001-1027; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1403 -->
 
 ## Not verified yet
 

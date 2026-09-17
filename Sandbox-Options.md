@@ -19,10 +19,10 @@ The name a player reads on that screen is `Sandbox_CeroSec_<name>`, translated i
   light that somebody has physically fitted a CeroSec module to (a
   magnetic contact, a relay, an electric strike, or a door operator), and
   the right-click **CeroSec: <thing>** submenu that installs and removes
-  those modules is offered on doors, windows and light switches. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:434,563-566; 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:20-22 -->
+  those modules is offered on doors, windows and light switches. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:434,563-566; 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:28-30 -->
 - **Off**: every door, window, lock and light in the building is already
   in `/dev`, wired or not, and the hardware submenu does not appear at
-  all: fitting a module to a device that already works would buy nothing. <!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:20-22 -->
+  all: fitting a module to a device that already works would buy nothing. <!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:28-30 -->
 
 It **fails closed**: `CeroSecModules.required()` treats anything that is
 not the literal value `false` as "required", so a sandbox group that

@@ -4,7 +4,7 @@ One sentence: what a machine's saved state holds, the three numbers that version
 
 ## What Is In The State
 
-One plain table per machine, held as `self.os` on the server object and saved as the `os` key of the computer's modData. <!-- src: server/CeroSec/SCeroSecObject.lua:421-423; shared/CeroSec/CeroSecDefs.lua:224 -->
+One plain table per machine, held as `self.os` on the server object and saved as the `os` key of the computer's modData. <!-- src: server/CeroSec/SCeroSecObject.lua:432-434; shared/CeroSec/CeroSecDefs.lua:224 -->
 
 Its real keys, from `CeroSecOS.newState`: <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:15-67 -->
 
@@ -58,9 +58,9 @@ A hole in the chain (a missing `MIGRATIONS[n]`) is not something a shipped build
 
 If `state.v` is greater than this build's `STATE_VERSION` (or the floppy in the drive is at a `FLOPPY_VERSION` this build cannot read), `migrate` returns `nil, "newer"` and **does not touch the bytes**. <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSState.lua:581-590 -->
 
-What the player sees: the server object remembers this as `self.osNewer = true` (sticky: it stays refused without re-walking the chain every read), and the screen shows `"System newer than firmware: update the mod."` instead of a login prompt. Nothing is written back; putting the newer version of the mod back is the entire repair. <!-- src: server/CeroSec/SCeroSecObject.lua:465-493; server/CeroSec/SCeroSecSystem.lua:675;689-697 -->
+What the player sees: the server object remembers this as `self.osNewer = true` (sticky: it stays refused without re-walking the chain every read), and the screen shows `"System newer than firmware: update the mod."` instead of a login prompt. Nothing is written back; putting the newer version of the mod back is the entire repair. <!-- src: server/CeroSec/SCeroSecObject.lua:476-504; server/CeroSec/SCeroSecSystem.lua:675;689-697 -->
 
-A state the chain *can* read, but that then fails `CeroSecOS.validate`, is a different case ("broken", not "newer") -- the BIOS' own repair path (`SCeroSecObject:restoreOS`) can still migrate it and put `/bin`/`/etc` back while keeping `/home` untouched. Only a state truly newer than this build, or one this build has no chain for at all, gets no repair. <!-- src: server/CeroSec/SCeroSecObject.lua:542-556;558-579 -->
+A state the chain *can* read, but that then fails `CeroSecOS.validate`, is a different case ("broken", not "newer") -- the BIOS' own repair path (`SCeroSecObject:restoreOS`) can still migrate it and put `/bin`/`/etc` back while keeping `/home` untouched. Only a state truly newer than this build, or one this build has no chain for at all, gets no repair. <!-- src: server/CeroSec/SCeroSecObject.lua:553-567;569-590 -->
 
 ## FLOPPY_VERSION
 

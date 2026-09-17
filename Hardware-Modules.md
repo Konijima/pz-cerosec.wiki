@@ -67,7 +67,7 @@ Automation floppy points you at it). The right-click menu shows every module
 that could physically go on the thing you clicked, even ones you have not
 been taught yet or are not carrying: a greyed line tells you what to go get.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:31-45 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:39-53 -->
 
 Every greyed line on any of CeroSec's menus, not just this one, says why on
 its own row, in red, under the line itself: never run into the sentence
@@ -79,7 +79,7 @@ Fitting one needs a screwdriver (`Base.Screwdriver`) in your bag. The
 screwdriver is never consumed or worn down by this job.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:517-521 -->
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1571-1576 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1577-1582 -->
 
 ## Installing and removing
 
@@ -134,7 +134,7 @@ Taking a module off hands you the item back, whole; the server gives it back
 into your hands before it changes anything, and undoes that if the removal
 itself fails, so you never end up with two copies or none.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1614-1637 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1620-1643 -->
 
 ## When the fixture goes away
 

@@ -13,7 +13,7 @@ CeroSec.SPRITES_ON = { ... }
 
 Each sprite name also encodes which way the computer is facing (`facingByName`) and which of the four cardinal directions is "the front", i.e. the square a player has to stand on to use it. A sprite that is not in either table is not a CeroSec machine at all, whatever it looks like.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:163-194;42/media/lua/shared/CeroSec/CeroSecDefs.lua:322-353 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:163-194;42/media/lua/shared/CeroSec/CeroSecDefs.lua:333-364 -->
 
 ## Turning it on and off
 
@@ -43,7 +43,7 @@ player needed: BIOS, any `@reboot` crontab job, all the way to a `login:`
 prompt. See [[halt, shutdown, and reboot|#halt-shutdown-and-reboot]] below for
 what actually turns the switch off.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:354-396;42/media/lua/server/CeroSec/SCeroSecObject.lua:924-927;42/media/lua/server/CeroSec/SCeroSecSystem.lua:3360-3388 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:365-407;42/media/lua/server/CeroSec/SCeroSecObject.lua:935-938;42/media/lua/server/CeroSec/SCeroSecSystem.lua:3360-3388 -->
 
 ## What the screen looks like
 
@@ -81,7 +81,7 @@ A pending `shutdown +N` is a real scheduled job, not a timer bolted onto the com
 
 A reboot is the power actually going and coming back: the screen goes dark, the BIOS runs again, and anything that was mounted comes back unmounted (a disk in the drive is still in the drive, but a fresh `mount` is needed). Three seconds is the real-time length of that dark interval.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:676-687;42/media/lua/server/CeroSec/SCeroSecSystem.lua:1080-1121 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:687-698;42/media/lua/server/CeroSec/SCeroSecSystem.lua:1080-1121 -->
 
 ## What survives being switched off
 

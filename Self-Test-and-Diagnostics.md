@@ -40,7 +40,7 @@ debug mode on); for anyone else, that submenu entry does not exist at all.
 
 1. Right-click a CeroSec computer (or empty ground, for a window with nothing
    selected).
-2. Open **CeroSec Dev**, then its last entry, which opens the Debug Window. <!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:452-461 -->
+2. Open **CeroSec Dev**, then its last entry, which opens the Debug Window. <!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:455-464 -->
 3. Pick the machine to test in the **Machines** tab, then press the
    **Self-Test** button.
 
@@ -49,7 +49,7 @@ the VM the game is actually on, plus a save/round-trip check of the selected
 machine, and adds the two counts together.
 The verdict line looks like this:
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:1645-1658; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2828 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecDebugUI.lua:1645-1658; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2851 -->
 
 ```text
 selftest: PASS 118 FAIL 0
@@ -110,7 +110,7 @@ stayed quiet about a check it could not run would look identical to one that
 passed by accident. Teleport to the machine and press **Self-Test** again:
 the same line turns into `FAIL 0`.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecSelfTest.lua:664-668; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2824-2841 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecSelfTest.lua:664-668; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2847-2864 -->
 
 ## What to send the authors
 

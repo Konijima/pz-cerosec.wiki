@@ -40,7 +40,7 @@ Your character dying does not touch it. What can wipe it is a debug **Reset**
 of that one machine, or a repair after a genuinely broken filesystem; see
 [[Troubleshooting]] and [[Self-Test and Diagnostics]].
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:397-414; 464 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:408-425; 475 -->
 
 ## Does this work in multiplayer, or only singleplayer?
 
@@ -74,7 +74,7 @@ A short command pastes straight into the shell prompt; a script belongs in
 the editor (`edit <file>`), where it must fit both ceilings. See
 [[The Editor]].
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:265-270; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1268,1378-1387 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:265-270; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1279,1389-1398 -->
 
 ## Does the computer's clock follow the game's calendar?
 

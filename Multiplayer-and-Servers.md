@@ -14,7 +14,7 @@ There is no lock on a terminal. Walking up to a machine someone else is already 
 
 The in-game text editor is the one exception, and only a soft one: the first player to open it holds the keyboard, and everyone else watching sees the buffer update but cannot type into it. If that first player walks away or disconnects, editing ownership quietly passes to whoever's still watching, rather than locking the file or ending the session.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:640-747; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:864-1020,1952-1988 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:651-758; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:864-1020,1973-2009 -->
 
 ## The conversation between client and server
 
@@ -40,7 +40,7 @@ The in-game text editor is the one exception, and only a soft one: the first pla
 | `completed` | Answer to a Tab-completion request. |
 | `reopened` | Bring a watcher's window back after a reboot. |
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:304-376,1004-1020,1919-1988; 42/media/lua/client/CeroSec/CCeroSecSystem.lua:57-84 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:304-376,1004-1020,1940-2009; 42/media/lua/client/CeroSec/CCeroSecSystem.lua:57-84 -->
 
 ## Safehouses and hardware modules
 

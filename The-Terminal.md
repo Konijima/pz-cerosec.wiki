@@ -6,13 +6,13 @@ The window that opens when you use a computer: how big it is, what the keys do, 
 
 The screen is 60 columns by 20 rows. When a line you are typing wraps onto a second row, the view shrinks by that many rows so the input line always has room under the last line printed.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1570-1571;42/media/lua/client/CeroSec/CeroSecTerminal.lua:1267-1268 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1581-1582;42/media/lua/client/CeroSec/CeroSecTerminal.lua:1267-1268 -->
 
 ## Typing and the prompt line
 
 At an ordinary shell prompt, the input line takes up to 240 typed characters. That is a different, smaller ceiling than the one inside the editor (see [[The Editor]] and the note on pasting below); it belongs to this one text box.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1268;42/media/lua/client/CeroSec/CeroSecTerminal.lua:660 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1279;42/media/lua/client/CeroSec/CeroSecTerminal.lua:660 -->
 
 ## History
 
@@ -64,7 +64,7 @@ The input line and the editor are both a vanilla game text box (`ISTextEntryBox`
 - The editor's own file limits are smaller and separate: 60 columns per line (no wrapping; a 61st character is refused) and 4096 bytes per file, the same 4096 as the box's own ceiling in edit mode. A script meant to be pasted into `edit` has to fit both.
 - There is no confirmation dialog or "pasted" indicator beyond the character count changing.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:270;42/media/lua/shared/CeroSec/CeroSecDefs.lua:1378-1387;42/media/lua/client/CeroSec/CeroSecTerminal.lua:1011-1012 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:270;42/media/lua/shared/CeroSec/CeroSecDefs.lua:1389-1398;42/media/lua/client/CeroSec/CeroSecTerminal.lua:1011-1012 -->
 
 **Not verified yet:** what a multi-line paste into the shell prompt does (no CeroSec code hooks a paste event; the vanilla box's own behaviour was not exercised here), whether a paste that already exceeds a box's ceiling the moment it lands is truncated or rejected outright, and the exact paste key or gesture on every platform this mod ships on.
 

@@ -41,7 +41,7 @@ pinned to the right when either is true), seventeen rows of your text, a bar
 naming the two keys, and one message line underneath for whatever the
 machine last had to say.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1447-1486 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1458-1497 -->
 
 ## The keys
 
@@ -52,7 +52,7 @@ There are exactly two, because the editor only ever does two things:
 | Tab | Save. Refused with a message on the line below if the file is read-only. |
 | Escape | Leave. If the buffer has unsaved changes, asks "Save modified buffer? (y/n)" first; `y` saves and leaves, `n` leaves without saving, Escape again cancels the question. |
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1459-1462; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1537-1559 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1470-1473; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1548-1570 -->
 
 This is nano's `^O`/`^X` under different keys, not `ex`, and the manual page
 in the machine says so: see [[What Is Not Unix Here]]. Every other key
@@ -81,7 +81,7 @@ Two limits, and they are not the same one:
   hard disk has (`CeroSecOS.MAX_FILE_BYTES`). Past it the editor answers
   "Buffer full: 4096 bytes".
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1375-1379; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1519-1535 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1386-1390; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1530-1546 -->
 
 A third number is cosmetic, not a ceiling: past 2000 typed characters the
 editor starts showing "Buffer full: 2000 typed characters" on the message
@@ -91,7 +91,7 @@ file ceiling above (`configureEntry` sets
 `self.entry:setMaxTextLength(CeroSec.EDIT_MAX_BYTES)` in edit mode),
 enforced together with the 60-character line rule.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1381-1387; 42/media/lua/client/CeroSec/CeroSecTerminal.lua:646-660,1008-1013 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1392-1398; 42/media/lua/client/CeroSec/CeroSecTerminal.lua:646-660,1008-1013 -->
 
 A script meant to be pasted into `edit` has to fit both of the editor's own
 ceilings at once: every line at or under 60 characters, and the whole file
@@ -102,7 +102,7 @@ keystroke that does not make things better, and a backspace always does,
 because a buffer whose Backspace key stopped working on a bad line could
 never be fixed from inside itself.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1488-1513 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1499-1524 -->
 
 ## What a save actually does
 

@@ -18,7 +18,7 @@ Only once: **the first time that specific computer is ever switched on.** The se
 
 Picking a computer up and placing it back down undoes this: the pickup path counts as "no state yet" the next time it is switched on, so it prefills again as though it were new. There is no action reachable by an ordinary player that resets a machine in place; the only reset exists behind the mod's developer debug window, gated the same way every other debug action is.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:777-786; 42/media/lua/server/CeroSec/SCeroSecObject.lua:924-963; 42/media/lua/server/CeroSec/SCeroSecObject.lua:1018-1090; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:141 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:788-797; 42/media/lua/server/CeroSec/SCeroSecObject.lua:924-963; 42/media/lua/server/CeroSec/SCeroSecObject.lua:1045-1117; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:141 -->
 
 ## Picking a profile for a place
 
@@ -26,7 +26,7 @@ A machine's profile is decided from the building it stands in, never rolled at r
 
 A computer with no building around it at all, such as one in a player-built base, never gets a profile and stays bare no matter what the option says.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:403-499; 42/media/lua/server/CeroSec/SCeroSecObject.lua:807-820 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:403-499; 42/media/lua/server/CeroSec/SCeroSecObject.lua:818-831 -->
 
 ## The eleven profiles
 

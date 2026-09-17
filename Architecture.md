@@ -25,7 +25,7 @@ This is why the engine can be driven outside the game entirely: `_verify/vmrun.l
 
 ## Where State Lives
 
-Every machine's state is one plain table (filesystem tree, `/etc/passwd`, sessions, floppy drive) stored as `self.os` on the server-side `SCeroSecObject`, which is saved to disk as the `os` key of the `IsoObject`'s modData (`isoObject:getModData()`), listed in `CeroSec.OBJECT_SAVE_KEYS`. <!-- src: server/CeroSec/SCeroSecObject.lua:421-423; shared/CeroSec/CeroSecDefs.lua:224 -->
+Every machine's state is one plain table (filesystem tree, `/etc/passwd`, sessions, floppy drive) stored as `self.os` on the server-side `SCeroSecObject`, which is saved to disk as the `os` key of the `IsoObject`'s modData (`isoObject:getModData()`), listed in `CeroSec.OBJECT_SAVE_KEYS`. <!-- src: server/CeroSec/SCeroSecObject.lua:432-434; shared/CeroSec/CeroSecDefs.lua:224 -->
 
 The client never receives it: `CeroSec.SYSTEM_SAVE_KEYS`/the object's network keys deliberately leave `os` and `console` out, so the client only ever sees the lines the server answers with, never the filesystem itself. <!-- src: server/CeroSec/SCeroSecSystem.lua:88-93 -->
 
@@ -36,8 +36,8 @@ See [[State and Migrations]] for what is inside that table.
 1. Player types in the terminal's input box; every change fires `CeroSecTerminal:onKeystroke` (a sound and typing-indicator only, nothing sent yet). <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:284;725 -->
 2. Player presses Enter: `CeroSecTerminal:onCommandEntered` reads the line and, in shell mode, calls `self:send("exec", { line = text })`. <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:280;856-884 -->
 3. `CeroSecTerminal:send` hands it to `CCeroSecSystem.instance:sendCommand(self.playerObj, command, args)`, the vanilla `CGlobalObjectSystem` method that packages and ships the packet. <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:314-317 -->
-4. The engine calls `SCeroSecSystem:OnClientCommand` on the server, which looks `"exec"` up in its `Commands` table and dispatches to `Commands.exec`. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:3123-3136;2132 -->
-5. `Commands.exec` re-checks the player is next to the machine and it is on (`consoleFor`/`targetFor`), then hands the typed line to the pure Lua shell engine (`CeroSecOS` in `shared/CeroSec/OS/`) -- the only step that ever touches the filesystem. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2132-2151 -->
+4. The engine calls `SCeroSecSystem:OnClientCommand` on the server, which looks `"exec"` up in its `Commands` table and dispatches to `Commands.exec`. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:3146-3159;2153 -->
+5. `Commands.exec` re-checks the player is next to the machine and it is on (`consoleFor`/`targetFor`), then hands the typed line to the pure Lua shell engine (`CeroSecOS` in `shared/CeroSec/OS/`) -- the only step that ever touches the filesystem. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:2153-2172 -->
 6. The server builds the new screen (`self:screenArgs`) and answers with `self:reply(playerObj, "opened"/"screen"/..., args)`, which on a dedicated server unicasts with `sendServerCommand` and in singleplayer broadcasts on the object channel instead (see [[Client Server Protocol]]). <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:280-294 -->
 7. The client's `Events.OnServerCommand` handler forwards the packet to `CeroSecTerminal.onServerAnswer`, which finds the matching window and calls `CeroSecTerminal:showScreen(args)`. <!-- src: 42/media/lua/client/CeroSec/CCeroSecSystem.lua:78-84; 42/media/lua/client/CeroSec/CeroSecTerminal.lua:1645 -->
 8. `showScreen` sets `self.lines`/`self.prompt` from the packet, and `CeroSecTerminal:render()` draws those lines to the window every frame. <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:468-501;1409 -->
