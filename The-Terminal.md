@@ -72,7 +72,7 @@ The input line and the editor are both a vanilla game text box (`ISTextEntryBox`
 
 `clear` wipes the screen without switching the machine off or ending your session; it is one of the shell's ordinary commands. It hands back a `clear` control for the terminal WINDOW to act on (there is nothing in the OS core's own state for it to change), so vmrun cannot replay it:
 
-<!-- verify: skip reason="clear returns a control for the terminal window to wipe its own screen buffer; there is no window in vmrun, only the OS core" -->
+<!-- verify: fresh user=root -->
 ```console
 $ clear
 ```

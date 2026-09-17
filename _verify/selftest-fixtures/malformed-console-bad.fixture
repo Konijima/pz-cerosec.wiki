@@ -1,0 +1,8 @@
+# Fixture: console block missing its first prompt (fautif)
+
+<!-- verify: fresh user=root -->
+```console
+stray output line before any command
+$ whoami
+root
+```

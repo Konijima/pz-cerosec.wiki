@@ -329,36 +329,51 @@ local function checkFile(path, totals)
 							io.stderr:write("FAIL " .. path .. ":" .. b.line .. ": " ..
 								tostring(turns) .. "\n")
 							totals.failed = totals.failed + 1
-							turns = nil
-						end
-						local blockOk = true
-						local report = {}
-						for _, t in ipairs(turns or {}) do
-							local ok, actual, control = Vmrun.exec(vm, t.cmd)
-							if control ~= nil then
-								report[#report + 1] = "    command '" .. t.cmd ..
-									"' left an unhandled control '" .. tostring(control) ..
-									"' (interactive prompts are not replayable yet; mark this block skip)"
-								blockOk = false
-							end
-							local d2 = diffLines(t.expected, actual)
-							if #d2 > 0 then
-								blockOk = false
-								report[#report + 1] = "    $ " .. t.cmd
-								for _, l in ipairs(d2) do report[#report + 1] = l end
-							end
-						end
-						if blockOk then
-							totals.checked = totals.checked + 1
 						else
-							totals.failed = totals.failed + 1
-							io.write("FAIL " .. path .. ":" .. b.line .. "\n")
-							for _, l in ipairs(report) do io.write(l .. "\n") end
+							local blockOk = true
+							local report = {}
+							for _, t in ipairs(turns) do
+								local ok, actual, control, data = Vmrun.exec(vm, t.cmd)
+								-- A handful of controls have a fixed, screen-free
+								-- meaning this harness CAN replay without a real
+								-- terminal window behind it: 'exit'/'clear' hand
+								-- back no lines of their own (nothing left to
+								-- diff), and a successful 'wall' hands back the
+								-- exact broadcast lines this console's own glass
+								-- would show, which the engine already formats
+								-- deterministically (see vmrun.lua's FIXED_TIME).
+								-- Anything else stays an unhandled control: mark
+								-- that block skip.
+								if control == "exit" or control == "clear" then
+									-- nothing to append; the control itself is
+									-- the whole story
+								elseif control == "wall" and data ~= nil and data.lines ~= nil then
+									for _, l in ipairs(data.lines) do actual[#actual + 1] = l end
+								elseif control ~= nil then
+									report[#report + 1] = "    command '" .. t.cmd ..
+										"' left an unhandled control '" .. tostring(control) ..
+										"' (interactive prompts are not replayable yet; mark this block skip)"
+									blockOk = false
+								end
+								local d2 = diffLines(t.expected, actual)
+								if #d2 > 0 then
+									blockOk = false
+									report[#report + 1] = "    $ " .. t.cmd
+									for _, l in ipairs(d2) do report[#report + 1] = l end
+								end
+							end
+							if blockOk then
+								totals.checked = totals.checked + 1
+							else
+								totals.failed = totals.failed + 1
+								io.write("FAIL " .. path .. ":" .. b.line .. "\n")
+								for _, l in ipairs(report) do io.write(l .. "\n") end
+							end
 						end
 					end
 				else
 					io.stderr:write("FAIL " .. path .. ":" .. b.line ..
-						": unknown verify directive '" .. b.directive .. "'\n")
+						": unknown verify directive '" .. tostring(d.action) .. "'\n")
 					totals.failed = totals.failed + 1
 				end
 			end

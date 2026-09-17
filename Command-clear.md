@@ -14,7 +14,7 @@ None.
 
 ## Example
 
-<!-- verify: skip reason="clear always hands back a 'clear' control instead of printed lines; the harness has no screen to diff a clear against (see _verify/README.txt on controls)" -->
+<!-- verify: fresh user=root -->
 ```console
 $ clear
 ```

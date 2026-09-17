@@ -14,7 +14,7 @@ None.
 
 ## Example
 
-<!-- verify: skip reason="exit always hands back an 'exit' (or, mid-su-stack, an ordinary) control that ends the session; the harness has no session to end and diff afterwards" -->
+<!-- verify: fresh user=root -->
 ```console
 $ exit
 ```

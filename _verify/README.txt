@@ -22,11 +22,19 @@ checkrunner.lua  parses every *.md at the wiki root for fenced ```console```
 check.sh    the entry point. Checks lua5.1 and CEROSEC_MOD are usable, then
             runs checkrunner.lua.
 
+selftest.sh the harness testing itself: replays deliberately broken and
+            deliberately correct fixtures (_verify/selftest-fixtures/,
+            *.fixture so they never become real wiki pages) through
+            check.sh and fails if a known hole (bare fence, stacked
+            directives, a malformed console block) is not caught, or if a
+            good page is wrongly rejected.
+
 Run it
 ------
     _verify/check.sh                  # every page
     _verify/check.sh Some-Page.md     # one page
     CEROSEC_MOD=/path/to/mod _verify/check.sh   # against another checkout
+    _verify/selftest.sh                          # the harness tests itself
 
 Exit code 0 means every classified example matched. Exit code 1 means at
 least one block failed, or the parser itself found nothing where a page
@@ -85,6 +93,21 @@ fence (no blank line between the two):
       no `file=` above it is inert sample text (a script shown for reading)
       and is not run or counted at all.
 
+  fresh ... + file=... (stacked)
+      The only two directives that may stack above one block. Puts them
+      together: opens a fresh machine, then stages that same block's body
+      to `file`'s path, in one shot at the top of a page, without a
+      throwaway login block first. Any other stack of two or more
+      directives over one block is a hard failure -- write one directive
+      per block instead of layering comments (a second comment used to
+      silently replace the first; it is now refused, not swallowed).
+
+Every fence, of any language, must carry a label. A bare ``` opening fence
+(no word after the backticks) is a hard failure, not a silent skip -- it
+used to make the checker walk straight past the fence's whole body,
+terminal-looking transcripts included, without a word. Label anything not
+meant to be replayed ```text; label real sessions ```console or ```sh.
+
 Inside a ```console``` block, a line starting with "$ " is a command typed
 by an ordinary user and "# " is a command typed by root; everything up to
 the next such prompt line is that command's expected output, matched byte
@@ -93,6 +116,21 @@ cosmetic (it tells the reader who is notionally at the keyboard) -- it is
 the fresh/continue directive that actually controls who vmrun is logged in
 as. Keep the two in agreement by hand; the harness does not cross-check them
 against each other.
+
+Three controls the checker already answers
+-------------------------------------------
+Most controls (see "What this does NOT prove" below) are still unhandled and
+force `skip`. Three are not, because checkrunner.lua knows their whole
+meaning without a real terminal window behind it:
+  exit / clear   hand back no lines of their own; the block just needs to
+                 show the command with nothing after it.
+  wall (success) hands back the exact broadcast lines this console's own
+                 glass would show (CeroSecOS.fit'd, deterministic under
+                 vmrun's fixed clock); the checker appends them to that
+                 command's actual output and diffs them like anything else.
+A block whose last command is `exit` should use `continue` (or `fresh`) like
+any other block; there is nothing special to write. Do not mark these three
+`skip` any more -- a page that still does is stale, not cautious.
 
 What this DOES prove
 ---------------------

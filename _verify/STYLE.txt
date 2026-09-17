@@ -55,6 +55,19 @@ vmrun.lua run, never typed from memory or "what it probably prints." Run
 _verify/check.sh before you consider a page done; a red check is not a
 draft, it is a false claim about the mod.
 
+Every fenced block, of ANY language, needs a language label -- a bare ```
+with nothing after it is a hard failure, not a quiet skip. Use ```text for
+sample output or a synopsis box that is never meant to be replayed (a
+command's Usage box, a device readout, a scenario the harness cannot set
+up); use ```console/```sh for the real thing. Never leave a fence bare
+"to be safe" -- an unlabeled fence is invisible to the checker, not neutral.
+
+At most one <!-- verify: ... --> directive sits above a block. The one
+exception: `fresh` immediately followed by `file=`, to open a machine and
+stage its first file in one shot at the top of a page. Any other stack
+(two `skip`s, `fresh` then `skip`, etc.) is refused by check.sh; write one
+directive per block instead of layering comments.
+
 File and link names
 --------------------
 A page's filename is its title with spaces replaced by hyphens:

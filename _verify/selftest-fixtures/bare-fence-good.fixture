@@ -1,0 +1,14 @@
+# Fixture: bare fence (sain)
+
+<!-- verify: fresh user=root -->
+```console
+$ whoami
+root
+```
+
+Same illustration, properly labeled -- not replayed, but no longer invisible:
+
+```text
+$ whoami
+root
+```

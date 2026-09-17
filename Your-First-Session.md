@@ -114,7 +114,7 @@ usage: help
 `login:`
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:705 -->.
 
-<!-- verify: skip reason="exit hands the harness an unhandled 'exit' control; there is nothing left to diff once the session ends" -->
+<!-- verify: continue -->
 ```console
 $ exit
 ```

@@ -22,7 +22,7 @@ $ wall nosuch.txt
 wall: nosuch.txt: no such file
 ```
 
-<!-- verify: skip reason="a successful wall hands back a 'wall' control carrying the broadcast text for every screen; the harness has no other screens to diff the broadcast against" -->
+<!-- verify: continue -->
 ```console
 $ echo "power flicker in bay 3" > notice.txt
 $ wall notice.txt

@@ -1,0 +1,13 @@
+# Fixture: stacked directives (sain -- fresh + file combine)
+
+<!-- verify: fresh user=root -->
+<!-- verify: file=/root/hello.txt -->
+```sh
+hello world
+```
+<!-- verify: continue -->
+```console
+$ cat /root/hello.txt
+hello world
+
+```

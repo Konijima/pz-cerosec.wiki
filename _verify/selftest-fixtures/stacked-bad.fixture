@@ -1,0 +1,8 @@
+# Fixture: stacked directives (fautif)
+
+<!-- verify: skip reason="placeholder" -->
+<!-- verify: fresh user=root -->
+```console
+$ whoami
+root
+```

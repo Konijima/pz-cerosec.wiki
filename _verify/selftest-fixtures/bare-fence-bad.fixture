@@ -1,0 +1,14 @@
+# Fixture: bare fence (fautif)
+
+<!-- verify: fresh user=root -->
+```console
+$ whoami
+root
+```
+
+An illustration whose label got dropped -- this must be a hard failure:
+
+```
+$ whoami
+root
+```
