@@ -36,7 +36,14 @@ end
 
 A machine that is already on and loses power (grid goes down, generator runs dry) is switched off the same way, once a minute, by the server's own sweep. A machine whose chunk is not loaded is left alone rather than treated as unpowered: the sweep cannot tell "no wire" from "nobody has looked lately", so it waits until the chunk, and the question, come back.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:354-396;42/media/lua/server/CeroSec/SCeroSecObject.lua:924-927 -->
+The power switch itself is mechanical, the way an old AT machine's was: an
+outage does not touch it, only a hand does. A machine that loses power this
+way comes back on **by itself**, the same minute the wire is live again, no
+player needed: BIOS, any `@reboot` crontab job, all the way to a `login:`
+prompt. See [[halt, shutdown, and reboot|#halt-shutdown-and-reboot]] below for
+what actually turns the switch off.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:354-396;42/media/lua/server/CeroSec/SCeroSecObject.lua:924-927;42/media/lua/server/CeroSec/SCeroSecSystem.lua:3360-3388 -->
 
 ## What the screen looks like
 
@@ -50,9 +57,15 @@ All three are `root`-only, typed at a logged-in prompt. None of them ask a clien
 
 | Command | What it does |
 | --- | --- |
-| `halt` | Switches the machine off immediately. Same as `shutdown -h now`. |
-| `shutdown` | `shutdown [-h\|-r] now\|+N`. With no flag, halts. `-r` reboots instead. `now` (or nothing) acts immediately; `+N` schedules it N minutes out (up to 1440) and broadcasts a warning, the way a real BSD `shutdown` does. |
-| `reboot` | Switches the machine off, waits three real-world seconds with the screen dark, then boots it back up. |
+| `halt` | Switches the machine off immediately, and switches the power switch itself off with it. Same as `shutdown -h now`. |
+| `shutdown` | `shutdown [-h\|-r] now\|+N`. With no flag, halts (switch off too). `-r` reboots instead. `now` (or nothing) acts immediately; `+N` schedules it N minutes out (up to 1440) and broadcasts a warning, the way a real BSD `shutdown` does. |
+| `reboot` | Switches the machine off, waits three real-world seconds with the screen dark, then boots it back up. Does not touch the power switch: a machine mid-reboot that loses room power in those three seconds still comes back up on its own once the wire is live, no window included. |
+
+A machine turned off this way, whether at the terminal or with the "Turn off
+computer" menu entry, stays off no matter how many times the power comes and
+goes afterward: the switch, not the wire, is what decided.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1167-1174;42/media/lua/server/CeroSec/SCeroSecObject.lua:987-1008 -->
 
 `halt`, `shutdown`, and `reboot` print the same warning line Unix has printed since the seventies, then hand back an order for the SERVER to carry out (there is no machine object in the OS core itself for the line to act on):
 
@@ -86,14 +99,19 @@ Turning a machine off is not the same as forgetting it. The filesystem, accounts
 
 A computer is vanilla furniture underneath, and vanilla's own moveable-item code carries the machine's state along when it is picked up and put back down: the mod mirrors its state into the item's own `modData` on every change, and vanilla's pickup and placement code (`copyTable`, which follows nested tables) carries that mirror with the item, filesystem and all.
 
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:73-90 -->
+
 A computer that gets picked up is treated exactly like one that lost its power:
 
-- It is always off when it lands again, whatever it was doing before.
+- It is always off when it lands again, whatever it was doing before, and its
+  power switch is set to off with it: put back down, it will not restart on
+  its own when it gets power again. A hand has to switch it on, same as a
+  brand new machine.
 - Its facing is reset to whatever the new sprite the player placed says.
 - Any jobs recorded in the carried state are dropped: a job book from a client's copy of the item is not trusted on the server.
 - The floppy disk that was in the drive travels with the machine (it is part of the OS state), but it is unmounted, the same as after any power-off.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:65-90;42/media/lua/server/CeroSec/SCeroSecObject.lua:159-192 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:169-181 -->
 
 ## See Also
 - [[The Terminal]]
