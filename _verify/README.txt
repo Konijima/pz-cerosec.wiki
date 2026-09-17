@@ -90,8 +90,30 @@ fence (no blank line between the two):
   (nothing)
       A ```console``` block with no directive above it is a hard failure:
       every example on this wiki must be classified. A ```sh``` block with
-      no `file=` above it is inert sample text (a script shown for reading)
-      and is not run or counted at all.
+      no directive above it is inert sample text (a script shown for
+      reading) and is not run or counted at all -- UNLESS the page uses
+      `run` anywhere on it (see `run` below), in which case that page has
+      opted into the new step-by-step recipe format and an undirected
+      ```sh``` block becomes a hard failure too: no block passes unseen once
+      a page is in that format.
+
+  run fresh [user=NAME] [password=PW]   / run continue
+      Sits above a ```sh``` block, not a ```console``` one. The block's body
+      is typed commands, ONE PER LINE, with no '$ '/'# ' prompt in front --
+      exactly the text a copy-paste button hands the game, since the prompt
+      itself already shows who is logged in. Each line is replayed in the
+      session in order (same machine rules as fresh/continue above). If the
+      very next fenced block is a ```text``` one carrying its own
+      `<!-- verify: expect -->` directive, that block's body is the expected
+      COMBINED output of every line in the sh block, byte for byte. With no
+      such block, the combined output must be empty -- this is what a page
+      leans on to honestly claim "nothing is printed". See _verify/STYLE.txt,
+      "Recipe format", for the reasoning and a full example.
+
+  expect
+      Sits above the ```text``` block right after a `run` sh block; see
+      `run` above. A ```text``` block with no directive above it, anywhere
+      else on the wiki, is unaffected -- inert sample text, same as always.
 
   fresh ... + file=... (stacked)
       The only two directives that may stack above one block. Puts them

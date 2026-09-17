@@ -1,0 +1,6 @@
+# Run noisy test
+
+<!-- verify: run fresh user=root -->
+```sh
+echo not-silent
+```

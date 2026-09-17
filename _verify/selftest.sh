@@ -55,6 +55,10 @@ expect_pass stacked-good
 expect_fail malformed-console-bad "output line before any '\$ ' or '# ' prompt"
 expect_fail comment-glue-bad "comment glued to the previous line"
 expect_pass comment-glue-good
+expect_pass run-good
+expect_fail run-bare-bad "sh block with no <!-- verify: ... --> directive on a page that uses 'run'"
+expect_fail run-noisy-bad "expected |(missing)|  got |not-silent|"
+expect_fail run-wrong-expect-bad "expected |bye|  got |hi|"
 
 if [ "$fail" -ne 0 ]; then
 	echo "selftest.sh: the harness let a known hole back open" >&2

@@ -1,0 +1,14 @@
+# Run bare test
+
+<!-- verify: run fresh user=root -->
+```sh
+echo hi
+```
+<!-- verify: expect -->
+```text
+hi
+```
+
+```sh
+echo /root/oops.sh
+```

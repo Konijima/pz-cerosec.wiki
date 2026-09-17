@@ -169,6 +169,69 @@ and gates nothing about it except one length message. So:
     script should tell them to check the line/byte count themselves before
     saving.
 
+Recipe format
+-------------
+The old shape for a Recipes/tutorial page was a ```console``` transcript:
+prompt, command, output, all three in one box. A reader who has never used
+a terminal cannot tell which of those three things to actually DO. The new
+shape, for Recipes and tutorial pages, is numbered steps in prose, each one
+saying WHERE the reader is and WHAT to do, with two kinds of block:
+
+  - A block to type: labeled ```sh```, with NO prompt and NO output in it,
+    so the copy button on GitHub hands the reader exactly what belongs at
+    the keyboard. Multi-line paste at an ordinary shell prompt is not
+    verified (see the note at the end of this section) -- prefer one line
+    per block there, or say "type these one at a time" when more than one
+    line truly belongs together. The editor (`edit`) is a real multi-line
+    box (`setMultipleLine(true)`) and is fine with a whole script pasted at
+    once <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:646-660 -->.
+  - A block for what it prints: labeled ```text```, right after, holding
+    ONLY the output, nothing else. No output at all: skip this block and
+    say so in one sentence ("Nothing is printed: that means it worked."),
+    never leave the reader guessing whether silence is success or a typo.
+
+Mark the "to type" block with `<!-- verify: run fresh user=root -->` (new
+machine) or `<!-- verify: run continue -->` (same session as the page's
+last block), and the "what it prints" block, when there is one, with
+`<!-- verify: expect -->` directly above it. The harness replays every line
+of the `run` block as a real command and diffs the combined output against
+the `expect` block, or against nothing if there is no `expect` block --
+which is what keeps "nothing is printed" an honest, checked claim instead
+of a guess. See _verify/README.txt for the exact syntax.
+
+A file the reader is meant to CREATE (a script to paste into `edit`, not
+type at the prompt) still uses `file=` as before: the block is announced in
+prose ("Paste this into the editor:") and the path is named in the text,
+not left to an invisible comment. The old `fresh` + `file=` stacking rule
+is unchanged.
+
+Once a page uses `run` anywhere, EVERY ```sh``` block on that page needs a
+directive (`run` or `file=`); an undirected one is now a hard failure on
+that page (see _verify/README.txt, "(nothing)"), so a typed-command block
+can never silently pass unseen. Pages still in the old console-transcript
+format are untouched: they never mention `run`, so this rule never fires on
+them.
+
+Full example (a script run once, at the prompt, no confirmation printed):
+
+    Open a fresh session as root, then type this to copy the notes file:
+
+    <!-- verify: run fresh user=root -->
+    ```sh
+    cp /root/notes.txt /root/notes.bak
+    ```
+
+    Nothing is printed: that means it worked. Check it landed:
+
+    <!-- verify: run continue -->
+    ```sh
+    cat /root/notes.bak
+    ```
+    <!-- verify: expect -->
+    ```text
+    (whatever notes.txt held)
+    ```
+
 Not verified yet: what a multi-line paste into the shell prompt does (no
 CeroSec code hooks a paste event; the vanilla box's own behaviour was not
 exercised here), whether a paste that already exceeds a box's own ceiling

@@ -1,0 +1,15 @@
+# Run ok test
+
+<!-- verify: run fresh user=root -->
+```sh
+echo hi
+```
+<!-- verify: expect -->
+```text
+hi
+```
+
+<!-- verify: run continue -->
+```sh
+echo silent > /root/x
+```

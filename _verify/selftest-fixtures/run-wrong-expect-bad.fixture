@@ -1,0 +1,10 @@
+# Run wrong expect test
+
+<!-- verify: run fresh user=root -->
+```sh
+echo hi
+```
+<!-- verify: expect -->
+```text
+bye
+```

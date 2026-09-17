@@ -84,7 +84,13 @@ local function extractBlocks(lines)
 		else
 			local fenceType = line:match("^```(%a+)%s*$")
 			local bareFence = line == "```"
-			if fenceType == "console" or fenceType == "sh" then
+			-- A ```text``` fence is captured too, but only when a directive
+			-- sits directly above it (the 'expect' block, holding the
+			-- output a preceding 'run' sh block must match). A bare
+			-- ```text``` with nothing above it is unrelated sample text and
+			-- falls through to the generic skip branch below, unchanged.
+			if fenceType == "console" or fenceType == "sh"
+				or (fenceType == "text" and pending ~= nil) then
 				local startLine = i
 				local body = {}
 				i = i + 1
@@ -165,6 +171,19 @@ local function parseDirective(directive)
 		out.reason = directive:match('reason="([^"]*)"') or "(no reason given)"
 	elseif action == "file" then
 		out.path = directive:match("file=(%S+)")
+	elseif action == "run" then
+		-- 'run fresh [user=NAME] [password=PW]' or 'run continue': sits
+		-- above a ```sh``` block whose body is typed commands, one per
+		-- line, no '$ '/'# ' prompt -- the "paste this at the prompt"
+		-- recipe block, replayed line by line in sequence.
+		out.mode = directive:match("^run%s+(%a+)") or "continue"
+		if out.mode == "fresh" then
+			out.user = directive:match("user=(%S+)") or "root"
+			out.password = directive:match("password=(%S+)") or ""
+		end
+	elseif action == "expect" then
+		-- Marks the ```text``` block right after a 'run' block as its
+		-- expected combined output; see checkFile.
 	end
 	return out
 end
@@ -195,6 +214,26 @@ local function combineDirectives(list, path, line)
 		"') are not supported -- only 'fresh' immediately followed by " ..
 		"'file=' may combine; anything else must be a single directive\n")
 	return { action = "stacked_error" }
+end
+
+-- Runs one command through vm, folding in the three controls the checker
+-- already understands (exit/clear/wall) the same way for a console block's
+-- turns and a 'run' sh block's typed lines alike. Appends a report line and
+-- answers ok=false when the control is anything else (an interactive prompt
+-- the harness cannot step through).
+local function execWithControls(vm, cmd, report)
+	local ok, actual, control, data = Vmrun.exec(vm, cmd)
+	if control == "exit" or control == "clear" then
+		-- nothing to append; the control itself is the whole story
+	elseif control == "wall" and data ~= nil and data.lines ~= nil then
+		for _, l in ipairs(data.lines) do actual[#actual + 1] = l end
+	elseif control ~= nil then
+		report[#report + 1] = "    command '" .. cmd ..
+			"' left an unhandled control '" .. tostring(control) ..
+			"' (interactive prompts are not replayable yet; mark this block skip)"
+		return actual, false
+	end
+	return actual, true
 end
 
 local function diffLines(expected, actual)
@@ -286,9 +325,23 @@ local function checkFile(path, totals)
 
 	local vm = nil
 	local pendingFile = nil -- path staged by a `file=` directive, for the NEXT sh block
+	-- A page that uses 'run' anywhere has opted into the new step-by-step
+	-- recipe format; from then on an sh block with no directive at all is a
+	-- hard failure on THIS page, not silent sample text, so a typed-command
+	-- block can never pass unseen. Pages that never use 'run' are untouched.
+	local newFormatPage = text:find("verify: run", 1, true) ~= nil
 
-	for _, b in ipairs(blocks) do
+	local idx = 1
+	while idx <= #blocks do
+		local b = blocks[idx]
 		if b.type == "sh" then
+			if b.directiveList == nil and newFormatPage then
+				io.stderr:write("FAIL " .. path .. ":" .. b.line ..
+					": sh block with no <!-- verify: ... --> directive on a page " ..
+					"that uses 'run' -- every block must be classified once a page " ..
+					"is in the new recipe format (see _verify/STYLE.txt)\n")
+				totals.failed = totals.failed + 1
+			end
 			local d = combineDirectives(b.directiveList, path, b.line)
 			if d ~= nil then
 				if d.action == "stacked_error" then
@@ -307,6 +360,58 @@ local function checkFile(path, totals)
 					pendingFile = d.filePath
 				elseif d.action == "file" then
 					pendingFile = d.path
+				elseif d.action == "run" then
+					if d.mode == "fresh" then
+						vm = Vmrun.newMachine()
+						if d.user == "root" then
+							Vmrun.login(vm, "root", d.password)
+						else
+							Vmrun.addUser(vm, d.user, d.password)
+							Vmrun.login(vm, d.user, d.password)
+						end
+					elseif vm == nil then
+						io.stderr:write("FAIL " .. path .. ":" .. b.line ..
+							": 'run continue' with no earlier fresh/continue " ..
+							"block on this page\n")
+						totals.failed = totals.failed + 1
+						vm = "broken"
+					end
+					if vm ~= "broken" then
+						local actualAll, report, blockOk = {}, {}, true
+						for _, cmdLine in ipairs(b.body) do
+							if cmdLine:match("%S") then
+								local actual, ctrlOk = execWithControls(vm, cmdLine, report)
+								if not ctrlOk then blockOk = false end
+								for _, l in ipairs(actual) do actualAll[#actualAll + 1] = l end
+							end
+						end
+						-- The 'expect' block, when the very next fenced block is one, is
+						-- this run block's expected combined output. With none, the
+						-- recipe is claiming silence, so the real output must be empty
+						-- too -- otherwise "nothing is printed" would be an unchecked
+						-- claim rather than a proven one.
+						local expected = {}
+						local nextB = blocks[idx + 1]
+						if nextB ~= nil and nextB.type == "text"
+							and nextB.directiveList ~= nil
+							and #nextB.directiveList == 1
+							and nextB.directiveList[1]:match("^expect%s*$") then
+							expected = nextB.body
+							idx = idx + 1 -- consumed as this block's expected output
+						end
+						local d2 = diffLines(expected, actualAll)
+						if #d2 > 0 then
+							blockOk = false
+							for _, l in ipairs(d2) do report[#report + 1] = l end
+						end
+						if blockOk then
+							totals.checked = totals.checked + 1
+						else
+							totals.failed = totals.failed + 1
+							io.write("FAIL " .. path .. ":" .. b.line .. "\n")
+							for _, l in ipairs(report) do io.write(l .. "\n") end
+						end
+					end
 				end
 			end
 			if pendingFile ~= nil then
@@ -416,6 +521,7 @@ local function checkFile(path, totals)
 				end
 			end
 		end
+		idx = idx + 1
 	end
 end
 
