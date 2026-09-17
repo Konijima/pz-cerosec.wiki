@@ -17,11 +17,11 @@ in alphabetical order.
 - **exit status**: the number a command hands back when it finishes: `0` for success, anything else for a particular kind of failure. `true` and `false` are the two commands whose entire job is returning one of these <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:708,823 -->.
 - **file**: the general term for anything a directory can hold: an ordinary file of text or data, a directory itself, or a device under `/dev`.
 - **floppy disk**: a removable disk a computer's drive can hold. Insert or eject one from the computer's own right-click menu, whether the machine is on or not <!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:60-64 -->. See [[Floppy Disks]].
-- **gen** (device kind): a generator under `/dev`, switched on and off and reporting its fuel and condition; needs a Generator Switch fitted <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:623-633 -->. See [[Device Kinds]].
+- **gen** (device kind): a generator under `/dev`, switched on and off and reporting its fuel and condition; needs a Generator Switch fitted <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:629-640 -->. See [[Device Kinds]].
 - **group**: a named set of accounts, used to decide who may do something a single account's own permissions don't cover, such as who counts as an administrator (`wheel`). See [[Commands Users and Groups]].
 - **home directory**: the directory a session starts in right after login, and the one a person's own files live under: `/root` for `root`, `/home/<name>` for everyone else <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:487-496 -->.
 - **hostname**: the name a machine calls itself, shown in its own shell prompt (`user@hostname:path$`) and settable with the `hostname` command. See [[Command Index]].
-- **lock** (device kind): a door's electric lock, thrown or drawn from `/dev`; needs an Electric Strike, and only on a door whose catch actually bites <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:576-583 -->. See [[Device Kinds]].
+- **lock** (device kind): a door's electric lock, thrown or drawn from `/dev`; needs an Electric Strike, and only on a door whose catch actually bites <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:585-587 -->. See [[Device Kinds]].
 - **login**: the name typed at the `login:` prompt to say which account a session is for, and the whole act of typing that name and its password to start a session. See [[Accounts and Login]].
 - **man page**: the description `man <command>` prints for one command: what it does, and its exact usage line <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:752 -->.
 - **module**: a physical piece of hardware (a magnetic contact, a relay, an electric strike, a door operator...) fitted to a door, window, lock or light so a computer can reach it under `/dev`. See [[Hardware Modules]], [[Sandbox Options]].
@@ -46,7 +46,7 @@ in alphabetical order.
 - **TNC**: a terminal node controller, the piece of hardware that lets a machine talk over packet radio. See [[Radio and TNC]].
 - **tv** (device kind): a television set under `/dev`, switched on and off and dialled to a channel; needs a Tuner Control <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:852-864 -->. See [[Device Kinds]].
 - **useradd**: the command that creates a new account (`useradd [-G group] login`), in the wording System V's own tool used in 1989 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:815-816 -->. See [[Commands Users and Groups]].
-- **win** (device kind): a window's own magnetic catch under `/dev`, not the sash; read-only, needs a Magnetic Contact <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:716-719 -->. See [[Device Kinds]].
+- **win** (device kind): a window's own magnetic catch under `/dev`, not the sash; read-only, needs a Magnetic Contact <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:717-724 -->. See [[Device Kinds]].
 - **wtmp / last**: the record of who logged in and out of a machine and when, read back by the `last` command <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:741 -->.
 
 ## See Also

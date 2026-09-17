@@ -74,7 +74,7 @@ Nothing checks whether a station actually broadcasts on the channel you
 asked for: an idle frequency tunes in fine and simply has nothing playing,
 the same as a real dial turned past the last station on the band.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:165-213; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2296-2320 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:165-213; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2402-2407 -->
 
 ## See Also
 

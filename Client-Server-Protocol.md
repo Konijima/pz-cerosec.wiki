@@ -45,7 +45,7 @@ Every `Commands.*` handler re-derives the machine and re-checks it through `comp
 - **Flood/rate limit**: `open` is capped per player per second and per window via `SCeroSecSystem:mayOpen` (an in-memory token-bucket book keyed on `getOnlineID()`), refused silently past the cap -- this guards the packet itself, before a machine is even looked up. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1870-1897;1952-1955 -->
 - **Token match**: a window's every command carries its own token; an answer for a token that no longer matches the live console is dropped by the client (`CeroSecTerminal:isMine`). <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:322-325 -->
 
-`installmodule`, `uninstallmodule`, `linkmodule` and `unlinkmodule` also route through `CeroSecModules.fittingRefusal`/`unlinkRefusal`, which check `SandboxVars.CeroSec.SafehouseModules` (safehouse ownership, tested against the fixture's own square) before anything else. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1548-1565; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1108-1116;1290-1291 -->
+`installmodule`, `uninstallmodule`, `linkmodule` and `unlinkmodule` also route through `CeroSecModules.fittingRefusal`/`unlinkRefusal`, which check `SandboxVars.CeroSec.SafehouseModules` (safehouse ownership) before anything else: tested against the fixture's own square, and for a door, window or curtain also against the opposite square (`getOppositeSquare()`), since a south or east exterior wall stands on the outside tile. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1548-1565; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1118-1132;1290-1291 -->
 
 No ownership or safehouse check exists for the other commands in this table: `open`/`input`/`exec`/`histtail`/`complete`/`editbuf`/`editsave`/`editexit`/`interrupt`/`close`/`toggle`/`insertfloppy`/`ejectfloppy`/`debug`/`debugact` are gated only by reach, power, and OS validity, not by who owns the building or the tile.
 
@@ -65,7 +65,7 @@ Sent with `SCeroSecSystem:reply(playerObj, command, args)`, which on a dedicated
 | `listings` | Phonebook directory entries for a region | client only |
 | `device` | World-wide broadcast that a device's state changed (not addressed to any window) | every client, filtered by module name |
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:299;997;1016;1152;1996;2271;2585;3114; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1937;1953 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:299;997;1016;1152;1996;2271;2585;3114; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2013;2029 -->
 
 `device` is the one exception to "addressed to a window": it exists because the engine does not sync a television or radio set's state on its own, so the server pushes it to every client as a broadcast that changes the world rather than a screen. <!-- src: 42/media/lua/client/CeroSec/CCeroSecSystem.lua:71-77 -->
 

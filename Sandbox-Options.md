@@ -41,7 +41,7 @@ requiring hardware, not the other way around.
   before is turned on, the server fills it with somebody's accounts, files,
   a motd, a week of login history, and sometimes a password lying around
   the building; a floppy taken off a shelf sometimes has a program and a
-  README on it. <!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:924,946-952 -->
+  README on it. <!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:808-869 -->
   This is read by both the machines themselves (at first power-on) and by
   the paper notes CeroSec scatters through the world, off the same check. <!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:76-85 -->
 - **Off**: a computer nobody has been to yet comes up bare: the two
@@ -55,7 +55,7 @@ It fails **open** (missing or unloaded sandbox data still gives a prefilled
 world), the opposite failure direction from `HardwareRequired`, because
 this option's declared default is `true`.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:946-952; 42/media/lua/shared/CeroSec/CeroSecContent.lua:70-85 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:961-967; 42/media/lua/shared/CeroSec/CeroSecContent.lua:70-85 -->
 
 ## Safehouse modules
 
