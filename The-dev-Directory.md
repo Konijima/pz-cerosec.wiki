@@ -83,15 +83,13 @@ strike turns.
 
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:23-26 -->
 
-## The dial
+A `tv` or `rx` node is a set you switch on and tune, each with its own
+Tuner Control; the separate `radio` kind needs no module at all and is the
+machine's own read-only ear on a ham radio set's aerial in the room, never
+something you switch on. See [[Device Kinds]] for what every kind is and
+needs, and for how the `channel` value on a `tv`/`rx` works.
 
-`tv` and `rx` are the one kind with a value that is not a bare word: a name
-and a number, written as two words, `channel 203`. The name has to be one of
-the kind's named arguments, the digits have to be seven or fewer (the
-engine's own channel ceiling), and both sides read it through the same
-function so the rule cannot drift between the check and the write.
-
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:165-213 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:852-870 -->
 
 ## Read-only for a second reason
 
@@ -140,5 +138,6 @@ rather than in the engine's own vocabulary table.
 
 - [[Hardware Modules]]
 - [[Cables and Wiring]]
+- [[Device Kinds]]
 - [[Controlling Devices]]
 - [[Commands Devices and Network]]

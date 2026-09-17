@@ -40,11 +40,9 @@ A machine that is already on and loses power (grid goes down, generator runs dry
 
 ## What the screen looks like
 
-There is no separate light source: the "on" and "off" sprites are two different textures, and the glow of a lit screen is the sprite's own art, not a dynamic light the mod adds. Turning a machine off swaps back to the dark sprite and the glow goes with it.
+The "on" and "off" sprites are two different textures, and on top of that a lit machine casts an actual glow: a dim, bluish-white light, one square wide, that lights the room the moment the screen comes on. Turning the machine off swaps back to the dark sprite and takes the glow away with it, and the mod never stacks a second glow on a square that already has one.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:676-687 -->
-
-**Not verified yet:** whether a lit computer sprite contributes to a room's light level the way a lamp does. Nothing in the mod's own code adds a light source, but this was not checked against the sprite's own definition file.
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:163-179; 42/media/lua/client/CeroSec/CCeroSecObject.lua:7-11,49-61,88-94 -->
 
 ## halt, shutdown, and reboot
 

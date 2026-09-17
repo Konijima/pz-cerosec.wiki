@@ -25,6 +25,7 @@
 - [[Hardware Modules]]
 - [[Cables and Wiring]]
 - [[The dev Directory]]
+- [[Device Kinds]]
 - [[Controlling Devices]]
 
 **Networking**

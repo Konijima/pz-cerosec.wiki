@@ -36,8 +36,10 @@ $ dev light on
 ## Shut the building down before you leave
 
 Needs whichever of a Relay, Appliance Switch or Tuner Control you have
-fitted. Save it as `/usr/local/bin/allsafe.sh`, by copying it there with
-`cp` or typing it straight into `edit /usr/local/bin/allsafe.sh`.
+fitted; `rx` here is a house radio set, not the machine's own `radio`
+aerial reading (see [[Device Kinds]]). Save it as
+`/usr/local/bin/allsafe.sh`, by copying it there with `cp` or typing it
+straight into `edit /usr/local/bin/allsafe.sh`.
 
 <!-- verify: file=/usr/local/bin/allsafe.sh -->
 ```sh

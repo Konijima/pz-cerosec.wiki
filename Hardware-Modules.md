@@ -93,9 +93,11 @@ Three things about the *fixture itself* have to be true before you can start,
 and they are checked twice, once for the menu and once by the server when the
 job finishes:
 
-- **You are indoors.** You install from inside the building the fixture
-  belongs to, not from the street. A generator is the one exception: it has
-  to sit outside to begin with.
+- **You are indoors, for three fixtures only.** A door, a window, or a
+  curtain has to be worked from inside the building it belongs to, not from
+  the street. A light switch, an oven/washer/dryer, a television or radio
+  set, and a generator can all be fitted or stripped wherever they stand,
+  outdoors included: nothing checks for a room around any of them.
 - **The thing is in the right state.** A door, a window or a curtain has to
   be OPEN (the curtain drawn back); an oven, a washer, a set or a generator
   has to be OFF. Taking the box off asks the same question. A light switch
@@ -109,7 +111,11 @@ job finishes:
 | Generator | Stopped | "Switch it off first." |
 | Light switch (relay) | Any | (never refused) |
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1142-1204; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
+The "you are indoors" rule above only ever applies to the door, window and
+curtain rows: an appliance, a set, or a generator asks about its OWN state
+(off, or stopped) and nothing about the room around it.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1118-1136,1142-1204; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
 
 Taking a module off hands you the item back, whole; the server gives it back
 into your hands before it changes anything, and undoes that if the removal
