@@ -90,6 +90,16 @@ Electricity, the same way fitting a module is.
 
 <!-- src: 42/media/lua/client/CeroSec/ISCeroSecLinkAction.lua:100-111 -->
 
+A machine already sees some fixtures for free, cable or not: everything in
+the same building it stands in, or, for a machine outdoors or in a base with
+no vanilla room around it, everything within 10 tiles on the same floor and
+still outdoors itself. Point that machine at a fixture it already sees this
+way and the row is greyed out: "<hostname> already sees this on its own
+/dev. No cable needed." A wire only buys reach the machine does not already
+have.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1362-1402; 42/media/lua/shared/Translate/EN/Tooltip.json:43 -->
+
 The wire leaves your bags before the cable is written, one item per tile of
 the price, taken from whichever bag it is actually sitting in.
 

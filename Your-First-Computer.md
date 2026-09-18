@@ -52,6 +52,13 @@ square in front of it.
 
 <!-- src: 42/media/lua/client/CeroSec/CeroSecContextMenu.lua:346-377; 42/media/lua/shared/Translate/EN/Tooltip.json:3-4 -->
 
+These entries, and every other one this mod puts on a computer, sit at the
+TOP of the right-click menu, ahead of the game's own Grab, Equip and the
+rest: the computer is this mod's own object, unlike a door or a light switch,
+where CeroSec's entry sits at the bottom instead (see [[Hardware Modules]]).
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecMenu.lua:106-136 -->
+
 ## Switching it on and sitting down
 
 1. Right-click the computer and choose **Turn on computer** (it needs

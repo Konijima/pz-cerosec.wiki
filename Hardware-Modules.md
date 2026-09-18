@@ -63,17 +63,38 @@ See [[The dev Directory]] for what each module turns into under `/dev`, and
 ## Getting one
 
 Nine recipes teach these boxes, one book: `CeroSec.WiringGuide` (the Home
-Automation floppy points you at it). The right-click menu shows every module
-that could physically go on the thing you clicked, even ones you have not
-been taught yet or are not carrying: a greyed line tells you what to go get.
+Automation floppy points you at it). The right-click menu only ever lists a
+module of a sort that could physically go on the thing you clicked, AND that
+you are actually carrying (or one already fitted there, for Remove): a box
+you have never found or crafted gets no line at all, not even a greyed one.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:39-53 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:361-396 -->
+
+Carrying the right box but lacking the Electricity level for it still earns
+the line, greyed, with the level you need underneath.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:280-305 -->
 
 Every greyed line on any of CeroSec's menus, not just this one, says why on
 its own row, in red, under the line itself: never run into the sentence
 before it.
 
 <!-- src: 42/media/lua/client/CeroSec/CeroSecMenu.lua:134-149 -->
+
+The whole **CeroSec: <thing>** entry only shows up at all if there is at
+least one thing you could DO right now: a box you are carrying and have the
+Electricity level for, or a box already fitted that you have the level to
+take off, or (see [[Cables and Wiring]]) enough level to run a cable from it.
+A box you are carrying but do not yet have the level for still earns the
+entry, greyed, as long as something else on the same fixture is doable.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:380-402; 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:285-296 -->
+
+A fixture that lost its module but still has a cable on it keeps its entry
+too: "Unlink loose cable" is offered regardless of whether anything is
+fitted, so a cable is never stranded past the point you could ever cut it.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:276-296 -->
 
 Fitting one needs a screwdriver (`Base.Screwdriver`) in your bag. The
 screwdriver is never consumed or worn down by this job.
@@ -92,6 +113,16 @@ not two. Hovering the submenu itself highlights the fixture; hovering a line
 under "Link to computer" highlights the computer that line points to instead.
 
 <!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:205-219 -->
+
+On a fixture like this, **CeroSec: <thing>** sits at the BOTTOM of the
+right-click menu, after Open, Turn on, Grab and whatever else the game's own
+menu already offers: you right-clicked the door to use the door, and this
+mod's entry is something added to somebody else's object, not the object
+itself. The computer is the opposite: it is this mod's own thing, so every
+entry the computer's menu gets, CeroSec's own included, stays at the TOP,
+ahead of the game's Grab, Equip and the rest.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecMenu.lua:106-136; 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:223-229 -->
 
 
 Fitting one is a timed action: the same generic "Loot" motion the game uses

@@ -29,6 +29,7 @@ what you are seeing, then follow the link.
 | Symptom | Page |
 | --- | --- |
 | A device is missing from `/dev` | [[Troubleshooting Devices and Network]] |
+| Right-clicking a door (or other fixture) shows no CeroSec entry | [[Troubleshooting Devices and Network]] |
 | The phone gives no dial tone, or says busy | [[Troubleshooting Devices and Network]] |
 
 ## Saves and the Mod

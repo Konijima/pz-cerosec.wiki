@@ -30,6 +30,26 @@ place, and check that sandbox option if devices vanished after a settings
 change. See [[Controlling Devices]] and [[Sandbox Options]].
 
 
+## Right-clicking a door (or other fixture) shows no CeroSec entry
+
+**Cause:** the entry only appears when there is something to do. Nothing is
+wrong; one of these is true:
+
+- you are not carrying any hardware module that fits this kind of fixture,
+  and none is fitted to it yet;
+- you are carrying one (or one is already fitted) but your Electricity skill
+  is too low for it, and nothing else on the fixture is doable either;
+- the world's **Hardware Required** sandbox option is off, in which case the
+  fixture is already on `/dev` for free and this mod has nothing left to add
+  a menu entry for.
+
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:380-402; 42/media/lua/shared/CeroSec/CeroSecModules.lua:433-434 -->
+
+**What to do:** check what you are carrying and your Electricity level, or
+check that sandbox option. A fixture that still has a cable on it after
+losing its module keeps its entry regardless, offering "Unlink loose cable".
+See [[Hardware Modules]].
+
 ## The phone gives no dial tone, or says busy
 
 **Cause:** the exact word printed is decided by whichever end of the call
