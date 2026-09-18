@@ -29,6 +29,25 @@ change, which looks exactly like a bug.
 place, and check that sandbox option if devices vanished after a settings
 change. See [[Controlling Devices]] and [[Sandbox Options]].
 
+## `gen0` disappeared after updating
+
+**Cause:** a save made before 0.5.0 could list a generator on `/dev` by
+proximity, the same way a lamppost or a door did. That proximity listing is
+gone: a generator is cable-only now, in the building or out of it, so a
+`gen0` a save already had goes quiet the moment this build loads, with no
+cable ever having been run to it.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:643-648 -->
+
+**What to do:** cable it once, fit a Generator Switch if it does not have
+one yet and run "Link to computer". The number itself was never lost: it
+comes back as `gen0` the moment the cable is run, not a fresh number, because
+the save's own record of that generator is kept by what it is and where it
+stands, not by whether the last walk happened to find it. See
+[[Cables and Wiring]].
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:60-66 -->
+
 
 ## Right-clicking a door (or other fixture) shows no CeroSec entry
 

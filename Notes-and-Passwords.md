@@ -37,6 +37,26 @@ Nothing on the note itself points at a machine. Instead, the note's text and the
 
 Nothing in the code gives a locked-out player another way in. There is no in-game reset, no "forgot password" flow, and no action available to an ordinary account that changes another account's password on a machine you can't already log into. The only tools the game actually gives you are the ones any Unix admin would reach for: an open account if the building has one, `last` to see who has logged in before, and whatever gets left lying around in log files. See [[Accounts and Login]].
 
+## The password on the note does not work
+
+Fixed in 0.5.0. Before it, two accounts a profile generated could come out
+with the same login, and the second one to be made overwrote the first
+one's password without anybody asking for that -- the note in your hand
+could be quoting a password the account no longer has. Account names are
+now checked against every earlier slot on the same profile before one is
+handed out, retried under a different key until it is unique, so this can
+no longer happen going forward.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:4231-4249 -->
+
+**On a save already carrying the old collision:** the account that lost the
+race keeps its current password as it is, untouched; the colliding slot is
+simply given a new, non-colliding name the next time that machine's accounts
+are built, rather than a second attempt at the name (and the password) the
+first slot already has.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:4657-4712 -->
+
 ## Not verified yet
 
 The mod's own player-facing notes describe holding a machine's power switch to force a BIOS repair as a fallback when no password can be found. Nothing found in the actual engine code lets that firmware state trigger on a machine that is otherwise intact and merely password-locked: the repair path only exists for a genuinely broken filesystem (real save corruption, or a missing command set), and reaching either of those from an ordinary, working, locked machine has no code path behind it. Treat the "hold the switch" advice as unconfirmed until someone finds the mechanism that would actually let it happen.

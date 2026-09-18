@@ -100,6 +100,19 @@ have.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1362-1402; 42/media/lua/shared/Translate/EN/Tooltip.json:43 -->
 
+**A generator is the one fixture that "sees for free" never applies to
+(0.5.0).** Standing right in the machine's own building, or well inside its
+10-tile outdoor radius, buys a generator nothing: cable is the only way in,
+the same as a lamppost across the yard. The row for one is never greyed out
+with "already sees this on its own /dev" either, because the refusal itself
+is carved out for a generator before it is ever asked. Fit the Generator
+Switch, then "Link to computer" like any lamppost's relay; the power a
+generator feeds the house is a different wire entirely from this control
+cable.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:643-648 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1375-1381 -->
+
 The wire leaves your bags before the cable is written, one item per tile of
 the price, taken from whichever bag it is actually sitting in.
 

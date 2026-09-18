@@ -45,7 +45,10 @@ length comes down as your Electricity skill goes up (see below).
 - **Window Operator**, on a window: the machine can open and close the sash.
   Opening it also throws the catch and can set off the house alarm, exactly
   as a survivor's own hand on the window would.
-- **Generator Switch**, on a generator: the machine can switch it on and off.
+- **Generator Switch**, on a generator: the machine can switch it on and
+  off, but only once "Link to computer" has cabled it there. Standing near
+  the generator, even inside the same building, never earns it a place on
+  `/dev` the way it would a lamppost or a door. See [[Cables and Wiring]].
 - **Tuner Control**, on a television or a radio set: the machine can switch
   it and dial a channel.
 

@@ -25,6 +25,15 @@ onto it before a computer can reach it.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:764-870; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:552-745; 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-162 -->
 
+## Where a generator is reached
+
+Every other kind in the table above can show up because a machine stands in
+the same building or close enough outdoors. `gen` never does: cable it
+first, exactly like a lamppost, or it never appears at all, however close it
+stands. See [[Cables and Wiring]].
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:643-648 -->
+
 ## Where a sensor watches
 
 A motion sensor's field depends on whether it is standing in a room. Dropped
