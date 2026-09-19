@@ -134,7 +134,9 @@ off and comes back on:
   machine is back on, instead of being skipped.
 - `@reboot` runs once when the machine actually comes up (the switch on
   the case, or the `reboot` command), never as a catch-up for a boot
-  that was missed.
+  that was missed. Loading a saved world is not a boot, so it does not fire
+  `@reboot` again: the jobs it started are saved and come back running (see
+  [[Machines and Power]]).
 
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:485-499,563-620 -->
 

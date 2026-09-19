@@ -95,6 +95,19 @@ Turning a machine off is not the same as forgetting it. The filesystem, accounts
 
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:987-1033 -->
 
+## What survives leaving the game
+
+Saving and loading the world is not a power cycle: a machine that was on when you quit is still on when you load. The book of running jobs is written when the game saves and read back when the world loads, so a job you left running with `&` comes back where it was, at the same step of the script (a job caught halfway down a pipeline included, with what a sleeping stage still had left to sleep). `@reboot` does not fire on a load, because nothing rebooted.
+
+Not everything a job can be waiting on comes back. These are left out of the save, and the job with them:
+
+- a script that had put a question on the screen;
+- a call or a radio link it was holding open, and a shell logged in from another machine;
+- a shutdown ordered for later (`shutdown +N`);
+- a job so large that its saved form goes over the size limit of the book.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:1243-1300,2224-2235 -->
+
 ## Picking it up and moving it
 
 A computer is vanilla furniture underneath, and vanilla's own moveable-item code carries the machine's state along when it is picked up and put back down: the mod mirrors its state into the item's own `modData` on every change, and vanilla's pickup and placement code (`copyTable`, which follows nested tables) carries that mirror with the item, filesystem and all.
