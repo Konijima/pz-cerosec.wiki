@@ -39,7 +39,7 @@ in alphabetical order.
 - **root**: the one account with no permission restrictions on the machine at all: it can read, write, and run anything. On a factory machine its password is empty <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:487-496 -->.
 - **rx** (device kind): a house radio SET a survivor can switch on and tune from `/dev`, an ordinary radio standing in a room, not the machine's own `radio` aerial reading; needs a Tuner Control <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1063-1068 -->. See [[Device Kinds]].
 - **safehouse**: a vanilla Project Zomboid claim on a building that restricts who may enter it. With the sandbox option `CeroSec.SafehouseModules` on, it also restricts who may fit or remove a module on a fixture standing inside it. See [[Sandbox Options]].
-- **sandbox option**: a setting chosen when a world is created (or read from its server settings) that changes how the mod behaves in that world. CeroSec has three: see [[Sandbox Options]].
+- **sandbox option**: a setting chosen when a world is created (or read from its server settings) that changes how the mod behaves in that world. CeroSec has four: see [[Sandbox Options]].
 - **sensor** (device kind): a dropped sensor head under `/dev`, reporting whatever it detects (e.g. motion); read-only, no module to fit <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:876-889 -->. See [[Device Kinds]].
 - **session**: everything about being logged in: which account, which directory you are standing in, and any variables or functions the shell remembers, from login until `exit`. See [[Accounts and Login]].
 - **shell**: the program that reads a typed line, works out what it means, and runs it: the thing behind every prompt. See [[Shell Basics]].

@@ -11,7 +11,7 @@ through the link, so every `.txt` script fails to load with a
 `FileNotFoundException`, while the Lua code and translations load fine and
 the mod otherwise looks installed correctly.
 
-<!-- src: CLAUDE.md ("Where to work"); docs/CONTRIBUTING.md:379-386 -->
+<!-- src: CLAUDE.md ("Where to work"); docs/CONTRIBUTING.md:383-390 -->
 
 **What to do:** delete the symlink and clone or copy the repository itself
 into `~/Zomboid/mods/CeroSec` as a real folder. See [[Installing]].

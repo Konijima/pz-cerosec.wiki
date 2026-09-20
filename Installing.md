@@ -17,7 +17,7 @@ This wiki documents the mod's 0.5.0 release; it does not track Workshop version 
 4. Load into the game.
 
 There is nothing else to configure to get a computer on the screen; what the
-three sandbox options change is covered in [[Sandbox Options]].
+four sandbox options change is covered in [[Sandbox Options]].
 
 ## What the game reads to identify it
 

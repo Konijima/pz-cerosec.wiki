@@ -46,7 +46,7 @@ The in-game text editor is the one exception, and only a soft one: the first pla
 
 The `SafehouseModules` sandbox option (boolean, default **off**) decides who may fit or remove a hardware module, like a door strike or a window motor, on a fixture that stands inside a safehouse. Off, anyone with the right tool and skill can, the same as always. On, only that safehouse's owner, its members, or a player with admin rights over safehouses may. It has no effect on ordinary looting, only on fitting and removing modules, and it does nothing at all in singleplayer, where safehouses don't exist.
 
-<!-- src: 42/media/sandbox-options.txt:59-83; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1284-1476 -->
+<!-- src: 42/media/sandbox-options.txt:56-83; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1284-1476 -->
 
 ## What's saved, and where
 

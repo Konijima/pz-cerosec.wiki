@@ -1,19 +1,19 @@
 # Sandbox Options
 
-The three settings CeroSec adds to the sandbox screen, and what each one
+The four settings CeroSec adds to the sandbox screen, and what each one
 actually changes in the running game.
 
-All three live under the sandbox page **CeroSec**.
+All four live under the sandbox page **CeroSec**.
 The name a player reads on that screen is `Sandbox_CeroSec_<name>`, translated in
 `Translate/EN/Sandbox.json`.
 
-<!-- src: 42/media/sandbox-options.txt:24,52,80; 42/media/sandbox-options.txt:16 -->
+<!-- src: 42/media/sandbox-options.txt:24,48,77,101; 42/media/sandbox-options.txt:3-16 -->
 
 ## Hardware modules required
 
 **`CeroSec.HardwareRequired`**, boolean, default **on**.
 
-<!-- src: 42/media/sandbox-options.txt:26-31 -->
+<!-- src: 42/media/sandbox-options.txt:18-30 -->
 
 - **On** (the default): a computer only reaches a door, window, lock or
   light that somebody has physically fitted a CeroSec module to (a
@@ -35,7 +35,7 @@ requiring hardware, not the other way around.
 
 **`CeroSec.PrefilledMachines`**, boolean, default **on**.
 
-<!-- src: 42/media/sandbox-options.txt:33-48 -->
+<!-- src: 42/media/sandbox-options.txt:32-54 -->
 
 - **On** (the default): the first time a computer nobody has switched on
   before is turned on, the server fills it with somebody's accounts, files,
@@ -61,7 +61,7 @@ this option's declared default is `true`.
 
 **`CeroSec.SafehouseModules`**, boolean, default **off**.
 
-<!-- src: 42/media/sandbox-options.txt:59-79 -->
+<!-- src: 42/media/sandbox-options.txt:56-83 -->
 
 - **Off** (the default): anybody with the right item, tool and skill may
   fit or remove a module on any fixture, including one standing inside
@@ -78,11 +78,39 @@ It also does not touch vanilla's own looting rule for a safehouse:
 fitting or removing a module takes nothing out of a container and carries
 nothing out of the building, so this sandbox option is the only gate
 either way.
-Unlike the other two, this one **fails open**: a sandbox group that failed
+Unlike `HardwareRequired`, this one **fails open**: a sandbox group that failed
 to load leaves the gate off, because a new option's failure must never be
 the reason nobody can touch his own hardware.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1254-1274; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1255-1258; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1287-1298 -->
+
+## Log the mod to the server console
+
+**`CeroSec.ServerLog`**, boolean, default **off**.
+
+<!-- src: 42/media/sandbox-options.txt:85-107 -->
+
+- **Off** (the default): the mod keeps the lines it says about itself in a
+  short list in memory (the last 200) and prints none of them. A dedicated
+  server loses that list at every restart, so a server owner who has to find
+  out why something went wrong has nothing to read.
+- **On**: every one of those lines is also printed to the game's console (the
+  server console on a dedicated server), each as `CeroSec: <line>`. In a quiet
+  world that is little: every saved job that was dropped or refused when the
+  world loaded, how many of each machine's saved jobs came back, a saved book
+  ignored because its machine was off, and every machine switched off for
+  lack of power. It is safe to leave on while you hunt a bug, and turning it
+  off changes nothing else.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:35-63; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:2191-2250; 42/media/lua/server/CeroSec/SCeroSecObject.lua:406-411 -->
+
+It is read each time a line is written, so changing it takes effect at once.
+Only the literal value `true` turns it on: a sandbox group that failed to
+load, a missing key or anything else leaves it off, so it **fails off**, the
+same as its default. What the lines mean, for a job that is missing after a
+restart, is on [[Troubleshooting Saves and Mod]].
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:41-53; 42/media/sandbox-options.txt:96-99 -->
 
 ## Summary
 
@@ -91,8 +119,10 @@ the reason nobody can touch his own hardware.
 | `HardwareRequired` | on | closed (missing data = required) |
 | `PrefilledMachines` | on | open (missing data = prefilled) |
 | `SafehouseModules` | off | open (missing data = ungated) |
+| `ServerLog` | off | off (only `true` turns it on) |
 
 ## See Also
 - [[Your First Computer]]
 - [[Hardware Modules]]
 - [[Prefilled Machines]]
+- [[Troubleshooting Saves and Mod]]
