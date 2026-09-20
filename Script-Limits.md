@@ -31,6 +31,19 @@ are quoted straight from the source cited below.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:691,755; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:817-823; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:698-702 -->
 
+## How much of a running job a save keeps
+
+A job that is still running when the world is saved is written into its
+machine's saved state, and there is a ceiling on how much that may hold: 24576
+bytes for one job, and 2048 tables for all of a machine's jobs together. A job
+past either is left out of the save, with a line in the mod's log that says
+why, and so does a job the book has no room left for. The copy a load leaves
+on the state for a server that is stopped with nobody on it (see
+[[Machines and Power]]) is held to the same two ceilings, so it can never be
+larger than what a save would have written.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:818-819; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:2048-2118,2154-2170 -->
+
 ## Nesting depth
 
 A script may nest `if`, `for`, `while`, `until` and `case` up to 16 levels

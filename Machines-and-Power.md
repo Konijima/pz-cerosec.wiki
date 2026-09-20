@@ -108,6 +108,34 @@ Not everything a job can be waiting on comes back. These are left out of the sav
 
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:1251-1329,2341-2352 -->
 
+### A dedicated server stopped with nobody on it
+
+A dedicated server gets no save event the mod can hear, so it writes the book
+onto each machine every five seconds instead, and a job comes back at the step
+it had reached at most five seconds before the server stopped. That timer is
+the game's own tick, and a server with the "pause when empty" option
+(`PauseEmpty`) on fires no tick while nobody is connected.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:821-829; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:1229-1240,1300-1303,2258-2264 -->
+
+So a book that came back at load stays on the machine's saved state, as a copy
+of each job that came back, until the next snapshot or save replaces it. A
+server that is started and stopped again with nobody on it therefore keeps
+every running job, and an `@reboot` daemon such as `autoclose.sh` with them,
+which a load does not start a second time. Only jobs that came back are kept:
+a job the load had to drop is not in the copy, and neither is one that
+somebody stopped. Switching the machine off drops the copy at once, and `kill`
+drops it at the next snapshot or save.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:197-216,2048-2058,2133-2147,2258-2276 -->
+
+A machine that lost its jobs in an empty restart under an earlier release is
+not repaired by this. One `reboot` on it starts its `@reboot` lines again.
+When a job is missing after a restart, the server log says why: see
+[[Sandbox Options]].
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:2191-2250; 42/media/sandbox-options.txt:85-107 -->
+
 ## Picking it up and moving it
 
 A computer is vanilla furniture underneath, and vanilla's own moveable-item code carries the machine's state along when it is picked up and put back down: the mod mirrors its state into the item's own `modData` on every change, and vanilla's pickup and placement code (`copyTable`, which follows nested tables) carries that mirror with the item, filesystem and all.

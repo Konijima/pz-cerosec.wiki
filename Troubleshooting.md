@@ -39,6 +39,7 @@ what you are seeing, then follow the link.
 | --- | --- |
 | The mod's items or recipes are missing entirely | [[Troubleshooting Saves and Mod]] |
 | A save from a newer build of the mod won't open | [[Troubleshooting Saves and Mod]] |
+| A job or an `@reboot` daemon is missing after a server restart | [[Troubleshooting Saves and Mod]] |
 
 Every entry on every domain page is checked against the current code; a
 symptom that could not be pinned to a real cause is not listed.

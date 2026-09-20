@@ -54,6 +54,25 @@ Everything persists in the same save file the rest of the map's objects use, `go
 
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:36-99 -->
 
+## Scripts across a server restart
+
+A dedicated server writes every machine's running jobs onto its state every
+five seconds, since it has no save event to hook. With the "pause when empty"
+server option (`PauseEmpty`) on there is no tick, and so no write, while nobody
+is connected: a job book that came back at load therefore stays on the state
+until the next write, so a server started and stopped with nobody on it keeps
+its running jobs and its `@reboot` daemons. See [[Machines and Power]] for what
+is kept and what is dropped.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:821-829; 42/media/lua/server/CeroSec/SCeroSecJobs.lua:1229-1240,2258-2276 -->
+
+If a job is missing after a restart anyway, turn on the sandbox option
+`CeroSec.ServerLog` (see [[Sandbox Options]]): the server console then names,
+machine by machine, how many saved jobs came back and why any did not. See
+[[Troubleshooting Saves and Mod]].
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:2191-2250; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:41-63 -->
+
 ## Not verified yet
 
 Everything above describes what the code does and what it's written to do; the mod's own team has not yet run this on an actual dedicated server. The code itself is written defensively for that case (a cap on how many players can watch one machine, throttling on how fast a window can be reopened), which suggests it was designed with a real multiplayer session in mind, but that is different from having proven it out in one. One specific open question flagged in the code itself: whether split-screen play on one client actually gives each player his own server identity, since nothing in a purely local game ever puts that to the test.

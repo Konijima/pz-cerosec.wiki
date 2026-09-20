@@ -136,9 +136,11 @@ off and comes back on:
   the case, or the `reboot` command), never as a catch-up for a boot
   that was missed. Loading a saved world is not a boot, so it does not fire
   `@reboot` again: the jobs it started are saved and come back running (see
-  [[Machines and Power]]).
+  [[Machines and Power]]). That includes a dedicated server that was started
+  and stopped with nobody on it: its `@reboot` daemons are still there the next
+  time somebody joins.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:486-500,564-621 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:486-500,564-621,2258-2276 -->
 
 ## Where the output goes
 
