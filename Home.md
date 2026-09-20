@@ -9,7 +9,7 @@ Some of those machines have modules screwed onto them that let commands reach ou
 curtains, TV and generator through `/dev`, and further out over coax,
 modem and radio, to other machines nearby.
 It runs on the server, so what one player sees a machine doing is what every player sees it doing.
-This wiki documents version 0.5.0. The mod is published on the Steam Workshop;
+This wiki documents version 0.6.0. The mod is published on the Steam Workshop;
 see [[Installing]].
 
 <!-- src: 42/mod.info:4; 42/mod.info:5,8; 42/mod.info:5; 42/mod.info:8; workshop/workshop.txt:48,171 -->

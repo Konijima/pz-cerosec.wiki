@@ -6,9 +6,9 @@ from source if you are modding.
 ## Installing from the Steam Workshop
 
 CeroSec is published on the Steam Workshop as item `3801094056`.
-This wiki documents the mod's 0.5.0 release; it does not track Workshop version numbers.
+This wiki documents the mod's 0.6.0 release; it does not track Workshop version numbers.
 
-<!-- src: workshop/workshop.txt:48,171 -->
+<!-- src: workshop/workshop.txt:73,166,170 -->
 
 1. Subscribe: <https://steamcommunity.com/sharedfiles/filedetails/?id=3801094056>.
 2. Start Project Zomboid, and either open a save (new or existing) or go to
@@ -28,11 +28,11 @@ directory:
 | --- | --- |
 | `id` | `CeroSec` |
 | `name` | `CeroSec` |
-| `modversion` | `0.5.0` |
+| `modversion` | `0.6.0` |
 | `versionMin` | `42.20.0` |
 | dependencies | none |
 
-<!-- src: 42/mod.info:10-16 -->
+<!-- src: 42/mod.info:1-14 -->
 
 `versionMin` means the game refuses to run it under an older Build 42
 release; there is no other mod it needs installed alongside it.
