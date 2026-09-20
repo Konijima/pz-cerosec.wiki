@@ -86,6 +86,13 @@ face, so it has no inside and takes a module from wherever you stand. See
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1346-1379,1457-1476; 42/media/lua/shared/Translate/EN/Tooltip.json:12 -->
 
+## Can a computer work a double door or a garage door?
+
+Yes, since 0.6.0. Each is one `door` and one `lock` however many leaves it
+has, and all the leaves move together. See [[Hardware Modules]].
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:906-958,1182-1184 -->
+
 ## Does the computer's clock follow the game's calendar?
 
 Yes. It has no clock of its own; it reads the survivor's own in-game date and
