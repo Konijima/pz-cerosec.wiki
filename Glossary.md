@@ -21,6 +21,7 @@ in alphabetical order.
 - **group**: a named set of accounts, used to decide who may do something a single account's own permissions don't cover, such as who counts as an administrator (`wheel`). See [[Commands Users and Groups]].
 - **home directory**: the directory a session starts in right after login, and the one a person's own files live under: `/root` for `root`, `/home/<name>` for everyone else <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSUsers.lua:487-496 -->.
 - **hostname**: the name a machine calls itself, shown in its own shell prompt (`user@hostname:path$`) and settable with the `hostname` command. See [[Command Index]].
+- **leaf**: one panel of a double door or a garage door. The machine works all the leaves of one opening as a single `door`, and a single `lock`. See [[Hardware Modules]].
 - **lock** (device kind): a door's electric lock, thrown or drawn from `/dev`; needs an Electric Strike, and only on a door whose catch actually bites <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:642-644 -->. See [[Device Kinds]].
 - **login**: the name typed at the `login:` prompt to say which account a session is for, and the whole act of typing that name and its password to start a session. See [[Accounts and Login]].
 - **man page**: the description `man <command>` prints for one command: what it does, and its exact usage line <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:753 -->.

@@ -9,8 +9,8 @@ onto it before a computer can reach it.
 | Kind | What it is in the game | Module it needs | What you can read | What you can write |
 | --- | --- | --- | --- | --- |
 | light | A light worked by a light switch. | Relay | `on` / `off` | `on`, `off` |
-| door | A door, mapped or player-built. | Door Operator to move it; a Magnetic Contact alone only lets the machine see it | `open` / `closed` (and the world's own extra words) | `open`, `close` (refused as "operation not supported" with only a contact fitted) |
-| lock | The electric lock on a door whose catch already bites. | Electric Strike | `locked` / `unlocked` | `lock`, `unlock` |
+| door | A door, mapped or player-built. A double door or a garage door is one `door` however many leaves it has. | Door Operator to move it; a Magnetic Contact alone only lets the machine see it | `open` / `closed` (and the world's own extra words) | `open`, `close` (refused as "operation not supported" with only a contact fitted) |
+| lock | The electric lock on a door whose catch already bites. A double door or a garage door has one `lock` for the whole opening. | Electric Strike | `locked` / `unlocked` | `lock`, `unlock` |
 | win | A window's own magnetic catch, not the sash. | Magnetic Contact | `locked` / `unlocked` | none, always read-only |
 | window | A window's sash. | Window Operator | `open` / `closed` | `open`, `close` |
 | curtain | A curtain, or a door's own hung sheet. | Curtain Motor | `open` / `closed` (drawn back or drawn) | `open`, `close` |
@@ -24,6 +24,17 @@ onto it before a computer can reach it.
 | floppy | The machine's own disk drive. | none | drive status, see [[Floppy Disks]] | not through a redirect; `newfs` opens it directly |
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:962-1068; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:608-819; 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-162 -->
+
+## Doors with several leaves
+
+A double door and a garage door are each one opening made of several leaves (a
+leaf is one panel of it). The machine gives the opening one `door`, and one
+`lock` if it carries a strike, and every leaf moves together when the door
+is worked. Their numbers, `door0` and `lock0` say, do not change when the door
+is opened or closed. A leaf's curtain, if it has one, is still its own
+`curtain`. See [[Hardware Modules]].
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:319-336,623-644; 42/media/lua/shared/CeroSec/CeroSecModules.lua:906-958 -->
 
 ## Where a generator is reached
 

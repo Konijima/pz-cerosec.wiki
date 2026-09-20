@@ -15,7 +15,7 @@ the experience it pays:
 | contact | Magnetic Contact | a door or a window | 1 | shortest | 3 |
 | relay | Relay | a light switch | 1 | short | 3 |
 | strike | Electric Strike | a door whose lock actually bites | 2 | medium | 5 |
-| operator | Door Operator | a door (not a many-leaf garage door) | 3 | long | 8 |
+| operator | Door Operator | a door, a double door and a garage door included | 3 | long | 8 |
 | curtain | Curtain Motor | a curtain, or a door's own hung sheet | 2 | short | 5 |
 | appliance | Appliance Switch | an oven, microwave, coffee machine, washer, dryer or combo machine | 2 | medium | 5 |
 | window | Window Operator | a window | 3 | long | 8 |
@@ -36,8 +36,8 @@ length comes down as your Electricity skill goes up (see below).
 - **Relay**, on a light switch: the machine can read and switch the light.
 - **Electric Strike**, on a door whose lock bites: the machine can lock and
   unlock it. A door where the lock does nothing (`nolock`) refuses this box.
-- **Door Operator**, on a door: the machine can open and close it. Refused on
-  a many-leaf door (`manydoors`), such as a double or garage door.
+- **Door Operator**, on a door: the machine can open and close it. A double
+  door or a garage door takes one too (see the next section).
 - **Curtain Motor**, on a curtain or a door's own hung sheet: the machine can
   open and close it.
 - **Appliance Switch**, on a stove-class or washer-class appliance: the
@@ -62,6 +62,36 @@ supported": the machine can see it, not touch it.
 
 See [[The dev Directory]] for what each module turns into under `/dev`, and
 [[Controlling Devices]] for reading and writing them.
+
+## Double doors and garage doors
+
+A double door or a garage door is one opening with several leaves, and the
+machine treats it as **one** door. (A leaf is one of its panels.) There is one `door` and one `lock` for the
+whole opening, however many leaves it has, and the number does not change
+when the door is worked. A Door Operator, an Electric Strike and a Magnetic
+Contact each go on it once, on whichever leaf you right-click. Before 0.6.0
+a computer refused an operator on either kind.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:906-958,1182-1184; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:319-336,623-644 -->
+
+Every leaf moves together. `dev door0 open` works the whole opening the way
+a hand on the door would, and `lock` locks or unlocks every leaf. A door
+still refuses in the words a hand would meet: `barricaded`, `locked` or
+`blocked` (a car across a garage door's line stops it closing). Game rules
+do not let a survivor barricade a double door or a garage door
+(`IsoDoor.isBarricadeAllowed` answers false for both), so `barricaded` cannot
+come up on one of them by hand.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:137-146,2001-2007,2270-2300; docs/DEVICES.md:866-871 -->
+
+The boxes are written on one leaf that the game never takes away (the hinge
+leaves of a double door, the first leaf of a garage door), and read from every
+leaf, so a box already fitted to some other leaf in an older world is not
+lost. A cable run to the opening counts once, against the same four cables
+any fixture may carry. If the same box turns up on several leaves of an old
+world, taking it off hands you one item per box that came off.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:690-713,849-870,408-428,216 -->
 
 ## Getting one
 

@@ -73,6 +73,16 @@ with no opposite for its state (a smashed window, a broken stove) answers
 
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1552-1591,1639-1663 -->
 
+A double door or a garage door is one `door` and one `lock`, so `dev door0
+open` moves every leaf of it at once, and `dev lock0 unlock` frees every leaf.
+The refusals are a door's own, in the words a hand would meet, one line each:
+`door0: barricaded`, `door0: locked` (a locked door refuses `open`; `unlock`
+its `lock` first) or `door0: blocked`. Nothing on a double door or a garage
+door can be barricaded by hand, so the first one does not come up on them
+in practice.
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2270-2300,2617-2650; 42/media/lua/shared/CeroSec/CeroSecManualProgrammer.lua:2438-2447; docs/DEVICES.md:866-871 -->
+
 `dev window close` shuts every window the machine can reach, one line per
 device, in the same order `dev window` lists them. It is a loop over the
 exact same single-device gate `dev window0 close` goes through: the mode,

@@ -91,6 +91,13 @@ strike turns.
 
 <!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:23-26 -->
 
+A double door or a garage door has however many leaves it likes and still
+shows up as **one** `door` (and one `lock`): all its leaves move together,
+and the number stays the same whether the door is open or shut. See
+[[Device Kinds]].
+
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:319-336,623-644,925-942 -->
+
 A `tv` or `rx` node is a set you switch on and tune, each with its own
 Tuner Control; the separate `radio` kind needs no module at all and is the
 machine's own read-only ear on a ham radio set's aerial in the room, never
