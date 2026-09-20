@@ -69,6 +69,23 @@ check that sandbox option. A fixture that still has a cable on it after
 losing its module keeps its entry regardless, offering "Unlink loose cable".
 See [[Hardware Modules]].
 
+## A module or cable line is greyed: "This has to be done from inside."
+
+**Cause:** the fixture is a door, a window or a curtain with a room on at
+least one of its faces, and you are not standing in a room. Fitting or
+removing a module there, or running or cutting a cable to it, is refused from
+the street, so nobody can strip a front door from the pavement. A door,
+window or curtain with open air on both faces, a yard gate or a fence door
+say, does not ask this at all. If the game cannot tell what is on a face
+(the ground has not loaded), the rule is kept.
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1346-1379,1436-1476; 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:280-305; 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:180-186; 42/media/lua/shared/Translate/EN/Tooltip.json:12 -->
+
+**What to do:** step inside the room the fixture belongs to and try again;
+the door or window also has to be open (a curtain drawn back). On a gate the
+menu line should not say this at all: if it does, a room does touch one of
+its faces. See [[Hardware Modules]] and [[Cables and Wiring]].
+
 ## The phone gives no dial tone, or says busy
 
 **Cause:** the exact word printed is decided by whichever end of the call

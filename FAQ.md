@@ -76,6 +76,16 @@ the editor (`edit <file>`), where it must fit both ceilings. See
 
 <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:265-270; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1311,1421-1430 -->
 
+## Why does the menu say "This has to be done from inside" on my door?
+
+Because a door, window or curtain with a room on either face can only have a
+module fitted, removed or wired from inside, so a stranger cannot strip your
+front door from the pavement. A yard gate or fence door has no room on either
+face, so it has no inside and takes a module from wherever you stand. See
+[[Hardware Modules]].
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1346-1379,1457-1476; 42/media/lua/shared/Translate/EN/Tooltip.json:12 -->
+
 ## Does the computer's clock follow the game's calendar?
 
 Yes. It has no clock of its own; it reads the survivor's own in-game date and

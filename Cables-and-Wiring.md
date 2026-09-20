@@ -74,7 +74,14 @@ front door, and unlock it from a computer he never had to walk in to reach.
 A lamppost, a light switch, an appliance, a generator, a television or a
 radio still asks none of this.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1436-1454,1647 -->
+Standing inside is only asked where there is an inside. A door, window or
+curtain with open air on both faces, such as a yard gate or a fence door,
+is wired and unwired from wherever you stand, the same as it takes a module
+(see [[Hardware Modules]]); it still has to be open. One with a room on
+either face keeps the rule, and so does one the game cannot place (the
+ground has not loaded).
+
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1346-1379,1436-1454,1647 -->
 
 The machine you are cabling to does not have to be switched on either: you
 are wiring a terminal block, not logging in.
@@ -124,7 +131,8 @@ Cutting a cable asks less than running one: nothing about range, nothing
 about how full the fixture's four slots are, and nothing about what you are
 carrying. It asks whose house it is, that a cable actually runs between
 that fixture and that machine, and -- for a door, window or curtain -- the
-same envelope running one asks: open (or drawn back) and from the inside.
+same envelope running one asks: open (or drawn back) and, where there is an
+inside, from the inside.
 
 <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1507-1528,1684 -->
 

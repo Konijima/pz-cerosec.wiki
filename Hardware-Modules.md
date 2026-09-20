@@ -170,11 +170,17 @@ Three things about the *fixture itself* have to be true before you can start,
 and they are checked twice, once for the menu and once by the server when the
 job finishes:
 
-- **You are indoors, for three fixtures only.** A door, a window, or a
-  curtain has to be worked from inside the building it belongs to, not from
-  the street. A light switch, an oven/washer/dryer, a television or radio
-  set, and a generator can all be fitted or stripped wherever they stand,
-  outdoors included: nothing checks for a room around any of them.
+- **You are indoors, for three fixtures only, and only where there is an
+  indoors.** A door, a window, or a curtain that has a room on either face
+  has to be worked from inside the building it belongs to, not from the
+  street; otherwise the menu greys the line with "This has to be done from
+  inside." A door, window or curtain with open air on BOTH faces, a yard gate
+  or a fence door for one, has no inside to stand in, so it takes a module
+  from wherever you stand. If the game cannot say what is on a face (the
+  ground there has not loaded), the rule stays on. A light switch, an
+  oven/washer/dryer, a television or radio set, and a generator can all be
+  fitted or stripped wherever they stand, outdoors included: nothing checks
+  for a room around any of them.
 - **The thing is in the right state.** A door, a window or a curtain has to
   be OPEN (the curtain drawn back); an oven, a washer, a set or a generator
   has to be OFF. Taking the box off asks the same question. A light switch
@@ -190,9 +196,17 @@ job finishes:
 
 The "you are indoors" rule above only ever applies to the door, window and
 curtain rows: an appliance, a set, or a generator asks about its OWN state
-(off, or stopped) and nothing about the room around it.
+(off, or stopped) and nothing about the room around it. A yard gate is
+spared the standing-inside rule and nothing else: it still has to be open.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1331-1349,1385-1426,1457-1476; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1331-1379,1385-1426,1457-1476; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
+
+One limit: the door or window of a base you built yourself, with the roof not
+on yet (or in a spot the game has not worked out a room for), reads as having
+no room on either face and is treated like a gate. On a server, the
+`SafehouseModules` option is what protects a claimed base.
+
+<!-- src: docs/DEVICES.md:744-759 -->
 
 Taking a module off hands you the item back, whole; the server gives it back
 into your hands before it changes anything, and undoes that if the removal
