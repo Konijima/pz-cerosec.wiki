@@ -26,7 +26,7 @@ the experience it pays:
 operator is a motor, an arm and a limit switch, and the timed action's real
 length comes down as your Electricity skill goes up (see below).
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:436-521 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:528-613 -->
 
 ## What each box actually buys
 
@@ -52,7 +52,7 @@ length comes down as your Electricity skill goes up (see below).
 - **Tuner Control**, on a television or a radio set: the machine can switch
   it and dial a channel.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:898-994 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1096-1191 -->
 
 A door or window with only a Magnetic Contact and nothing that can move it
 still shows up as a device, but a write to it is refused with "operation not
@@ -82,7 +82,7 @@ Every greyed line on any of CeroSec's menus, not just this one, says why on
 its own row, in red, under the line itself: never run into the sentence
 before it.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecMenu.lua:134-149 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecMenu.lua:181-196 -->
 
 The whole **CeroSec: <thing>** entry only shows up at all if there is at
 least one thing you could DO right now: a box you are carrying and have the
@@ -91,18 +91,18 @@ take off, or (see [[Cables and Wiring]]) enough level to run a cable from it.
 A box you are carrying but do not yet have the level for still earns the
 entry, greyed, as long as something else on the same fixture is doable.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:380-402; 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:285-296 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:380-402; 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:293-304 -->
 
 A fixture that lost its module but still has a cable on it keeps its entry
 too: "Unlink loose cable" is offered regardless of whether anything is
 fitted, so a cable is never stranded past the point you could ever cut it.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:276-296 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:284-304 -->
 
 Fitting one needs a screwdriver (`Base.Screwdriver`) in your bag. The
 screwdriver is never consumed or worn down by this job.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:517-521 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:609-613 -->
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1577-1582 -->
 
 ## Installing and removing
@@ -115,7 +115,7 @@ already fitted. The same submenu also holds **Link to computer** (see
 not two. Hovering the submenu itself highlights the fixture; hovering a line
 under "Link to computer" highlights the computer that line points to instead.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:205-219 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:229-243 -->
 
 On a fixture like this, **CeroSec: <thing>** sits at the BOTTOM of the
 right-click menu, after Open, Turn on, Grab and whatever else the game's own
@@ -162,13 +162,13 @@ The "you are indoors" rule above only ever applies to the door, window and
 curtain rows: an appliance, a set, or a generator asks about its OWN state
 (off, or stopped) and nothing about the room around it.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1134-1152,1158-1199,1228-1247; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1331-1349,1385-1426,1457-1476; 42/media/lua/shared/Translate/EN/Tooltip.json:13-15 -->
 
 Taking a module off hands you the item back, whole; the server gives it back
 into your hands before it changes anything, and undoes that if the removal
 itself fails, so you never end up with two copies or none.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1620-1643 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1620-1651 -->
 
 ## When the fixture goes away
 
@@ -179,7 +179,7 @@ their box: a window somebody smashes is still a window and keeps its contact
 (it now reads `smashed`), and a fixture in a neighbourhood that unloads while
 you walk away loses nothing.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecFixtures.lua:75-76,141,260 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecFixtures.lua:75-76,141,265 -->
 
 All nine boxes look the same small circuit board on the ground, whichever one
 it is: a Magnetic Contact dropped from a smashed window looks exactly like a
@@ -197,7 +197,7 @@ as a lump of scrap metal.
 - **`SafehouseModules`** (default off). Turn it on and installing, removing,
   or wiring a cable in somebody else's claimed safehouse is refused.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:433-434,1087-1101; 42/media/sandbox-options.txt:24,77 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:525-526,1284-1298; 42/media/sandbox-options.txt:24,77 -->
 
 ## Not verified yet
 

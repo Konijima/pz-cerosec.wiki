@@ -7,13 +7,13 @@ cable, never to whoever happens to stand near it. A porch lamp, a lamppost, a
 gate, a generator across the yard, anything one tile past that reach, needs a
 cable somebody paid for and ran by hand, up to 30 tiles.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1423-1465,1400-1412 -->
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecManualAdmin.lua:2115 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1534-1576,1511-1523 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecManualAdmin.lua:2145 -->
 
 Once a street lamppost's relay is cabled to a machine, it switches on and
 off from that machine exactly like a light switch inside a house.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1992-2008,2036-2043 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2209-2225,2253-2260 -->
 
 ## What a cable is
 
@@ -29,7 +29,7 @@ A cable to a fixture with nothing on it buys nothing and is refused: a link
 carries a module's device to a machine, and a bare fixture has no device to
 carry.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1306-1309 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1636-1639 -->
 
 ## Requirements and limits
 
@@ -42,19 +42,19 @@ carry.
 | skill needed | the highest Electricity level any module already on that fixture needs |
 | tool | a screwdriver (`Base.Screwdriver`), not consumed |
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:211-284,1363-1377 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:211-293,1695-1709 -->
 
 The distance is rounded UP to the next whole tile before the floors are
 added, so a run of twelve and a bit tiles on the flat costs thirteen, and a
 one-tile hop up a single storey costs five (one flat tile plus four for the
 floor). The game never uses a fraction of a tile of wire.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:239-284 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:248-293 -->
 
 Anybody who could fit the module in the first place can run the cable to it;
 nobody who could not fit it can re-route somebody else's wiring.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1358-1371 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1690-1703 -->
 
 ## Running one
 
@@ -62,7 +62,7 @@ For most fixtures you do not need to be indoors to run a cable, and the
 fixture does not need to be open, closed, on or off: a cable lands on the
 terminals of a box that is already fitted, not on the moving part itself.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1209-1226 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1436-1455 -->
 
 A door, a window or a curtain is the exception: running a cable to one, or
 cutting it loose, now asks the SAME envelope a module's own fitting or
@@ -74,12 +74,12 @@ front door, and unlock it from a computer he never had to walk in to reach.
 A lamppost, a light switch, an appliance, a generator, a television or a
 radio still asks none of this.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1209-1225,1317 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1436-1454,1647 -->
 
 The machine you are cabling to does not have to be switched on either: you
 are wiring a terminal block, not logging in.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1681-1685 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1689-1693 -->
 
 Right-click the fixture and choose to run a cable to a machine (the menu
 lists machines by hostname; the cable itself remembers the machine's
@@ -98,7 +98,7 @@ way and the row is greyed out: "<hostname> already sees this on its own
 /dev. No cable needed." A wire only buys reach the machine does not already
 have.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1362-1402; 42/media/lua/shared/Translate/EN/Tooltip.json:43 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1582-1628; 42/media/lua/shared/Translate/EN/Tooltip.json:43 -->
 
 **A generator is the one fixture that "sees for free" never applies to
 (0.5.0).** Standing right in the machine's own building, or well inside its
@@ -110,13 +110,13 @@ Switch, then "Link to computer" like any lamppost's relay; the power a
 generator feeds the house is a different wire entirely from this control
 cable.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:643-648 -->
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1375-1381 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:686-691 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1595-1601 -->
 
 The wire leaves your bags before the cable is written, one item per tile of
 the price, taken from whichever bag it is actually sitting in.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1714-1732 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1722-1740 -->
 
 ## Cutting one
 
@@ -126,26 +126,26 @@ carrying. It asks whose house it is, that a cable actually runs between
 that fixture and that machine, and -- for a door, window or curtain -- the
 same envelope running one asks: open (or drawn back) and from the inside.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1278-1298,1352 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1507-1528,1684 -->
 
 A bare fixture is not refused here, even though running a cable to one is: if
 the module comes off a fixture that still has a cable on it, cutting the
 cable is still allowed, so you are never forced to tear the door down just to
 get your wire back.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1339-1342 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1671-1674 -->
 
 Cutting it hands the wire back, one item a tile, into your hands before
 anything else changes.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1734-1745 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1742-1753 -->
 
 ## What breaks a link
 
 - **You cut it yourself**, from the fixture's own menu.
 - **A stranger cannot.** With `SafehouseModules` on, only the safehouse's
   owner, its members, or a player with admin rights over safehouses may
-  run or cut a cable there, the same rule that gates fitting a module. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1057-1080;1108-1109;1118-1133 -->
+  run or cut a cable there, the same rule that gates fitting a module. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1254-1277;1108-1109;1118-1133 -->
 - **The two ends stay in step on their own.** The fixture's list and the
   machine's list are kept true to each other the next time the machine's
   discovery walks: whichever side no longer names the other is dropped.
@@ -160,7 +160,7 @@ another room, another house, or just the next tile over -- and the run does
 not follow it: the fixture's line still points at the empty square, and the
 cable sitting there is now loose.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:308-338 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecLinkMenu.lua:343-373 -->
 
 The fixture's own "Link to computer" submenu shows this as "Unlink loose
 cable", with the distance the machine used to be at, instead of making up a
@@ -169,7 +169,7 @@ back, one item a tile, same as cutting any other. Put a computer back down
 on that exact square and the run reconnects on its own, the next time the
 machine's discovery walks.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:264-284,341-360 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:273-293,374-393 -->
 
 ## Not verified yet
 

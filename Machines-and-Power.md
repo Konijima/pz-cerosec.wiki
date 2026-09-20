@@ -13,7 +13,7 @@ CeroSec.SPRITES_ON = { ... }
 
 Each sprite name also encodes which way the computer is facing (`facingByName`) and which of the four cardinal directions is "the front", i.e. the square a player has to stand on to use it. A sprite that is not in either table is not a CeroSec machine at all, whatever it looks like.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:163-194;42/media/lua/shared/CeroSec/CeroSecDefs.lua:333-364 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:175-206;42/media/lua/shared/CeroSec/CeroSecDefs.lua:345-376 -->
 
 ## Turning it on and off
 
@@ -43,13 +43,13 @@ player needed: BIOS, any `@reboot` crontab job, all the way to a `login:`
 prompt. See [[halt, shutdown, and reboot|#halt-shutdown-and-reboot]] below for
 what actually turns the switch off.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:365-407;42/media/lua/server/CeroSec/SCeroSecObject.lua:935-938;42/media/lua/server/CeroSec/SCeroSecSystem.lua:3360-3388 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:365-412;42/media/lua/server/CeroSec/SCeroSecObject.lua:940-943;42/media/lua/server/CeroSec/SCeroSecSystem.lua:3380-3408 -->
 
 ## What the screen looks like
 
 The "on" and "off" sprites are two different textures, and on top of that a lit machine casts an actual glow: a dim, bluish-white light, one square wide, that lights the room the moment the screen comes on. Turning the machine off swaps back to the dark sprite and takes the glow away with it, and the mod never stacks a second glow on a square that already has one.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:163-179; 42/media/lua/client/CeroSec/CCeroSecObject.lua:7-11,49-61,88-94 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:175-191; 42/media/lua/client/CeroSec/CCeroSecObject.lua:7-11,49-61,88-94 -->
 
 ## halt, shutdown, and reboot
 
@@ -65,7 +65,7 @@ A machine turned off this way, whether at the terminal or with the "Turn off
 computer" menu entry, stays off no matter how many times the power comes and
 goes afterward: the switch, not the wire, is what decided.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1167-1174;42/media/lua/server/CeroSec/SCeroSecObject.lua:987-1008 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:1167-1174;42/media/lua/server/CeroSec/SCeroSecObject.lua:992-1013 -->
 
 `halt`, `shutdown`, and `reboot` print the same warning line Unix has printed since the seventies, then hand back an order for the SERVER to carry out (there is no machine object in the OS core itself for the line to act on):
 
@@ -77,11 +77,11 @@ The system is going down for halt NOW!
 
 A pending `shutdown +N` is a real scheduled job, not a timer bolted onto the command: it shows up in `jobs` and in `ps`, under the account that gave the order, and is called off with `kill` like any other job. There is no `shutdown -c` on this machine; that flag belongs to a later, Linux `sysvinit`, which nobody in Knox County in 1993 was running.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:4636-4738 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:4873-4975 -->
 
 A reboot is the power actually going and coming back: the screen goes dark, the BIOS runs again, and anything that was mounted comes back unmounted (a disk in the drive is still in the drive, but a fresh `mount` is needed). Three seconds is the real-time length of that dark interval.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:687-698;42/media/lua/server/CeroSec/SCeroSecSystem.lua:1080-1125 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecDefs.lua:699-710;42/media/lua/server/CeroSec/SCeroSecSystem.lua:1080-1125 -->
 
 ## What survives being switched off
 
@@ -93,7 +93,7 @@ Turning a machine off is not the same as forgetting it. The filesystem, accounts
 - The list of stations the TNC has heard (`MHEARD`), which is memory with no battery behind it on a real TNC-2 too.
 - The screen itself: a dark machine has no console object at all until it is switched on again.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:987-1033 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:992-1038 -->
 
 ## What survives leaving the game
 
@@ -106,7 +106,7 @@ Not everything a job can be waiting on comes back. These are left out of the sav
 - a shutdown ordered for later (`shutdown +N`);
 - a job so large that its saved form goes over the size limit of the book.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:1243-1300,2224-2235 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:1251-1329,2341-2352 -->
 
 ## Picking it up and moving it
 

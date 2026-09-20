@@ -9,13 +9,13 @@ stands in, or, if it is not in a building, a ten-tile radius around it that
 skips anything already inside a room or on a wall facing one; a device is
 missing when:
 
-- the machine's own area is not currently loaded; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1437 -->
+- the machine's own area is not currently loaded; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1548 -->
 - the machine stands outside, near a building, and the device is inside that
   building or on one of its room-facing walls: proximity alone no longer
-  reaches it, only being inside the same building or a cable does; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1400-1412 -->
-- the fixture has no cable run to it, or the run is broken partway; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1316-1341 -->
+  reaches it, only being inside the same building or a cable does; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1511-1523 -->
+- the fixture has no cable run to it, or the run is broken partway; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1399-1457 -->
 - the fixture's hardware module came off, leaving the cable but not the
-  device behind it; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1337-1341 -->
+  device behind it; <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1440-1452 -->
 - or a machine already has four cables and a fifth was run to it, which has
   no effect (`LINKS_MAX = 4`, see `docs/DEVICES.md`).
 
@@ -37,7 +37,7 @@ gone: a generator is cable-only now, in the building or out of it, so a
 `gen0` a save already had goes quiet the moment this build loads, with no
 cable ever having been run to it.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:643-648 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:686-691 -->
 
 **What to do:** cable it once, fit a Generator Switch if it does not have
 one yet and run "Link to computer". The number itself was never lost: it
@@ -62,7 +62,7 @@ wrong; one of these is true:
   fixture is already on `/dev` for free and this mod has nothing left to add
   a menu entry for.
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:380-402; 42/media/lua/shared/CeroSec/CeroSecModules.lua:433-434 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:380-402; 42/media/lua/shared/CeroSec/CeroSecModules.lua:516-517 -->
 
 **What to do:** check what you are carrying and your Electricity level, or
 check that sandbox option. A fixture that still has a cable on it after

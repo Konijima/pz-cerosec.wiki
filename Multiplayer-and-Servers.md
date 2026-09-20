@@ -14,7 +14,7 @@ There is no lock on a terminal. Walking up to a machine someone else is already 
 
 The in-game text editor is the one exception, and only a soft one: the first player to open it holds the keyboard, and everyone else watching sees the buffer update but cannot type into it. If that first player walks away or disconnects, editing ownership quietly passes to whoever's still watching, rather than locking the file or ending the session.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:651-758; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:864-1020,1973-2009 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:656-763; 42/media/lua/server/CeroSec/SCeroSecSystem.lua:864-1020,1993-2029 -->
 
 ## The conversation between client and server
 
@@ -40,13 +40,13 @@ The in-game text editor is the one exception, and only a soft one: the first pla
 | `completed` | Answer to a Tab-completion request. |
 | `reopened` | Bring a watcher's window back after a reboot. |
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:304-376,1004-1020,1940-2009; 42/media/lua/client/CeroSec/CCeroSecSystem.lua:57-84 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:304-376,1004-1020,1960-2029; 42/media/lua/client/CeroSec/CCeroSecSystem.lua:57-84 -->
 
 ## Safehouses and hardware modules
 
 The `SafehouseModules` sandbox option (boolean, default **off**) decides who may fit or remove a hardware module, like a door strike or a window motor, on a fixture that stands inside a safehouse. Off, anyone with the right tool and skill can, the same as always. On, only that safehouse's owner, its members, or a player with admin rights over safehouses may. It has no effect on ordinary looting, only on fitting and removing modules, and it does nothing at all in singleplayer, where safehouses don't exist.
 
-<!-- src: 42/media/sandbox-options.txt:59-83; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1087-1247 -->
+<!-- src: 42/media/sandbox-options.txt:59-83; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1284-1476 -->
 
 ## What's saved, and where
 

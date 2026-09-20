@@ -12,7 +12,7 @@ There is also a `man <command>` line inside the terminal itself, which gives
 a one-line description and its usage for any single command.
 See [[In-Game Manuals]].
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecManualMenu.lua:7; 20-36; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:4597-4627 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecManualMenu.lua:7; 20-36; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:4834-4864 -->
 
 ## What is root's default password?
 
@@ -29,7 +29,7 @@ because creating (or adopting) the account's home directory is not optional,
 it happens as part of every `useradd`.
 See [[Commands Users and Groups]].
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:815-816; 5401-5415 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:816-817; 5401-5415 -->
 
 ## Can I lose my files or progress on the computer?
 
@@ -40,7 +40,7 @@ Your character dying does not touch it. What can wipe it is a debug **Reset**
 of that one machine, or a repair after a genuinely broken filesystem; see
 [[Troubleshooting]] and [[Self-Test and Diagnostics]].
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:408-425; 475 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:413-430; 475 -->
 
 ## Does this work in multiplayer, or only singleplayer?
 
@@ -60,7 +60,7 @@ model is written down as a deliberate exception rather than left unexplained.
 See [[What Is Not Unix Here]] for the full list of what was left out on
 purpose.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:693 (edit, one such exception); docs/CONTRIBUTING.md:56-68 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:694 (edit, one such exception); docs/CONTRIBUTING.md:56-68 -->
 
 ## Can I paste code into the terminal or the editor?
 
@@ -74,7 +74,7 @@ A short command pastes straight into the shell prompt; a script belongs in
 the editor (`edit <file>`), where it must fit both ceilings. See
 [[The Editor]].
 
-<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:265-270; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1279,1389-1398 -->
+<!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:265-270; 42/media/lua/shared/CeroSec/CeroSecDefs.lua:1311,1421-1430 -->
 
 ## Does the computer's clock follow the game's calendar?
 
@@ -133,7 +133,7 @@ never appears as loot and can only be handed out from the admin-only Debug
 Window.
 See [[Self-Test and Diagnostics]].
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:3337-3343; 3376 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:3340-3346; 3376 -->
 
 ## Something about my computer looks broken. Where do I look first?
 

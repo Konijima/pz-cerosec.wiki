@@ -108,7 +108,7 @@ jobs; root can remove anybody's.
 # atq
 ```
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSCron.lua:540-655; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:3808-3949 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSCron.lua:540-655; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:4045-4186 -->
 
 ## The machine's clock
 
@@ -117,7 +117,7 @@ wall clock behind the screen: "every day at four" means four in the
 game's calendar, counted in game seconds, and a game where time is
 sped up or slowed down speeds up or slows down the schedule with it.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:485-488 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:486-489 -->
 
 ## While the machine is off
 
@@ -138,7 +138,7 @@ off and comes back on:
   `@reboot` again: the jobs it started are saved and come back running (see
   [[Machines and Power]]).
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:485-499,563-620 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecJobs.lua:486-500,564-621 -->
 
 ## Where the output goes
 

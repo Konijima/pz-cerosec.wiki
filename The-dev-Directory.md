@@ -16,7 +16,7 @@ A device shows up under `/dev` only if:
 2. It has at least one [[hardware module|Hardware Modules]] fitted to it, or
    the `HardwareRequired` sandbox option is off.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1423-1465,1400-1412 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:1534-1576,1511-1523 -->
 
 A base you built with your own hands still has no building, so it keeps its
 plain ten-tile radius, same as before.
@@ -43,13 +43,13 @@ written into the machine's own memory for good. A fixture that goes away
 keeps its number spent: nothing already written into a script ever points at
 the wrong door because a light switch was removed.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:51-58 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:57-64 -->
 
 `dev` and `dev <kind>` list devices sorted by kind, then by that trailing
 number, which is why `light10` sorts after `light9` rather than between
 `light1` and `light2`.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1524-1531 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1525-1532 -->
 
 ## Every kind, what it reads, what it takes
 
@@ -76,7 +76,7 @@ permission.
 | floppy | fd0 | drive status; see [[Floppy Disks]] | (none through a redirect; `newfs` opens it directly) | 660 |
 | null | null | (always empty) | anything, and discards it | 666 |
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-163,189-192,228-235; 42/media/lua/shared/CeroSec/OS/CeroSecOSDisk.lua:60-77; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1574-1590 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-163,189-192,228-235; 42/media/lua/shared/CeroSec/OS/CeroSecOSDisk.lua:60-77; 42/media/lua/shared/CeroSec/OS/CeroSecOSShell.lua:1575-1591 -->
 
 A `win` node and a `window` node can both exist on the same physical window:
 `win` is the magnetic contact reading the catch, `window` is the operator
@@ -97,7 +97,7 @@ machine's own read-only ear on a ham radio set's aerial in the room, never
 something you switch on. See [[Device Kinds]] for what every kind is and
 needs, and for how the `channel` value on a `tv`/`rx` works.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:852-870 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1050-1068 -->
 
 ## Read-only for a second reason
 

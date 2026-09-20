@@ -19,7 +19,7 @@ The name a player reads on that screen is `Sandbox_CeroSec_<name>`, translated i
   light that somebody has physically fitted a CeroSec module to (a
   magnetic contact, a relay, an electric strike, or a door operator), and
   the right-click **CeroSec: <thing>** submenu that installs and removes
-  those modules is offered on doors, windows and light switches. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:434,563-566; 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:28-30 -->
+  those modules is offered on doors, windows and light switches. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:526,655-658; 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:28-30 -->
 - **Off**: every door, window, lock and light in the building is already
   in `/dev`, wired or not, and the hardware submenu does not appear at
   all: fitting a module to a device that already works would buy nothing. <!-- src: 42/media/lua/client/CeroSec/CeroSecModuleMenu.lua:28-30 -->
@@ -29,7 +29,7 @@ not the literal value `false` as "required", so a sandbox group that
 failed to load or a save from before this option existed both come up
 requiring hardware, not the other way around.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:558-566 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:650-658 -->
 
 ## Prefilled machines
 
@@ -41,7 +41,7 @@ requiring hardware, not the other way around.
   before is turned on, the server fills it with somebody's accounts, files,
   a motd, a week of login history, and sometimes a password lying around
   the building; a floppy taken off a shelf sometimes has a program and a
-  README on it. <!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:808-869 -->
+  README on it. <!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:813-874 -->
   This is read by both the machines themselves (at first power-on) and by
   the paper notes CeroSec scatters through the world, off the same check. <!-- src: 42/media/lua/shared/CeroSec/CeroSecContent.lua:76-85 -->
 - **Off**: a computer nobody has been to yet comes up bare: the two
@@ -55,7 +55,7 @@ It fails **open** (missing or unloaded sandbox data still gives a prefilled
 world), the opposite failure direction from `HardwareRequired`, because
 this option's declared default is `true`.
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:961-967; 42/media/lua/shared/CeroSec/CeroSecContent.lua:70-85 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecObject.lua:966-972; 42/media/lua/shared/CeroSec/CeroSecContent.lua:70-85 -->
 
 ## Safehouse modules
 
@@ -70,7 +70,7 @@ this option's declared default is `true`.
 - **On**: a fixture standing inside a safehouse only accepts a module from
   people that safehouse allows in, the same people vanilla's own
   `CanGoInsideSafehouses` capability covers: the owner, the safehouse's
-  members, and an admin. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1046-1077,1088-1101 -->
+  members, and an admin. <!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1243-1274,1285-1298 -->
 
 It has **no effect in single player**, because there are no safehouses
 there to stand a fixture inside.
@@ -82,7 +82,7 @@ Unlike the other two, this one **fails open**: a sandbox group that failed
 to load leaves the gate off, because a new option's failure must never be
 the reason nobody can touch his own hardware.
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1057-1077; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1058-1061; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1090-1101 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:1254-1274; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1255-1258; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1287-1298 -->
 
 ## Summary
 

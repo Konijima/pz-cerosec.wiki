@@ -23,7 +23,7 @@ onto it before a computer can reach it.
 | sensor | A sensor head dropped on the floor (a motion sensor, say). | none, it works the moment it is dropped | whatever it detects | none, always read-only |
 | floppy | The machine's own disk drive. | none | drive status, see [[Floppy Disks]] | not through a redirect; `newfs` opens it directly |
 
-<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:764-870; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:552-745; 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-162 -->
+<!-- src: 42/media/lua/shared/CeroSec/CeroSecModules.lua:962-1068; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:608-819; 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:132-162 -->
 
 ## Where a generator is reached
 
@@ -32,7 +32,7 @@ the same building or close enough outdoors. `gen` never does: cable it
 first, exactly like a lamppost, or it never appears at all, however close it
 stands. See [[Cables and Wiring]].
 
-<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:643-648 -->
+<!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:686-691 -->
 
 ## Where a sensor watches
 
@@ -65,7 +65,7 @@ different jobs, never one kind doing both:
   room, used by the [[TNC|Radio and TNC]] and never something you turn on
   from here.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:137-152; 42/media/lua/shared/CeroSec/CeroSecModules.lua:852-870; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:659-680 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:137-152; 42/media/lua/shared/CeroSec/CeroSecModules.lua:1050-1068; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:727-748 -->
 
 ## The dial
 
@@ -95,7 +95,7 @@ Nothing checks whether a station actually broadcasts on the channel you
 asked for: an idle frequency tunes in fine and simply has nothing playing,
 the same as a real dial turned past the last station on the band.
 
-<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:165-213; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2402-2407 -->
+<!-- src: 42/media/lua/shared/CeroSec/OS/CeroSecOSDev.lua:165-213; 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2557-2562 -->
 
 ## See Also
 
