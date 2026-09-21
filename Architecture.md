@@ -33,7 +33,7 @@ See [[State and Migrations]] for what is inside that table.
 
 ## A Keystroke to the Screen
 
-1. Player types in the terminal's input box; every change fires `CeroSecTerminal:onKeystroke` (a sound and typing-indicator only, nothing sent yet). <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:284;725 -->
+1. Player types in the terminal's input box; every change fires `CeroSecTerminal:onKeystroke` (a sound and typing-indicator only, nothing sent yet; the sound is also played for the players standing near, at most one click in a fifth of a second sent to them). <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:284;725 -->
 2. Player presses Enter: `CeroSecTerminal:onCommandEntered` reads the line and, in shell mode, calls `self:send("exec", { line = text })`. <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:280;856-884 -->
 3. `CeroSecTerminal:send` hands it to `CCeroSecSystem.instance:sendCommand(self.playerObj, command, args)`, the vanilla `CGlobalObjectSystem` method that packages and ships the packet. <!-- src: 42/media/lua/client/CeroSec/CeroSecTerminal.lua:314-317 -->
 4. The engine calls `SCeroSecSystem:OnClientCommand` on the server, which looks `"exec"` up in its `Commands` table and dispatches to `Commands.exec`. <!-- src: 42/media/lua/server/CeroSec/SCeroSecSystem.lua:3146-3159;2153 -->

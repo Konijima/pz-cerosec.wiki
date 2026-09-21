@@ -6,7 +6,7 @@ from source if you are modding.
 ## Installing from the Steam Workshop
 
 CeroSec is published on the Steam Workshop as item `3801094056`.
-This wiki documents the mod's 0.6.0 release; it does not track Workshop version numbers.
+This wiki documents the mod's 0.6.1 release; it does not track Workshop version numbers.
 
 <!-- src: workshop/workshop.txt:73,166,170 -->
 
@@ -28,7 +28,7 @@ directory:
 | --- | --- |
 | `id` | `CeroSec` |
 | `name` | `CeroSec` |
-| `modversion` | `0.6.0` |
+| `modversion` | `0.6.1` |
 | `versionMin` | `42.20.0` |
 | dependencies | none |
 

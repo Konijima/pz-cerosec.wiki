@@ -79,7 +79,9 @@ The refusals are a door's own, in the words a hand would meet, one line each:
 `door0: barricaded`, `door0: locked` (a locked door refuses `open`; `unlock`
 its `lock` first) or `door0: blocked`. Nothing on a double door or a garage
 door can be barricaded by hand, so the first one does not come up on them
-in practice.
+in practice. `door0: blocked` is also what a garage door, a double door or a gate
+answers when a car is in its way, a car somebody is driving included, as the
+hand's own switch would refuse it.
 
 <!-- src: 42/media/lua/server/CeroSec/SCeroSecDevices.lua:2270-2300,2617-2650; 42/media/lua/shared/CeroSec/CeroSecManualProgrammer.lua:2438-2447; docs/DEVICES.md:866-871 -->
 

@@ -7,8 +7,8 @@ scripts in the repository.
 
 ## Before anything: state as of 2026-09-20
 
-The mod is at version **0.6.0** and **is published on the Steam Workshop**
-(item `3801094056`, `visibility=public`). This wiki documents the 0.6.0
+The mod is at version **0.6.1** and **is published on the Steam Workshop**
+(item `3801094056`, `visibility=public`). This wiki documents the 0.6.1
 release; it does not track Workshop version numbers.
 
 <!-- src: 42/mod.info:13; workshop/workshop.txt:73,166,170 -->
@@ -134,6 +134,13 @@ Paste both summaries, with the build's own numbers, into the release notes.
 The compatibility contract (see [[Contributing]]) only allows a new sandbox
 option to change a world if the release notes say so.
 
+- **0.6.1**: nothing changes shape, no state version moves and no sandbox
+  option is added. A garage door, a double door or a gate worked from a computer
+  now refuses on a car in its way, as the hand does, so a script that used to
+  close one on a car (`autoclose.sh`) now finds it refused. A car nobody is in is
+  measured as before and a car somebody drives is measured from where it is. The
+  keyboard at a terminal is now heard by the players near it; nothing is written
+  to the save for that.
 - **0.6.0**: nothing changes shape and no state version moves. A double
   door or a garage door that a machine used to refuse now takes a module, and
   a door, window or curtain with no room on either face takes one without
